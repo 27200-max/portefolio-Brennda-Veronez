@@ -23,9 +23,9 @@ const MAX_DOWNLOADS = 6;
 // CONFIGURACAO DA ESTABILIZACAO
 // ==================================================
 
-const SUAVIZACAO_POSICAO = 0.12;
-const SUAVIZACAO_ROTACAO = 0.10;
-const SUAVIZACAO_ESCALA = 0.10;
+const SUAVIZACAO_POSICAO = 0.08;
+const SUAVIZACAO_ROTACAO = 0.06;
+const SUAVIZACAO_ESCALA = 0.06;
 
 const ZONA_MORTA_POSICAO = 0.002;
 const ZONA_MORTA_ROTACAO = 0.006;

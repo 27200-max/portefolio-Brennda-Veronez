@@ -272,17 +272,20 @@ main {
   height: 100%;
   object-fit: contain;
   z-index: 2;
+
+  transform: translateY(110px) scale(1.50);;
+  transform-origin: 50% 76%
 }
 
 .selo-carta,
 #selo-carta {
   position: absolute;
   left: 50% !important;
-  top: 76% !important;
-  width: 26.3888889% !important;
+  top: 80% !important;
+  width: 22.3888889% !important;
   max-width: none !important;
   height: auto !important;
-  transform: translate(-50%, -50%) !important;
+  transform: translate(-50%, -20%) !important;
   object-fit: contain;
   z-index: 3;
 }
@@ -722,4 +725,43 @@ main {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* BOTÃO DA EXPERIÊNCIA AR */
+
+.botao-experiencia-ar {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -100%);
+  z-index: 4;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+
+  background: #510d1b;
+  color: #e8d3a3;
+  border: 1px solid #d6b478;
+  border-radius: 6px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 1.1vw, 18px);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.botao-experiencia-ar:hover {
+  background: #6a1426;
+}
+
+.botao-experiencia-ar:focus-visible {
+  outline: 2px solid #e8d3a3;
+  outline-offset: 4px;
 }
