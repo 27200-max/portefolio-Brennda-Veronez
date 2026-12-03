@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Experiência AR Física | Brennda Veronez</title>
+
+    <link rel="stylesheet" href="ar.css?v=33">
+
+</head>
+
+<body>
+
+    <!-- ECRA DE ENTRADA -->
+
+    <div id="inicio-ar" class="ecra">
+
+        <div class="conteudo">
+
+            <span class="ar-assinatura">
+                BRENNDA VERONEZ · 02
+            </span>
+
+            <h1>
+                Experiência AR<br>
+                Do papel à vida
+            </h1>
+
+            <p>
+                Descobre uma nova dimensão
+                através de uma imagem impressa.
+            </p>
+
+            <button id="iniciar-experiencia"
+                    type="button"
+                    disabled>
+
+                Iniciar experiência
+
+            </button>
+
+            <p class="nota">
+                Para uma melhor experiência,
+                imprime a imagem do marcador
+                e coloca-a numa superfície plana
+                e bem iluminada.
+            </p>
+
+            <p class="nota">
+                Experiência em preparação.
+                O marcador, o PDF e a animação
+                serão integrados posteriormente.
+            </p>
+
+            <a class="regresso"
+               href="index.html#realidade-aumentada">
+
+                Voltar ao portefólio
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ECRA DE CARREGAMENTO -->
+
+    <div id="carregamento-ar"
+         class="ecra"
+         role="status"
+         hidden>
+
+        <div class="conteudo">
+
+            <span class="ar-assinatura">
+                BRENNDA VERONEZ · 02
+            </span>
+
+            <div class="circulo-carregamento">
+
+                <svg viewBox="0 0 120 120"
+                     aria-hidden="true">
+
+                    <circle
+                        class="circulo-fundo"
+                        cx="60"
+                        cy="60"
+                        r="52">
+                    </circle>
+
+                    <circle
+                        id="circulo-progresso"
+                        cx="60"
+                        cy="60"
+                        r="52">
+                    </circle>
+
+                </svg>
+
+                <span id="percentagem">0%</span>
+
+            </div>
+
+            <h2>A preparar a experiência AR</h2>
+
+            <div class="barra-carregamento">
+
+                <div id="barra-progresso"></div>
+
+            </div>
+
+            <p id="texto-carregamento">
+                A iniciar a câmara...
+            </p>
+
+            <p class="nota">
+                Pré-visualização do ecrã · sem câmara ativa
+            </p>
+
+            <a class="regresso"
+               href="ar-fisica.html">
+
+                Voltar à entrada
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ECRA DE ERRO -->
+
+    <div id="erro-ar"
+         class="ecra"
+         role="alert"
+         hidden>
+
+        <div class="conteudo">
+
+            <span class="ar-assinatura">
+                BRENNDA VERONEZ · 02
+            </span>
+
+            <div class="simbolo-erro">!</div>
+
+            <h2>Ocorreu um erro</h2>
+
+            <p id="mensagem-erro">
+                Não foi possível iniciar a experiência.
+            </p>
+
+            <p>
+                Verifica a ligação à Internet
+                e as permissões da câmara.
+            </p>
+
+            <button id="tentar-novamente"
+                    type="button">
+
+                Tentar novamente
+
+            </button>
+
+            <a class="regresso"
+               href="index.html#realidade-aumentada">
+
+                Voltar ao portefólio
+
+            </a>
+
+            <p class="nota">
+                Pré-visualização do ecrã de erro
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="ar-fisica.js" defer></script>
+
+</body>
+
+</html>

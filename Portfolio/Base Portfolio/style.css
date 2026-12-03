@@ -1,767 +1,993 @@
-
-/* V32 - PORTEFOLIO BRENNDA VERONEZ */
+/* V34 - PORTEFOLIO BRENNDA VERONEZ */
 
 /* FONTES LOCAIS */
 
 @font-face {
-  font-family: 'Maquina Elegante';
-  src: url('fontes/maquina-elegante-regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+    font-family: 'Maquina Elegante';
+    src: url('fontes/maquina-elegante-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Maquina Elegante';
-  src: url('fontes/maquina-elegante-negrito.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+    font-family: 'Maquina Elegante';
+    src: url('fontes/maquina-elegante-negrito.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Maquina Elegante';
-  src: url('fontes/maquina-elegante-italico.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
+    font-family: 'Maquina Elegante';
+    src: url('fontes/maquina-elegante-italico.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Maquina Elegante';
-  src: url('fontes/maquina-elegante-leve.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
+    font-family: 'Maquina Elegante';
+    src: url('fontes/maquina-elegante-leve.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Chomsky';
-  src: url('fontes/chomsky.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+    font-family: 'Chomsky';
+    src: url('fontes/chomsky.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
+
 
 /* BASE */
 
 :root {
-  --vinho: #510d17;
-  --papel: #f3ead3;
-  --altura-menu: 2.7rem;
+    --vinho: #510d17;
+    --papel: #f3ead3;
+    --altura-menu: 2.7rem;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--altura-menu);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--altura-menu);
 }
 
 body {
-  margin: 0;
-  background: var(--vinho);
-  color: #282017;
-  font: 400 1rem 'Maquina Elegante', 'Courier New', monospace;
+    margin: 0;
+    background: var(--vinho);
+    color: #282017;
+    font: 400 1rem 'Maquina Elegante', 'Courier New', monospace;
 }
 
 h1,
 h2,
 h3,
 p {
-  margin: 0;
+    margin: 0;
 }
 
 a {
-  color: inherit;
+    color: inherit;
 }
 
 img {
-  display: block;
-  max-width: 100%;
+    display: block;
+    max-width: 100%;
 }
 
 .texto-acessivel {
-  position: absolute;
-  width: .0625rem;
-  height: .0625rem;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+    position: absolute;
+    width: .0625rem;
+    height: .0625rem;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
+
 
 /* MENU FIXO */
 
 .saltar-menu {
-  position: fixed;
-  top: -10rem;
-  left: 1rem;
-  z-index: 110;
-  padding: .7rem;
-  background: var(--papel);
+    position: fixed;
+    top: -10rem;
+    left: 1rem;
+    z-index: 110;
+    padding: .7rem;
+    background: var(--papel);
 }
 
 .saltar-menu:focus {
-  top: .5rem;
+    top: .5rem;
 }
 
 .menu-fixo {
-  position: fixed;
-  inset: 0 0 auto;
-  width: 100%;
-  z-index: 100;
-  color: var(--papel);
-  background: #510d17f2;
-  border-bottom: .0625rem solid #cfb48166;
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: 100;
+    color: var(--papel);
+    background: #510d17f2;
+    border-bottom: .0625rem solid #cfb48166;
 }
 
 .menu-fixo nav {
-  min-height: 2.7rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2.8vw;
-  padding: .45rem 2vw;
+    min-height: 2.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.8vw;
+    padding: .45rem 2vw;
 }
 
 .menu-fixo a {
-  font-size: clamp(.65rem, .85vw, .9rem);
-  text-decoration: none;
-  white-space: nowrap;
-  padding: .2em 0;
+    font-size: clamp(.65rem, .85vw, .9rem);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .2em 0;
 }
 
 .menu-fixo a:first-child {
-  font: 400 1.1rem 'Chomsky', Georgia, serif;
+    font: 400 1.1rem 'Chomsky', Georgia, serif;
 }
 
 .menu-fixo a:hover,
 .menu-fixo a[aria-current] {
-  color: #e8c57d;
-  text-decoration: underline;
-  text-underline-offset: .3em;
+    color: #e8c57d;
+    text-decoration: underline;
+    text-underline-offset: .3em;
 }
 
 a:focus-visible {
-  outline: .15rem solid #e8c57d;
-  outline-offset: .25rem;
+    outline: .15rem solid #e8c57d;
+    outline-offset: .25rem;
 }
+
 
 /* REGRAS COMUNS */
 
 main {
-  padding-top: var(--altura-menu);
+    padding-top: var(--altura-menu);
 }
 
 .secao-portfolio {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  height: max(100svh, 56.25vw);
-  overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: max(100svh, 56.25vw);
+    overflow: hidden;
 }
 
 .camada-fundo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  z-index: 1;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .imagem-sobreposta {
-  position: absolute;
-  z-index: 2;
-  object-fit: contain;
+    position: absolute;
+    z-index: 2;
+    object-fit: contain;
 }
 
 .caixa-visual {
-  position: absolute;
-  z-index: 3;
+    position: absolute;
+    z-index: 3;
 }
 
 .imagem-caixa {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .conteudo-caixa {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
 }
 
 .conteudo-caixa > p,
 .conteudo-caixa > span,
 .texto-formacao > h3 {
-  flex: 0 0 auto;
+    flex: 0 0 auto;
 }
+
 
 /* SECCAO 01 - CAPA */
 
 .caderno-capa {
-  left: 18%;
-  top: 0;
-  width: 61%;
-  aspect-ratio: 878 / 746;
+    left: 18%;
+    top: 0;
+    width: 61%;
+    aspect-ratio: 878 / 746;
 }
 
 .conteudo-capa {
-  inset: 30% 15% 13% 18%;
-  justify-content: space-between;
+    inset: 30% 15% 13% 18%;
+    justify-content: space-between;
 }
 
 .cabecalho-livro,
 .base-livro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1em;
-  align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    align-items: start;
 }
 
 .contato-capa,
 .rodape-livro {
-  text-align: right;
+    text-align: right;
 }
 
 .base-livro {
-  align-items: end;
+    align-items: end;
 }
 
 .nome-autora,
 .rodape-livro,
 .contato-capa,
 .producao-capa {
-  font-size: clamp(.45rem, .8vw, .9rem);
+    font-size: clamp(.45rem, .8vw, .9rem);
 }
 
 .conteudo-capa h1,
 .conteudo-capa h1 img {
-  width: 100%;
+    width: 100%;
 }
 
-/* ========================================
-   SECCAO 02 - CARTA
-   V32 - ENVELOPE MAIOR
-   SELO COM O MESMO TAMANHO
-   ======================================== */
+
+/* SECCAO 02 - ESTILOS ANTERIORES DA CARTA */
 
 .composicao-carta {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 72%;
-  aspect-ratio: 1405 / 733;
-  transform: translate(-50%, -50%);
-  z-index: 2;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 72%;
+    aspect-ratio: 1405 / 733;
+    transform: translate(-50%, -50%);
+    z-index: 2;
 }
 
 .envelope {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  z-index: 2;
-
-  transform: translateY(110px) scale(1.50);;
-  transform-origin: 50% 76%
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
 }
 
 .selo-carta,
 #selo-carta {
-  position: absolute;
-  left: 50% !important;
-  top: 80% !important;
-  width: 22.3888889% !important;
-  max-width: none !important;
-  height: auto !important;
-  transform: translate(-50%, -20%) !important;
-  object-fit: contain;
-  z-index: 3;
+    position: absolute;
+    left: 50% !important;
+    top: 76% !important;
+    width: 26.3888889% !important;
+    max-width: none !important;
+    height: auto !important;
+    transform: translate(-50%, -50%) !important;
+    object-fit: contain;
+    z-index: 3;
 }
 
 .secao-carta > .camada-fundo {
-  object-fit: fill;
+    object-fit: fill;
 }
+
 
 /* SECCAO 03 - SOBRE MIM */
 
 .retrato {
-  left: 2%;
-  top: 12%;
-  width: 40%;
-  height: 78%;
+    left: 2%;
+    top: 12%;
+    width: 40%;
+    height: 78%;
 }
 
 .quadro-apresentacao {
-  left: 46%;
-  top: 12%;
-  width: 48%;
-  aspect-ratio: 753 / 638;
+    left: 46%;
+    top: 12%;
+    width: 48%;
+    aspect-ratio: 753 / 638;
 }
 
 .biografia {
-  inset: 26% 11% 22% 19%;
-  gap: .7em;
-  font-size: clamp(.65rem, 1.08vw, 1.4rem);
-  line-height: 1.32;
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
-  overflow-wrap: break-word;
+    inset: 26% 11% 22% 19%;
+    gap: .7em;
+    font-size: clamp(.65rem, 1.08vw, 1.4rem);
+    line-height: 1.32;
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    overflow-wrap: break-word;
 }
+
 
 /* SECCAO 04 - ESCOLARIDADE */
 
 .fundo-formacao-continuo {
-  height: 200%;
-  object-fit: fill;
+    height: 200%;
+    object-fit: fill;
 }
 
 .fundo-formacao-inferior {
-  top: -100%;
+    top: -100%;
 }
 
 .cartao-formacao {
-  width: 27%;
-  aspect-ratio: 366 / 228;
+    width: 27%;
+    aspect-ratio: 366 / 228;
 }
 
 .cartao-ensino-secundario {
-  left: 21%;
-  top: 17%;
+    left: 21%;
+    top: 17%;
 }
 
 .cartao-design-multimedia {
-  left: 59%;
-  top: 29%;
+    left: 59%;
+    top: 29%;
 }
 
 .cartao-administracao {
-  left: 21%;
-  top: 56%;
+    left: 21%;
+    top: 56%;
 }
 
 .cartao-curso-blender {
-  left: 59%;
-  top: 68%;
+    left: 59%;
+    top: 68%;
 }
 
 .texto-formacao {
-  inset: 22% 8% 12% 34%;
-  align-items: center;
-  text-align: center;
-  font-size: clamp(.65rem, 1.2vw, 1.4rem);
-  line-height: 1.2;
+    inset: 22% 8% 12% 34%;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(.65rem, 1.2vw, 1.4rem);
+    line-height: 1.2;
 }
 
 .texto-formacao h3 {
-  font: inherit;
-  font-weight: 700;
-  color: #753225;
+    font: inherit;
+    font-weight: 700;
+    color: #753225;
 }
+
 
 /* SECCAO 05 - HABILIDADES */
 
 .grade-habilidades {
-  position: absolute;
-  z-index: 3;
-  left: 23%;
-  top: 5%;
-  width: 48%;
-  height: 72%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: space-between;
-  gap: 2rem 5vw;
+    position: absolute;
+    z-index: 3;
+    left: 23%;
+    top: 5%;
+    width: 48%;
+    height: 72%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: space-between;
+    gap: 2rem 5vw;
 }
 
 .etiqueta-programa {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 285 / 89;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 285 / 89;
 }
 
 .etiqueta-programa .conteudo-caixa {
-  inset: 17% 7% 15% 37%;
-  align-items: center;
-  text-align: center;
-  font-size: clamp(.6rem, 1.1vw, 1.3rem);
+    inset: 17% 7% 15% 37%;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(.6rem, 1.1vw, 1.3rem);
 }
+
 
 /* SECCAO 06 - ABERTURA DOS TRABALHOS */
 
 .quadro-trabalhos {
-  left: 22%;
-  top: 13%;
-  width: 56%;
-  aspect-ratio: 788 / 552;
+    left: 22%;
+    top: 13%;
+    width: 56%;
+    aspect-ratio: 788 / 552;
 }
 
 .quadro-trabalhos .conteudo-caixa {
-  inset: 29% 14%;
+    inset: 29% 14%;
 }
 
 .quadro-trabalhos h2 img {
-  width: 100%;
+    width: 100%;
 }
+
 
 /* GALERIA */
 
 .sequencia-galeria {
-  position: relative;
-  isolation: isolate;
+    position: relative;
+    isolation: isolate;
 }
 
 .fundo-galeria-continuo {
-  object-fit: fill;
+    object-fit: fill;
 }
 
 .secao-galeria {
-  z-index: 2;
-  height: auto;
+    z-index: 2;
+    height: auto;
 }
 
 .imagem-trabalho {
-  height: auto;
+    height: auto;
 }
 
 .legenda {
-  height: auto;
-  aspect-ratio: 675 / 565;
+    height: auto;
+    aspect-ratio: 675 / 565;
 }
 
 .legenda .conteudo-caixa {
-  inset: 39% 20% 30% 47%;
-  align-items: center;
-  text-align: center;
-  color: #6e1f20;
-  font-size: clamp(.65rem, 1.3vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-  overflow-wrap: normal;
+    inset: 39% 20% 30% 47%;
+    align-items: center;
+    text-align: center;
+    color: #6e1f20;
+    font-size: clamp(.65rem, 1.3vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: normal;
 }
 
 .legenda h2 span {
-  color: #282017;
-  font-weight: 700;
+    color: #282017;
+    font-weight: 700;
 }
+
 
 /* SECCAO 07 - CARTAZES */
 
 .secao-cartazes {
-  height: 62vw;
+    height: 62vw;
 }
 
 .imagem-poster {
-  left: 3%;
-  top: 3%;
-  width: 40%;
+    left: 3%;
+    top: 3%;
+    width: 40%;
 }
 
 .imagem-cartaz {
-  left: 44%;
-  top: 35%;
-  width: 26%;
+    left: 44%;
+    top: 35%;
+    width: 26%;
 }
 
 .imagem-flyer {
-  left: 71%;
-  top: 35%;
-  width: 26%;
+    left: 71%;
+    top: 35%;
+    width: 26%;
 }
 
 .legenda-cartazes {
-  left: 43%;
-  top: 2%;
-  width: 43%;
-  aspect-ratio: 675 / 396;
+    left: 43%;
+    top: 2%;
+    width: 43%;
+    aspect-ratio: 675 / 396;
 }
 
 .legenda-cartazes .conteudo-caixa {
-  inset: 39% 20% 31% 45%;
+    inset: 39% 20% 31% 45%;
 }
+
 
 /* SECCAO 08 - ILUSTRACAO VETORIAL */
 
 .secao-ilustracao-vetorial {
-  height: 60vw;
+    height: 60vw;
 }
 
 .trabalho-lampada {
-  left: 3%;
-  top: 3%;
-  width: 39%;
+    left: 3%;
+    top: 3%;
+    width: 39%;
 }
 
 .legenda-lampada {
-  left: 44%;
-  top: 14%;
-  width: 45%;
+    left: 44%;
+    top: 14%;
+    width: 45%;
 }
+
 
 /* SECCAO 09 - PERSONAGENS */
 
 .secao-personagens {
-  height: 48vw;
+    height: 48vw;
 }
 
 .imagem-personagem-colorida {
-  left: 3%;
-  top: 2%;
-  width: 31%;
+    left: 3%;
+    top: 2%;
+    width: 31%;
 }
 
 .imagem-personagem-preto-branco {
-  left: 36%;
-  top: 2%;
-  width: 31%;
+    left: 36%;
+    top: 2%;
+    width: 31%;
 }
 
 .legenda-personagens {
-  left: 68%;
-  top: 24%;
-  width: 30%;
-  aspect-ratio: 508 / 336;
+    left: 68%;
+    top: 24%;
+    width: 30%;
+    aspect-ratio: 508 / 336;
 }
 
 .legenda-personagens .conteudo-caixa {
-  inset: 39% 22% 30% 43%;
-  font-size: clamp(.6rem, 1.1vw, 1.3rem);
-  line-height: 1.15;
+    inset: 39% 22% 30% 43%;
+    font-size: clamp(.6rem, 1.1vw, 1.3rem);
+    line-height: 1.15;
 }
+
 
 /* SECCAO 10 - CENARIO */
 
 .secao-cenario {
-  height: 51.5573vw;
+    height: 51.5573vw;
 }
 
 .trabalho-cenario {
-  left: 61%;
-  top: 1%;
-  width: 35.5%;
+    left: 61%;
+    top: 1%;
+    width: 35.5%;
 }
 
 .legenda-cenario {
-  left: 8%;
-  top: 7%;
-  width: 45%;
+    left: 8%;
+    top: 7%;
+    width: 45%;
 }
 
-/* ========================================
-   ADAPTACAO PARA ECRAS VERTICAIS
-   ======================================== */
+
+/* ADAPTACAO PARA ECRAS VERTICAIS */
 
 @media (max-aspect-ratio: 6/5) {
 
-  .menu-fixo nav {
-    gap: .35rem 1rem;
-    flex-wrap: wrap;
-    padding: .6rem 1rem;
-  }
+    .menu-fixo nav {
+        gap: .35rem 1rem;
+        flex-wrap: wrap;
+        padding: .6rem 1rem;
+    }
 
-  .menu-fixo a {
-    font-size: .7rem;
-  }
+    .menu-fixo a {
+        font-size: .7rem;
+    }
 
-  .secao-portfolio {
-    height: 100svh;
-  }
+    .secao-portfolio {
+        height: 100svh;
+    }
 
-  /* CAPA */
+    /* CAPA */
 
-  .caderno-capa {
-    left: 2%;
-    top: 0;
-    width: 96%;
-  }
+    .caderno-capa {
+        left: 2%;
+        top: 0;
+        width: 96%;
+    }
 
-  .nome-autora,
-  .rodape-livro,
-  .producao-capa,
-  .contato-capa {
-    font-size: clamp(.5rem, 1.9vw, .9rem);
-  }
+    .nome-autora,
+    .rodape-livro,
+    .producao-capa,
+    .contato-capa {
+        font-size: clamp(.5rem, 1.9vw, .9rem);
+    }
 
-  /* CARTA - V32 */
+    /* CARTA */
 
-  .composicao-carta {
-    left: 50%;
-    top: 50%;
-    width: 78%;
-    transform: translate(-50%, -50%);
-  }
+    .composicao-carta {
+        left: 50%;
+        top: 50%;
+        width: 78%;
+        transform: translate(-50%, -50%);
+    }
 
-  .selo-carta,
-  #selo-carta {
-    left: 50% !important;
-    top: 76% !important;
-    width: 26.9230769% !important;
-    max-width: none !important;
-    height: auto !important;
-    transform: translate(-50%, -50%) !important;
-  }
+    .selo-carta,
+    #selo-carta {
+        left: 50% !important;
+        top: 76% !important;
+        width: 26.9230769% !important;
+        max-width: none !important;
+        height: auto !important;
+        transform: translate(-50%, -50%) !important;
+    }
 
-  /* SOBRE MIM */
+    /* SOBRE MIM */
 
-  .retrato {
-    left: 22%;
-    top: 2%;
-    width: 56%;
-    height: 40%;
-  }
+    .retrato {
+        left: 22%;
+        top: 2%;
+        width: 56%;
+        height: 40%;
+    }
 
-  .quadro-apresentacao {
-    left: 5%;
-    top: 44%;
-    width: 90%;
-  }
+    .quadro-apresentacao {
+        left: 5%;
+        top: 44%;
+        width: 90%;
+    }
 
-  .biografia {
-    font-size: clamp(.65rem, 2.55vw, 1rem);
-    line-height: 1.25;
-    gap: .6em;
-  }
+    .biografia {
+        font-size: clamp(.65rem, 2.55vw, 1rem);
+        line-height: 1.25;
+        gap: .6em;
+    }
 
-  /* ESCOLARIDADE */
+    /* ESCOLARIDADE */
 
-  .cartao-formacao {
-    width: 63%;
-  }
+    .cartao-formacao {
+        width: 63%;
+    }
 
-  .cartao-ensino-secundario {
-    left: 8%;
-    top: 3%;
-  }
+    .cartao-ensino-secundario {
+        left: 8%;
+        top: 3%;
+    }
 
-  .cartao-design-multimedia {
-    left: 29%;
-    top: 27%;
-  }
+    .cartao-design-multimedia {
+        left: 29%;
+        top: 27%;
+    }
 
-  .cartao-administracao {
-    left: 8%;
-    top: 51%;
-  }
+    .cartao-administracao {
+        left: 8%;
+        top: 51%;
+    }
 
-  .cartao-curso-blender {
-    left: 29%;
-    top: 75%;
-  }
+    .cartao-curso-blender {
+        left: 29%;
+        top: 75%;
+    }
 
-  .texto-formacao {
-    font-size: clamp(.65rem, 2.8vw, 1.1rem);
-  }
+    .texto-formacao {
+        font-size: clamp(.65rem, 2.8vw, 1.1rem);
+    }
 
-  /* HABILIDADES */
+    /* HABILIDADES */
 
-  .grade-habilidades {
-    left: 16%;
-    top: 9%;
-    width: 69%;
-    height: 72%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5vh;
-  }
+    .grade-habilidades {
+        left: 16%;
+        top: 9%;
+        width: 69%;
+        height: 72%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5vh;
+    }
 
-  .etiqueta-programa {
-    max-height: 10vh;
-  }
+    .etiqueta-programa {
+        max-height: 10vh;
+    }
 
-  .etiqueta-programa .conteudo-caixa {
-    font-size: clamp(.8rem, 3.2vw, 1.15rem);
-  }
+    .etiqueta-programa .conteudo-caixa {
+        font-size: clamp(.8rem, 3.2vw, 1.15rem);
+    }
 
-  /* ABERTURA DOS TRABALHOS */
+    /* TRABALHOS */
 
-  .quadro-trabalhos {
-    left: 5%;
-    top: 26%;
-    width: 90%;
-  }
+    .quadro-trabalhos {
+        left: 5%;
+        top: 26%;
+        width: 90%;
+    }
 
-  /* GALERIA */
+    .legenda .conteudo-caixa {
+        font-size: 1.3vw;
+    }
 
-  .legenda .conteudo-caixa {
-    font-size: 1.3vw;
-  }
+    .secao-cartazes {
+        height: 62vw;
+    }
 
-  .secao-cartazes {
-    height: 62vw;
-  }
+    .secao-ilustracao-vetorial {
+        height: 60vw;
+    }
 
-  .secao-ilustracao-vetorial {
-    height: 60vw;
-  }
+    .secao-personagens {
+        height: 48vw;
+    }
 
-  .secao-personagens {
-    height: 48vw;
-  }
+    .legenda-personagens .conteudo-caixa {
+        font-size: 1.1vw;
+    }
 
-  .legenda-personagens .conteudo-caixa {
-    font-size: 1.1vw;
-  }
-
-  .secao-cenario {
-    height: 51.5573vw;
-  }
+    .secao-cenario {
+        height: 51.5573vw;
+    }
 
 }
+
 
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+
+    html {
+        scroll-behavior: auto;
+    }
+
 }
 
-/* BOTÃO DA EXPERIÊNCIA AR */
 
-.botao-experiencia-ar {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -100%);
-  z-index: 4;
+/* ==============================================
+   V34 - NOVA SECCAO DE REALIDADE AUMENTADA
+   RED VELVET
+   ============================================== */
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 24px;
-
-  background: #510d1b;
-  color: #e8d3a3;
-  border: 1px solid #d6b478;
-  border-radius: 6px;
-
-  font-family: Georgia, serif;
-  font-size: clamp(14px, 1.1vw, 18px);
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
+.secao-experiencias {
+    height: auto;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #f3ead3;
+    background: #510d17;
+    padding: clamp(24px, 3vw, 48px) 0;
 }
 
-.botao-experiencia-ar:hover {
-  background: #6a1426;
+
+/* PAPEL BORGONHA RASGADO */
+
+.ar-editorial {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    width: min(94%, 1450px);
+    margin: 0 auto;
+    padding: clamp(36px, 5vw, 80px)
+             clamp(38px, 8vw, 128px);
 }
 
-.botao-experiencia-ar:focus-visible {
-  outline: 2px solid #e8d3a3;
-  outline-offset: 4px;
+.ar-editorial::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        url('imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png')
+        center / 100% 100% no-repeat;
+
+    filter: drop-shadow(0 10px 12px #20050c70);
+
+    pointer-events: none;
+}
+
+
+/* CABECALHO */
+
+.ar-cabecalho {
+    text-align: center;
+    margin-bottom: clamp(24px, 3vw, 48px);
+}
+
+.ar-sobretitulo {
+    font: 700 .72rem/1.6 'Maquina Elegante', Georgia, serif;
+    letter-spacing: .13em;
+    color: #f1d49a;
+}
+
+.ar-cabecalho h2,
+.ar-descricao h3 {
+    font: italic 400 clamp(2rem, 4vw, 4rem)/1.08 Georgia, serif;
+    margin: 12px 0;
+    color: #fff0d6;
+}
+
+.ar-cabecalho p {
+    font-style: italic;
+    color: #f1d49a;
+}
+
+
+/* ORGANIZACAO DAS EXPERIENCIAS */
+
+.ar-experiencia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+}
+
+.ar-descricao h3 {
+    font-size: clamp(1.7rem, 3vw, 3rem);
+}
+
+.ar-descricao p {
+    font-size: clamp(.95rem, 1.25vw, 1.1rem);
+    line-height: 1.55;
+    max-width: 48ch;
+}
+
+.ar-descricao h3::after {
+    content: '';
+    display: block;
+    width: 62px;
+    height: 1px;
+    margin: 16px 0;
+    background: #d6b478;
+}
+
+.ar-visual {
+    min-width: 0;
+    text-align: center;
+}
+
+
+/* SELO ORIGINAL */
+
+.ar-visual #selo-carta.ar-selo-original {
+    position: static;
+
+    width: clamp(150px, 19vw, 300px) !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    margin: 0 auto;
+
+    transform: none !important;
+
+    filter: drop-shadow(0 8px 10px #23050c77);
+}
+
+
+/* BOTOES RED VELVET */
+
+.ar-botao {
+    display: inline-flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 18px;
+
+    padding: 13px 22px;
+
+    border: 1px solid #d6b478;
+
+    background: linear-gradient(
+        110deg,
+        #752339,
+        #390912
+    );
+
+    color: #fff0d6;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+.ar-botao:hover {
+    background: #d6b478;
+    color: #23050c;
+}
+
+
+/* DIVISOR DOURADO */
+
+.ar-divisor {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: clamp(25px, 3vw, 48px) auto;
+    color: #d6b478;
+    max-width: 90%;
+}
+
+.ar-divisor::before,
+.ar-divisor::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #d6b47899;
+}
+
+
+/* AVISO DA AR FISICA */
+
+.ar-descricao .ar-aviso {
+    margin-top: 12px;
+    font-size: .88rem;
+    color: #f3ead3;
+    border-left: 1px solid #d6b478;
+    padding-left: 12px;
+}
+
+.ar-pdf-pendente {
+    display: block;
+    margin-top: 12px;
+    font-size: .8rem;
+    color: #f1d49a;
+}
+
+
+/* ESPACO PARA O FUTURO MARCADOR */
+
+.ar-marcador-pendente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 180px;
+
+    aspect-ratio: 4 / 3;
+
+    border: 1px solid #d6b47888;
+
+    background: #23050c44;
+}
+
+.ar-marcador-pendente span {
+    font: 400 3rem 'Chomsky', Georgia, serif;
+    color: #d6b478;
+}
+
+.ar-marcador-pendente small {
+    letter-spacing: .12em;
+    color: #f1d49a;
+    margin: 10px 0;
+}
+
+.ar-marcador-pendente p {
+    font-size: .85rem;
+}
+
+
+/* ADAPTACAO DA AR AO TELEMOVEL */
+
+@media (max-width: 720px) {
+
+    .ar-editorial {
+        width: 98%;
+        padding: 44px 12% 54px;
+    }
+
+    .ar-experiencia {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ar-experiencia-fisica .ar-visual {
+        grid-row: 1;
+    }
+
+    .ar-visual #selo-carta.ar-selo-original {
+        width: clamp(150px, 40vw, 230px) !important;
+    }
+
+    .ar-marcador-pendente {
+        min-height: 140px;
+        max-width: 300px;
+        margin: auto;
+    }
+
 }
