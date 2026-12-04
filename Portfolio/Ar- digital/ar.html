@@ -1,49 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Experiência AR | Brennda Veronez</title>
+    <title>Experiência AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./ar.css?v=34">
+    <link rel="stylesheet" href="./ar.css?v=40">
+    <link rel="stylesheet" href="./camara.css?v=40">
 
-    <link rel="stylesheet" href="./camara.css?v=32">
+    <!-- BIBLIOTECAS AR -->
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <script defer src="./ar.js?v=32"></script>
+    <!-- CODIGO DA EXPERIENCIA -->
 
-    <script defer src="./camara.js?v=32"></script>
+    <script src="./ar.js?v=40"></script>
+
+    <script defer src="./camara.js?v=40"></script>
 
 </head>
 
 <body>
 
-    <!-- ECRA INICIAL -->
+    <!-- =====================================
+         ECRA DE ENTRADA
+    ====================================== -->
 
     <div id="inicio-ar" class="ecra">
 
         <div class="conteudo">
 
             <span class="ar-assinatura">
-                BRENNDA VERONEZ · 01
+                BRENNDA VERONEZ
             </span>
 
             <h1>
                 Experiência AR<br>
-                A carta
+                Digital
             </h1>
 
             <p>
                 Descobre o que se esconde
-                dentro do envelope.
+                por detrás do selo dourado.
             </p>
 
             <button id="iniciar-experiencia"
@@ -56,12 +60,12 @@
 
             <p class="nota">
                 Abre o portefólio noutro ecrã,
-                aponta para o selo dourado
-                e permite o acesso à câmara.
+                aponta a câmara para o selo dourado
+                e ativa o som do teu dispositivo.
             </p>
 
             <a class="regresso"
-               href="index.html#realidade-aumentada">
+               href="../Base%20Portfolio/index.html#realidade-aumentada">
 
                 Voltar ao portefólio
 
@@ -72,7 +76,9 @@
     </div>
 
 
-    <!-- ECRA DE CARREGAMENTO -->
+    <!-- =====================================
+         ECRA DE CARREGAMENTO
+    ====================================== -->
 
     <div id="carregamento-ar"
          class="ecra"
@@ -83,7 +89,7 @@
         <div class="conteudo">
 
             <span class="ar-assinatura">
-                BRENNDA VERONEZ · 01
+                BRENNDA VERONEZ
             </span>
 
             <div class="circulo-carregamento">
@@ -119,7 +125,7 @@
             </div>
 
             <p id="texto-carregamento">
-                A iniciar a câmara...
+                A iniciar a experiência...
             </p>
 
         </div>
@@ -127,7 +133,9 @@
     </div>
 
 
-    <!-- ECRA DE ERRO -->
+    <!-- =====================================
+         ECRA DE ERRO
+    ====================================== -->
 
     <div id="erro-ar"
          class="ecra"
@@ -137,7 +145,7 @@
         <div class="conteudo">
 
             <span class="ar-assinatura">
-                BRENNDA VERONEZ · 01
+                BRENNDA VERONEZ
             </span>
 
             <div class="simbolo-erro">!</div>
@@ -149,9 +157,8 @@
             </p>
 
             <p>
-                Verifica a tua ligação à Internet
-                e as permissões da câmara
-                e tenta novamente.
+                Verifica a ligação à Internet
+                e as permissões da câmara.
             </p>
 
             <button id="tentar-novamente"
@@ -162,7 +169,7 @@
             </button>
 
             <a class="regresso"
-               href="index.html#realidade-aumentada">
+               href="../Base%20Portfolio/index.html#realidade-aumentada">
 
                 Voltar ao portefólio
 
@@ -173,12 +180,14 @@
     </div>
 
 
-    <!-- INTERFACE AR -->
+    <!-- =====================================
+         INTERFACE DA CAMARA
+    ====================================== -->
 
     <div id="interface-ar">
 
-        <a href="index.html#realidade-aumentada"
-           class="voltar">
+        <a class="voltar"
+           href="../Base%20Portfolio/index.html#realidade-aumentada">
 
             ← Voltar ao portefólio
 
@@ -206,7 +215,7 @@
         </button>
 
 
-        <!-- PAINEL DA CAMARA -->
+        <!-- PAINEL DE CONFIGURACAO -->
 
         <div id="camera-painel" hidden>
 
@@ -262,7 +271,6 @@
                 </div>
 
             </div>
-
 
             <label for="camera-lista">
                 Selecionar câmara
@@ -339,21 +347,21 @@
     </div>
 
 
-    <!-- MINDAR V34 -->
+    <!-- =====================================
+         MINDAR V40
+    ====================================== -->
 
     <a-scene
+        id="cena-ar"
 
         mindar-image="
             imageTargetSrc: ./target%20selo.mind;
             autoStart: false;
             maxTrack: 1;
-
             filterMinCF: 0.001;
             filterBeta: 100;
-
             warmupTolerance: 3;
             missTolerance: 2;
-
             uiLoading: no;
             uiScanning: no;
             uiError: no;
@@ -371,40 +379,25 @@
 
         device-orientation-permission-ui="enabled: false"
 
-        embedded
-    >
+        embedded>
 
         <a-camera
-
             position="0 0 0"
-
             look-controls="enabled: false">
 
         </a-camera>
 
 
-        <!-- NOVO MARCADOR MINDAR -->
+        <!-- MARCADOR DO SELO -->
 
         <a-entity
-
             id="marcador"
-
             mindar-image-target="targetIndex: 0">
 
-        </a-entity>
 
-
-        <!-- ANCORA DINAMICA ESTABILIZADA -->
-
-        <a-entity
-
-            id="ancora-suavizada"
-
-            visible="false">
-
+            <!-- ANIMACAO DO ENVELOPE -->
 
             <a-plane
-
                 id="animacao-envelope"
 
                 width="4.60"
@@ -431,194 +424,6 @@
         </a-entity>
 
     </a-scene>
-
-
-    <!-- CONTROLO DE ERROS -->
-
-    <script>
-
-        window.arPronto = false;
-
-        window.arFalhou = false;
-
-
-        window.mostrarErroAR = function (mensagem) {
-
-            if (window.arFalhou) return;
-
-            window.arFalhou = true;
-
-            clearTimeout(window.limiteAR);
-
-            document.getElementById(
-                "inicio-ar"
-            ).hidden = true;
-
-            document.getElementById(
-                "carregamento-ar"
-            ).hidden = true;
-
-            document.getElementById(
-                "erro-ar"
-            ).hidden = false;
-
-            document.getElementById(
-                "mensagem-erro"
-            ).textContent = mensagem;
-
-            document.getElementById(
-                "ancora-suavizada"
-            ).setAttribute("visible", false);
-
-            try {
-
-                document.querySelector("a-scene")
-                    .systems["mindar-image-system"]
-                    .stop();
-
-            } catch (e) {}
-
-            document.querySelectorAll("video")
-                .forEach(video => {
-
-                    video.srcObject?.getTracks()
-                        .forEach(track => track.stop());
-
-                });
-
-        };
-
-
-        document.getElementById(
-            "tentar-novamente"
-        ).onclick = () => location.reload();
-
-
-        window.addEventListener("error", event => {
-
-            if (event.target?.tagName === "SCRIPT") {
-
-                if (
-                    event.target.src.includes("camara.js")
-                ) {
-
-                    console.warn(
-                        "Painel de diagnóstico indisponível."
-                    );
-
-                    return;
-
-                }
-
-                window.mostrarErroAR(
-                    "Não foi possível carregar os recursos da experiência."
-                );
-
-            }
-
-        }, true);
-
-
-        window.limiteAR = setTimeout(() => {
-
-            if (
-                !window.arPronto &&
-                !window.arFalhou &&
-                document.getElementById(
-                    "iniciar-experiencia"
-                ).disabled
-            ) {
-
-                window.mostrarErroAR(
-                    "Os recursos demoraram demasiado tempo a carregar."
-                );
-
-            }
-
-        }, 90000);
-
-
-        if (!window.AFRAME) {
-
-            window.mostrarErroAR(
-                "Não foi possível inicializar o A-Frame."
-            );
-
-        } else if (
-            !AFRAME.systems["mindar-image-system"]
-        ) {
-
-            window.mostrarErroAR(
-                "Não foi possível inicializar o MindAR."
-            );
-
-        }
-
-
-        const estadoAR =
-            document.getElementById("estado");
-
-        const estadoTarget =
-            document.getElementById("diag-target");
-
-
-        const observador = new MutationObserver(() => {
-
-            const correcoes = {
-
-                "Aponta a câmara para o envelope completo.":
-                    "Aponta a câmara para o selo dourado.",
-
-                "Envelope reconhecido!":
-                    "Selo reconhecido!",
-
-                "Volta a apontar para o envelope.":
-                    "Volta a apontar para o selo dourado.",
-
-                "Envelope reconhecido":
-                    "Selo reconhecido",
-
-                "A procurar envelope":
-                    "A procurar selo"
-
-            };
-
-            for (const elemento of [
-                estadoAR,
-                estadoTarget
-            ]) {
-
-                const texto =
-                    elemento.textContent.trim();
-
-                if (correcoes[texto]) {
-
-                    elemento.textContent =
-                        correcoes[texto];
-
-                }
-
-            }
-
-        });
-
-        observador.observe(estadoAR, {
-
-            childList: true,
-            characterData: true,
-            subtree: true
-
-        });
-
-        observador.observe(estadoTarget, {
-
-            childList: true,
-            characterData: true,
-            subtree: true
-
-        });
-
-    </script>
 
 </body>
 
