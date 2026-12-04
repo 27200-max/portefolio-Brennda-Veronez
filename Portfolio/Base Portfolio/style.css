@@ -1,6 +1,7 @@
 /* ==================================================
-   PORTEFOLIO BRENNDA VERONEZ
-   V36 - RED VELVET
+   BRENNDA VERONEZ
+   V48 - RED VELVET RESPONSIVE
+   PROPORCOES ORIGINAIS DAS IMAGENS
 ================================================== */
 
 /* FONTES LOCAIS */
@@ -46,13 +47,18 @@
 }
 
 
-/* CONFIGURACOES GERAIS */
+/* ==================================================
+   CONFIGURACOES GERAIS
+================================================== */
 
 :root {
     --vinho: #510d17;
+    --vinho-escuro: #350911;
+    --vinho-claro: #752339;
     --papel: #f3ead3;
     --dourado: #d6b478;
-    --altura-menu: 2.7rem;
+    --marfim: #fff0d6;
+    --altura-menu: 52px;
 }
 
 * {
@@ -60,15 +66,28 @@
 }
 
 html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
     scroll-behavior: smooth;
     scroll-padding-top: var(--altura-menu);
 }
 
 body {
+    width: 100%;
     margin: 0;
+    padding: 0;
+    overflow-x: clip;
     background: var(--vinho);
     color: #282017;
-    font: 400 1rem 'Maquina Elegante', 'Courier New', monospace;
+
+    font-family:
+        'Maquina Elegante',
+        'Courier New',
+        monospace;
+
+    font-size: 1rem;
+    font-weight: 400;
 }
 
 h1,
@@ -82,15 +101,25 @@ a {
     color: inherit;
 }
 
+
+/* PRESERVAR A QUALIDADE DAS IMAGENS */
+
 img {
     display: block;
     max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    image-rendering: auto;
+
+    filter: none;
 }
 
 .texto-acessivel {
     position: absolute;
-    width: .0625rem;
-    height: .0625rem;
+    width: 1px;
+    height: 1px;
     padding: 0;
     overflow: hidden;
     clip-path: inset(50%);
@@ -98,111 +127,196 @@ img {
 }
 
 
-/* MENU FIXO */
+/* ==================================================
+   MENU FIXO
+================================================== */
 
 .saltar-menu {
     position: fixed;
-    top: -10rem;
-    left: 1rem;
-    z-index: 110;
-    padding: .7rem;
+    top: -150px;
+    left: 16px;
+    z-index: 1100;
+    padding: 12px;
     background: var(--papel);
 }
 
 .saltar-menu:focus {
-    top: .5rem;
+    top: 8px;
 }
 
-.menu-fixo {
-    position: fixed;
-    inset: 0 0 auto;
-    width: 100%;
-    z-index: 100;
+header.menu-fixo {
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+
+    width: 100% !important;
+    height: var(--altura-menu) !important;
+    min-height: 0 !important;
+    max-height: var(--altura-menu) !important;
+
+    display: flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+    aspect-ratio: auto !important;
+
+    z-index: 1000;
+
+    background: #510d17;
     color: var(--papel);
-    background: #510d17f2;
-    border-bottom: .0625rem solid #cfb48166;
+
+    border-bottom: 1px solid #d6b47866;
+    box-shadow: 0 2px 8px #23050c22;
 }
 
 .menu-fixo nav {
-    min-height: 2.7rem;
+    position: static;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
     display: flex;
-    justify-content: center;
+
     align-items: center;
-    gap: 2.8vw;
-    padding: .45rem 2vw;
+    justify-content: center;
+
+    flex-wrap: nowrap;
+
+    gap: clamp(14px, 2.8vw, 42px);
+
+    padding: 0 18px;
+    margin: 0;
+
+    background: transparent;
 }
 
 .menu-fixo a {
-    font-size: clamp(.65rem, .85vw, .9rem);
+    flex-shrink: 0;
+
+    font-size: clamp(.72rem, .85vw, .95rem);
+    line-height: 1.3;
+
     text-decoration: none;
     white-space: nowrap;
-    padding: .2em 0;
+
+    padding: 5px 0;
 }
 
 .menu-fixo a:first-child {
-    font: 400 1.1rem 'Chomsky', Georgia, serif;
+    font-family: 'Chomsky', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 400;
 }
 
 .menu-fixo a:hover,
 .menu-fixo a[aria-current] {
     color: #e8c57d;
     text-decoration: underline;
-    text-underline-offset: .3em;
+    text-underline-offset: .35em;
 }
 
 a:focus-visible {
-    outline: .15rem solid #e8c57d;
-    outline-offset: .25rem;
+    outline: 2px solid #e8c57d;
+    outline-offset: 4px;
 }
 
 
-/* REGRAS COMUNS */
+/* ==================================================
+   ESTRUTURA GERAL
+================================================== */
 
 main {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    max-width: 1920px;
+
+    margin: 0 auto;
+
     padding-top: var(--altura-menu);
 }
 
 .secao-portfolio {
     position: relative;
     isolation: isolate;
+
     width: 100%;
-    height: max(100svh, 56.25vw);
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
     overflow: hidden;
+
+    container-type: inline-size;
+
+    background: #e5d7b8;
 }
+
+
+/* ==================================================
+   FUNDOS COM PROPORCOES PRESERVADAS
+================================================== */
 
 .camada-fundo {
     position: absolute;
+
     inset: 0;
+
     width: 100%;
     height: 100%;
-    object-fit: fill;
+
+    object-fit: contain;
+    object-position: center;
+
     z-index: 1;
+
     pointer-events: none;
 }
 
 .imagem-sobreposta {
     position: absolute;
+
     z-index: 2;
+
+    height: auto;
+
     object-fit: contain;
 }
 
 .caixa-visual {
     position: absolute;
+
     z-index: 3;
 }
 
 .imagem-caixa {
     width: 100%;
     height: 100%;
+
     object-fit: contain;
 }
 
 .conteudo-caixa {
     position: absolute;
+
     z-index: 4;
+
     display: flex;
+
     flex-direction: column;
+
     justify-content: center;
+
     min-width: 0;
 }
 
@@ -217,23 +331,43 @@ main {
    SECCAO 01 - CAPA
 ================================================== */
 
+.secao-capa {
+    aspect-ratio: 1415 / 786;
+
+    margin: 0;
+
+    background: #510d17;
+}
+
 .caderno-capa {
-    left: 18%;
+    position: absolute;
+
+    left: 50%;
     top: 0;
+
     width: 61%;
+
     aspect-ratio: 878 / 746;
+
+    transform: translateX(-50%);
 }
 
 .conteudo-capa {
     inset: 30% 15% 13% 18%;
+
     justify-content: space-between;
 }
 
 .cabecalho-livro,
 .base-livro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
     gap: 1em;
+
     align-items: start;
 }
 
@@ -250,7 +384,11 @@ main {
 .rodape-livro,
 .contato-capa,
 .producao-capa {
-    font-size: clamp(.45rem, .8vw, .9rem);
+    font-size: clamp(.5rem, .8cqw, .95rem);
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
 }
 
 .conteudo-capa h1,
@@ -261,75 +399,143 @@ main {
 
 /* ==================================================
    SECCAO 02 - EXPERIENCIAS AR
-   RED VELVET V36
 ================================================== */
 
 .secao-experiencias {
     position: relative;
+
+    aspect-ratio: auto;
     height: auto;
-    min-height: 100svh;
-    overflow: hidden;
-    color: #fff0d6;
-    background: #510d17;
-    padding: 30px 0 40px;
+    min-height: 0;
+
+    padding: 0;
+
+    color: var(--marfim);
+
+    background:
+        #d8c6a5
+        url('imagens/fundo-carta.png')
+        center top / 100% auto repeat-y;
 }
 
 
-/* FUNDO ORIGINAL DE JORNAIS */
+/* O FUNDO DE JORNAIS E MANTIDO SEM ESTICAR */
 
 .secao-experiencias > .camada-fundo {
-    object-fit: cover;
-    object-position: center;
+    display: none;
 }
 
 
-/* PAPEL BORGONHA RASGADO */
+/* ==================================================
+   PAPEL BORGONHA RASGADO
+
+   PROPORCAO ORIGINAL: 1448 x 1086
+================================================== */
 
 .ar-editorial {
     position: relative;
-    z-index: 2;
+
     isolation: isolate;
 
-    width: min(94%, 1450px);
+    z-index: 2;
+
+    width: min(100%, 1448px);
+
+    aspect-ratio: 1448 / 1086;
 
     margin: 0 auto;
 
-    padding:
-        clamp(100px, 9vw, 150px)
-        clamp(65px, 9vw, 140px)
-        clamp(100px, 10vw, 155px);
+    padding: 7% 9%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    container-type: inline-size;
 }
+
+
+/* IMAGEM COMPLETA DO PAPEL */
 
 .ar-editorial::before {
     content: '';
+
+    display: block;
+
     position: absolute;
+
     inset: 0;
+
     z-index: -1;
 
     background-image:
         url('imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png');
 
     background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
 
-    filter: drop-shadow(0 10px 12px #20050c70);
+    background-repeat: no-repeat;
+
+    background-size: contain;
 
     pointer-events: none;
 }
 
-
-/* CABECALHO CENTRAL */
-
-.ar-cabecalho {
-    position: relative;
-    max-width: 850px;
-    margin: 0 auto 48px;
-    text-align: center;
+.ar-editorial::after {
+    content: none;
+    display: none;
 }
 
 
-/* IDENTIFICACAO DAS EXPERIENCIAS */
+/* ==================================================
+   CABECALHO DAS EXPERIENCIAS
+================================================== */
+
+.ar-cabecalho {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0 auto 2.5cqw;
+
+    text-align: center;
+}
+
+.ar-cabecalho h2 {
+    font-family: Georgia, serif;
+
+    font-style: italic;
+    font-weight: 400;
+
+    font-size: clamp(2rem, 5cqw, 4.5rem);
+
+    line-height: 1.12;
+
+    color: var(--marfim);
+}
+
+.ar-cabecalho p {
+    font-family: Georgia, serif;
+
+    font-size: clamp(.95rem, 1.8cqw, 1.55rem);
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+    letter-spacing: .03em;
+
+    color: #f3d9a1;
+}
 
 .ar-sobretitulo {
     display: block;
@@ -339,41 +545,15 @@ main {
         Georgia,
         serif;
 
-    font-size: clamp(.7rem, .95vw, .85rem);
+    font-size: clamp(.65rem, 1.05cqw, .9rem);
+
     font-weight: 700;
-    line-height: 1.6;
-    letter-spacing: .15em;
+
+    line-height: 1.5;
+
+    letter-spacing: .13em;
+
     color: #f3d9a1;
-}
-
-
-/* TITULO PRINCIPAL */
-
-.ar-cabecalho h2 {
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-
-    font-size: clamp(2.5rem, 4.5vw, 4.8rem);
-    line-height: 1.1;
-
-    margin: 0 0 15px;
-
-    color: #fff0d6;
-    text-shadow: 0 3px 8px #23050c88;
-}
-
-
-/* SUBTITULO */
-
-.ar-cabecalho p {
-    color: #f3d9a1;
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(1.05rem, 1.6vw, 1.6rem);
-    font-style: italic;
-    letter-spacing: .03em;
 }
 
 
@@ -381,45 +561,53 @@ main {
 
 .ar-ornamento {
     display: flex;
-    justify-content: center;
+
     align-items: center;
+    justify-content: center;
 
     gap: 15px;
 
-    margin: 18px auto;
-
     width: min(280px, 75%);
 
-    color: #d6b478;
+    margin: 1.2cqw auto;
+
+    color: var(--dourado);
 }
 
 .ar-ornamento span {
     display: block;
+
     flex: 1;
+
     height: 1px;
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #d6b478
-    );
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d6b478
+        );
 }
 
 .ar-ornamento span:last-child {
-    background: linear-gradient(
-        90deg,
-        #d6b478,
-        transparent
-    );
+    background:
+        linear-gradient(
+            90deg,
+            #d6b478,
+            transparent
+        );
 }
 
 .ar-ornamento b {
     font-size: 19px;
+
     font-weight: 400;
 }
 
 
-/* ORGANIZACAO DAS DUAS EXPERIENCIAS */
+/* ==================================================
+   ORGANIZACAO DAS DUAS EXPERIENCIAS
+================================================== */
 
 .ar-experiencia {
     display: grid;
@@ -430,7 +618,7 @@ main {
 
     align-items: center;
 
-    gap: clamp(28px, 4.5vw, 75px);
+    gap: 4cqw;
 }
 
 .ar-descricao {
@@ -439,46 +627,48 @@ main {
 
 .ar-descricao h3 {
     font-family: Georgia, serif;
+
     font-style: italic;
     font-weight: 400;
 
-    font-size: clamp(1.8rem, 3vw, 3rem);
-    line-height: 1.14;
+    font-size: clamp(1.55rem, 3.4cqw, 3.2rem);
 
-    color: #fff0d6;
+    line-height: 1.12;
 
-    margin: 12px 0;
+    color: var(--marfim);
 
-    text-shadow: 0 2px 6px #23050c66;
+    margin: 8px 0;
 }
-
-
-/* LINHA POR BAIXO DO TITULO */
 
 .ar-descricao h3::after {
     content: '';
+
     display: block;
 
     width: 65px;
     height: 1px;
 
-    margin: 19px 0;
+    margin: 1.2cqw 0;
 
-    background: #d6b478;
+    background: var(--dourado);
 }
-
-
-/* TEXTOS DAS EXPERIENCIAS */
 
 .ar-descricao p {
-    font-size: clamp(.95rem, 1.25vw, 1.12rem);
-    line-height: 1.65;
-    max-width: 48ch;
-    color: #fff0d6;
+    max-width: 44ch;
+
+    font-size: clamp(.85rem, 1.55cqw, 1.15rem);
+
+    line-height: 1.55;
+
+    color: var(--marfim);
+
+    overflow-wrap: break-word;
 }
 
 
-/* NOVO SELO DIGITAL */
+/* ==================================================
+   SELOS ORIGINAIS SEM FUNDO
+================================================== */
 
 .ar-visual {
     min-width: 0;
@@ -492,15 +682,18 @@ main {
 }
 
 .ar-visual-carta {
-    padding: 12px;
+    padding: 0;
 }
+
+
+/* SELO DIGITAL */
 
 .ar-visual #selo-carta.ar-selo-original {
     position: static;
 
     display: block;
 
-    width: clamp(170px, 21vw, 340px);
+    width: min(100%, 380px);
 
     max-width: 100%;
 
@@ -515,10 +708,44 @@ main {
     filter: none;
 
     opacity: 1;
+
+    background: transparent;
+
+    image-rendering: auto;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
 }
 
 
-/* BOTOES RED VELVET */
+/* SELO FISICO FLORAL */
+
+.ar-visual-fisica img,
+.ar-visual-fisica #selo-flor-fisico {
+    display: block;
+
+    width: min(100%, 310px) !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    filter: none;
+
+    image-rendering: auto;
+}
+
+
+/* ==================================================
+   BOTOES RED VELVET
+================================================== */
 
 .ar-botao {
     display: inline-flex;
@@ -528,18 +755,25 @@ main {
 
     gap: 14px;
 
-    margin-top: 24px;
-    padding: 15px 25px;
+    max-width: 100%;
 
-    color: #fff0d6;
+    min-height: 44px;
 
-    background: linear-gradient(
-        115deg,
-        #79273a,
-        #390912
-    );
+    margin-top: 1.5cqw;
 
-    border: 1px solid #d6b478;
+    padding: 12px 24px;
+
+    color: var(--marfim);
+
+    background:
+        linear-gradient(
+            115deg,
+            #79273a,
+            #390912
+        );
+
+    border: 1px solid var(--dourado);
+
     border-radius: 40px;
 
     font-family:
@@ -547,8 +781,11 @@ main {
         Georgia,
         serif;
 
-    font-size: clamp(.9rem, 1.1vw, 1.1rem);
+    font-size: clamp(.85rem, 1.3cqw, 1.1rem);
+
     font-weight: 700;
+
+    text-align: center;
 
     text-decoration: none;
 
@@ -561,8 +798,10 @@ main {
 }
 
 .ar-botao:hover {
-    background: #d6b478;
+    background: var(--dourado);
+
     color: #390912;
+
     transform: translateY(-2px);
 }
 
@@ -571,30 +810,35 @@ main {
 }
 
 
-/* DIVISOR ENTRE EXPERIENCIAS */
+/* ==================================================
+   DIVISOR ENTRE AS EXPERIENCIAS
+================================================== */
 
 .ar-divisor {
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     gap: 22px;
 
-    max-width: 95%;
+    width: 95%;
 
-    margin: clamp(38px, 4.5vw, 65px) auto;
+    margin: 2.5cqw auto;
 
-    color: #d6b478;
+    color: var(--dourado);
 }
 
 .ar-divisor::before,
 .ar-divisor::after {
     content: '';
+
     flex: 1;
+
     height: 1px;
 
-    background: rgba(214, 180, 120, .65);
+    background: #d6b47888;
 }
 
 .ar-divisor span {
@@ -602,111 +846,117 @@ main {
 }
 
 
-/* AVISO DA EXPERIENCIA FISICA */
+/* ==================================================
+   AVISO DA AR FISICA
+================================================== */
 
 .ar-descricao .ar-aviso {
-    margin-top: 18px;
+    margin-top: 12px;
 
-    padding: 13px 15px;
+    padding: 10px 12px;
 
-    border-left: 1px solid #d6b478;
+    border-left: 1px solid var(--dourado);
 
-    background: rgba(35, 5, 12, .22);
+    background: #35091155;
 
-    color: #fff0d6;
+    color: var(--marfim);
 
-    font-size: clamp(.85rem, 1vw, 1rem);
-    line-height: 1.65;
+    font-size: clamp(.75rem, 1.2cqw, .95rem);
+
+    line-height: 1.5;
 }
 
 .ar-aviso strong {
     display: block;
-    color: #f3d9a1;
+
     margin-bottom: 5px;
+
+    color: #f3d9a1;
 }
-
-
-/* FUTURO PDF */
 
 .ar-pdf-pendente {
     display: block;
-    margin-top: 14px;
+
+    margin-top: 10px;
+
     color: #f3d9a1;
-    font-size: .82rem;
-}
 
-
-/* ESPACO PARA O MARCADOR FISICO */
-
-.ar-marcador-pendente {
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    max-width: 440px;
-
-    min-height: 200px;
-
-    aspect-ratio: 4 / 3;
-
-    padding: 20px;
-
-    text-align: center;
-
-    border: 1px solid #d6b47888;
-
-    background: rgba(35, 5, 12, .22);
-}
-
-.ar-marcador-pendente span {
-    font-family: 'Chomsky', Georgia, serif;
-    font-size: clamp(2.8rem, 4vw, 4.5rem);
-    color: #d6b478;
-}
-
-.ar-marcador-pendente small {
-    color: #f3d9a1;
-    letter-spacing: .15em;
     font-size: .8rem;
-    margin: 14px 0;
-}
-
-.ar-marcador-pendente p {
-    font-size: .9rem;
-    color: #fff0d6;
 }
 
 
 /* ==================================================
    SECCAO 03 - SOBRE MIM
+
+   FOTOGRAFIA GRANDE
+   TEXTO AO LADO
 ================================================== */
 
+.secao-sobre-mim {
+    aspect-ratio: 1369 / 768;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 43fr)
+        minmax(0, 57fr);
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0;
+
+    padding: 3% 3%;
+}
+
 .retrato {
-    left: 2%;
-    top: 12%;
-    width: 40%;
-    height: 78%;
+    position: relative;
+
+    inset: auto;
+
+    width: 100%;
+
+    max-width: 680px;
+
+    max-height: 100%;
+
+    height: auto;
+
+    justify-self: end;
+
+    object-fit: contain;
+
+    z-index: 2;
 }
 
 .quadro-apresentacao {
-    left: 46%;
-    top: 12%;
-    width: 48%;
+    position: relative;
+
+    inset: auto;
+
+    width: 100%;
+
+    max-width: 1000px;
+
     aspect-ratio: 753 / 638;
+
+    justify-self: start;
 }
 
 .biografia {
-    inset: 26% 11% 22% 19%;
-    gap: .7em;
-    font-size: clamp(.65rem, 1.08vw, 1.4rem);
-    line-height: 1.32;
-    text-align: justify;
-    text-align-last: left;
+    inset: 23% 10% 16% 19%;
+
+    gap: .75em;
+
+    font-size: clamp(.7rem, 1.15cqw, 1.45rem);
+
+    line-height: 1.4;
+
+    text-align: left;
+
     hyphens: auto;
+
     overflow-wrap: break-word;
 }
 
@@ -715,51 +965,81 @@ main {
    SECCAO 04 - ESCOLARIDADE
 ================================================== */
 
+.secao-escolaridade,
+.secao-habilidades {
+    aspect-ratio: 1369 / 769;
+}
+
+
+/* FUNDO ORIGINAL CONTINUO */
+
 .fundo-formacao-continuo {
     height: 200%;
-    object-fit: fill;
+
+    object-fit: contain;
+
+    object-position: center top;
 }
 
 .fundo-formacao-inferior {
     top: -100%;
 }
 
+
+/* CARTOES AUMENTADOS */
+
 .cartao-formacao {
-    width: 27%;
+    width: 33%;
+
     aspect-ratio: 366 / 228;
 }
 
 .cartao-ensino-secundario {
-    left: 21%;
-    top: 17%;
+    left: 15%;
+
+    top: 7%;
 }
 
 .cartao-design-multimedia {
-    left: 59%;
-    top: 29%;
+    left: 54%;
+
+    top: 12%;
 }
 
 .cartao-administracao {
-    left: 21%;
-    top: 56%;
+    left: 15%;
+
+    top: 50%;
 }
 
 .cartao-curso-blender {
-    left: 59%;
-    top: 68%;
+    left: 54%;
+
+    top: 55%;
 }
 
+
+/* TEXTO DOS CARTOES */
+
 .texto-formacao {
-    inset: 22% 8% 12% 34%;
+    inset: 18% 8% 12% 31%;
+
     align-items: center;
+
     text-align: center;
-    font-size: clamp(.65rem, 1.2vw, 1.4rem);
-    line-height: 1.2;
+
+    font-size: clamp(.72rem, 1.4cqw, 1.65rem);
+
+    line-height: 1.25;
+
+    overflow-wrap: break-word;
 }
 
 .texto-formacao h3 {
     font: inherit;
+
     font-weight: 700;
+
     color: #753225;
 }
 
@@ -770,13 +1050,16 @@ main {
 
 .grade-habilidades {
     position: absolute;
+
     z-index: 3;
 
-    left: 23%;
-    top: 5%;
+    left: 15%;
 
-    width: 48%;
-    height: 72%;
+    top: 7%;
+
+    width: 70%;
+
+    height: 80%;
 
     display: grid;
 
@@ -785,20 +1068,29 @@ main {
 
     align-content: space-between;
 
-    gap: 2rem 5vw;
+    align-items: center;
+
+    gap: 2rem 5%;
 }
 
 .etiqueta-programa {
     position: relative;
+
     width: 100%;
+
     aspect-ratio: 285 / 89;
 }
 
 .etiqueta-programa .conteudo-caixa {
     inset: 17% 7% 15% 37%;
+
     align-items: center;
+
     text-align: center;
-    font-size: clamp(.6rem, 1.1vw, 1.3rem);
+
+    font-size: clamp(.75rem, 1.45cqw, 1.7rem);
+
+    line-height: 1.2;
 }
 
 
@@ -806,11 +1098,20 @@ main {
    SECCAO 06 - ABERTURA DOS TRABALHOS
 ================================================== */
 
+.secao-abertura-trabalhos {
+    aspect-ratio: 1367 / 768;
+}
+
 .quadro-trabalhos {
-    left: 22%;
+    left: 50%;
+
     top: 13%;
+
     width: 56%;
+
     aspect-ratio: 788 / 552;
+
+    transform: translateX(-50%);
 }
 
 .quadro-trabalhos .conteudo-caixa {
@@ -822,28 +1123,49 @@ main {
 }
 
 
-/* GALERIA */
+/* ==================================================
+   GALERIA DE TRABALHOS
+================================================== */
 
 .sequencia-galeria {
     position: relative;
+
     isolation: isolate;
+
+    background:
+        #e3d6b7
+        url('imagens/fundo-galeria.png')
+        center top / 100% auto repeat-y;
 }
 
 .fundo-galeria-continuo {
-    object-fit: fill;
+    display: none;
 }
 
 .secao-galeria {
     z-index: 2;
+
+    aspect-ratio: auto;
+
     height: auto;
+
+    background: transparent;
 }
 
 .imagem-trabalho {
     height: auto;
+
+    object-fit: contain;
+
+    image-rendering: auto;
 }
+
+
+/* LEGENDAS */
 
 .legenda {
     height: auto;
+
     aspect-ratio: 675 / 565;
 }
 
@@ -856,17 +1178,18 @@ main {
 
     color: #6e1f20;
 
-    font-size: clamp(.65rem, 1.3vw, 1.5rem);
+    font-size: clamp(.65rem, 1.3cqw, 1.5rem);
 
     font-weight: 700;
 
     line-height: 1.25;
 
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
 }
 
 .legenda h2 span {
     color: #282017;
+
     font-weight: 700;
 }
 
@@ -876,31 +1199,40 @@ main {
 ================================================== */
 
 .secao-cartazes {
-    height: 62vw;
+    aspect-ratio: 100 / 62;
 }
 
 .imagem-poster {
     left: 3%;
+
     top: 3%;
+
     width: 40%;
 }
 
 .imagem-cartaz {
     left: 44%;
+
     top: 35%;
+
     width: 26%;
 }
 
 .imagem-flyer {
     left: 71%;
+
     top: 35%;
+
     width: 26%;
 }
 
 .legenda-cartazes {
     left: 43%;
+
     top: 2%;
+
     width: 43%;
+
     aspect-ratio: 675 / 396;
 }
 
@@ -914,18 +1246,22 @@ main {
 ================================================== */
 
 .secao-ilustracao-vetorial {
-    height: 60vw;
+    aspect-ratio: 100 / 60;
 }
 
 .trabalho-lampada {
     left: 3%;
+
     top: 3%;
+
     width: 39%;
 }
 
 .legenda-lampada {
     left: 44%;
+
     top: 14%;
+
     width: 45%;
 }
 
@@ -935,31 +1271,40 @@ main {
 ================================================== */
 
 .secao-personagens {
-    height: 48vw;
+    aspect-ratio: 100 / 48;
 }
 
 .imagem-personagem-colorida {
     left: 3%;
+
     top: 2%;
+
     width: 31%;
 }
 
 .imagem-personagem-preto-branco {
     left: 36%;
+
     top: 2%;
+
     width: 31%;
 }
 
 .legenda-personagens {
     left: 68%;
+
     top: 24%;
+
     width: 30%;
+
     aspect-ratio: 508 / 336;
 }
 
 .legenda-personagens .conteudo-caixa {
     inset: 39% 22% 30% 43%;
-    font-size: clamp(.6rem, 1.1vw, 1.3rem);
+
+    font-size: clamp(.6rem, 1.1cqw, 1.3rem);
+
     line-height: 1.15;
 }
 
@@ -969,245 +1314,328 @@ main {
 ================================================== */
 
 .secao-cenario {
-    height: 51.5573vw;
+    aspect-ratio: 100 / 51.5573;
 }
 
 .trabalho-cenario {
     left: 61%;
+
     top: 1%;
+
     width: 35.5%;
 }
 
 .legenda-cenario {
     left: 8%;
+
     top: 7%;
+
     width: 45%;
 }
 
 
 /* ==================================================
-   ADAPTACAO PARA ECRAS VERTICAIS
+   TABLETS E ECRAS INTERMEDIOS
 ================================================== */
 
-@media (max-aspect-ratio: 6/5) {
+@media (max-width: 1200px) {
 
-    .menu-fixo nav {
-        gap: .35rem 1rem;
-        flex-wrap: wrap;
-        padding: .6rem 1rem;
-    }
+    /*
+       O conteudo pode crescer sem obrigar
+       a imagem do papel a esticar.
 
-    .menu-fixo a {
-        font-size: .7rem;
-    }
-
-    .secao-portfolio {
-        height: 100svh;
-    }
-
-
-    /* CAPA */
-
-    .caderno-capa {
-        left: 2%;
-        top: 0;
-        width: 96%;
-    }
-
-    .nome-autora,
-    .rodape-livro,
-    .producao-capa,
-    .contato-capa {
-        font-size: clamp(.5rem, 1.9vw, .9rem);
-    }
-
-
-    /* EXPERIENCIAS AR */
-
-    .secao-experiencias {
-        height: auto;
-        min-height: 100svh;
-    }
-
-
-    /* SOBRE MIM */
-
-    .retrato {
-        left: 22%;
-        top: 2%;
-        width: 56%;
-        height: 40%;
-    }
-
-    .quadro-apresentacao {
-        left: 5%;
-        top: 44%;
-        width: 90%;
-    }
-
-    .biografia {
-        font-size: clamp(.65rem, 2.55vw, 1rem);
-        line-height: 1.25;
-        gap: .6em;
-    }
-
-
-    /* ESCOLARIDADE */
-
-    .cartao-formacao {
-        width: 63%;
-    }
-
-    .cartao-ensino-secundario {
-        left: 8%;
-        top: 3%;
-    }
-
-    .cartao-design-multimedia {
-        left: 29%;
-        top: 27%;
-    }
-
-    .cartao-administracao {
-        left: 8%;
-        top: 51%;
-    }
-
-    .cartao-curso-blender {
-        left: 29%;
-        top: 75%;
-    }
-
-    .texto-formacao {
-        font-size: clamp(.65rem, 2.8vw, 1.1rem);
-    }
-
-
-    /* HABILIDADES */
-
-    .grade-habilidades {
-        left: 16%;
-        top: 9%;
-
-        width: 69%;
-        height: 72%;
-
-        grid-template-columns: minmax(0, 1fr);
-
-        gap: 1.5vh;
-    }
-
-    .etiqueta-programa {
-        max-height: 10vh;
-    }
-
-    .etiqueta-programa .conteudo-caixa {
-        font-size: clamp(.8rem, 3.2vw, 1.15rem);
-    }
-
-
-    /* TRABALHOS */
-
-    .quadro-trabalhos {
-        left: 5%;
-        top: 26%;
-        width: 90%;
-    }
-
-
-    /* GALERIA */
-
-    .legenda .conteudo-caixa {
-        font-size: 1.3vw;
-    }
-
-    .secao-cartazes {
-        height: 62vw;
-    }
-
-    .secao-ilustracao-vetorial {
-        height: 60vw;
-    }
-
-    .secao-personagens {
-        height: 48vw;
-    }
-
-    .legenda-personagens .conteudo-caixa {
-        font-size: 1.1vw;
-    }
-
-    .secao-cenario {
-        height: 51.5573vw;
-    }
-
-}
-
-
-/* ==================================================
-   EXPERIENCIAS AR - TABLETS
-================================================== */
-
-@media (max-width: 950px) {
+       As extremidades usam a imagem original.
+    */
 
     .ar-editorial {
-        width: 97%;
+        aspect-ratio: auto;
 
-        padding:
-            100px
-            12%
-            110px;
-    }
-
-    .ar-experiencia {
-        gap: 25px;
-    }
-
-    .ar-cabecalho {
-        margin-bottom: 35px;
-    }
-
-    .ar-descricao h3 {
-        font-size: clamp(1.7rem, 3.3vw, 2.5rem);
-    }
-
-}
-
-
-/* ==================================================
-   EXPERIENCIAS AR - TELEMOVEIS
-================================================== */
-
-@media (max-width: 720px) {
-
-    .secao-experiencias {
-        height: auto;
-        padding: 15px 0;
-    }
-
-    .ar-editorial {
         width: 100%;
 
-        padding:
-            115px
-            13%
-            120px;
+        padding: 10% 10%;
+
+        background:
+            linear-gradient(
+                #510d17,
+                #510d17
+            )
+            center / 90% calc(100% - 18vw)
+            no-repeat;
+    }
+
+    .ar-editorial::before,
+    .ar-editorial::after {
+        content: '';
+
+        display: block;
+
+        position: absolute;
+
+        left: 0;
+        right: 0;
+
+        height: 20vw;
+
+        max-height: 240px;
+
+        z-index: -1;
+
+        background-image:
+            url('imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png');
+
+        background-repeat: no-repeat;
+
+        background-size: 100% auto;
+
+        pointer-events: none;
+    }
+
+    .ar-editorial::before {
+        top: 0;
+        bottom: auto;
+
+        background-position: center top;
+    }
+
+    .ar-editorial::after {
+        top: auto;
+        bottom: 0;
+
+        background-position: center bottom;
     }
 
     .ar-cabecalho {
         margin-bottom: 30px;
     }
 
+    .ar-experiencia {
+        gap: 28px;
+    }
+
+    .ar-descricao p {
+        font-size: .95rem;
+    }
+
+    .ar-descricao .ar-aviso {
+        font-size: .85rem;
+    }
+
+    .ar-divisor {
+        margin: 35px auto;
+    }
+
+    .ar-botao {
+        margin-top: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   TABLETS
+================================================== */
+
+@media (max-width: 1000px) {
+
+    .menu-fixo nav {
+        gap: clamp(12px, 2.3vw, 25px);
+    }
+
+    .ar-descricao h3 {
+        font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    }
+
+    .secao-sobre-mim {
+        grid-template-columns:
+            minmax(0, 40fr)
+            minmax(0, 60fr);
+
+        gap: 0;
+
+        padding: 3% 2%;
+    }
+
+    .retrato {
+        width: 100%;
+    }
+
+    .quadro-apresentacao {
+        width: 100%;
+    }
+
+    .biografia {
+        font-size: clamp(.65rem, 1.25cqw, 1.2rem);
+
+        line-height: 1.3;
+
+        gap: .55em;
+    }
+
+    .cartao-formacao {
+        width: 35%;
+    }
+
+    .cartao-ensino-secundario,
+    .cartao-administracao {
+        left: 13%;
+    }
+
+    .cartao-design-multimedia,
+    .cartao-curso-blender {
+        left: 54%;
+    }
+
+    .texto-formacao {
+        font-size: clamp(.7rem, 1.5cqw, 1.4rem);
+    }
+
+    .grade-habilidades {
+        left: 14%;
+
+        width: 72%;
+    }
+
+    .etiqueta-programa .conteudo-caixa {
+        font-size: clamp(.72rem, 1.5cqw, 1.4rem);
+    }
+
+}
+
+
+/* ==================================================
+   TELEMOVEIS
+================================================== */
+
+@media (max-width: 720px) {
+
+    :root {
+        --altura-menu: 78px;
+    }
+
+
+    /* MENU */
+
+    .menu-fixo nav {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        grid-template-rows:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 2px 10px;
+
+        padding: 6px 12px;
+    }
+
+    .menu-fixo a {
+        text-align: center;
+
+        font-size: .75rem;
+
+        padding: 4px 0;
+
+        white-space: normal;
+    }
+
+    .menu-fixo a:first-child {
+        font-size: 1.15rem;
+    }
+
+
+    /* CAPA */
+
+    .secao-capa {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        aspect-ratio: auto;
+
+        min-height: 0;
+
+        padding: 15px 10px;
+    }
+
+    .secao-capa > .camada-fundo {
+        object-fit: contain;
+    }
+
+    .caderno-capa {
+        position: relative;
+
+        inset: auto;
+
+        width: min(100%, 600px);
+
+        transform: none;
+    }
+
+    .nome-autora,
+    .rodape-livro,
+    .producao-capa,
+    .contato-capa {
+        font-size: clamp(.5rem, 1.8vw, .9rem);
+
+        line-height: 1.4;
+    }
+
+
+    /* EXPERIENCIAS AR */
+
+    .secao-experiencias {
+        aspect-ratio: auto;
+
+        padding: 0;
+    }
+
+    .ar-editorial {
+        width: 100%;
+
+        aspect-ratio: auto;
+
+        padding: 13% 10% 15%;
+
+        background:
+            linear-gradient(
+                #510d17,
+                #510d17
+            )
+            center / 90% calc(100% - 18vw)
+            no-repeat;
+    }
+
+    .ar-editorial::before,
+    .ar-editorial::after {
+        height: 25vw;
+
+        background-size: 100% auto;
+    }
+
+    .ar-cabecalho {
+        margin-bottom: 35px;
+    }
+
     .ar-cabecalho h2 {
-        font-size: clamp(2rem, 8vw, 3.2rem);
+        font-size: clamp(2rem, 7.5vw, 3.2rem);
     }
 
     .ar-cabecalho p {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
+
+        line-height: 1.5;
+    }
+
+    .ar-ornamento {
+        margin: 16px auto;
     }
 
     .ar-experiencia {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+
         gap: 25px;
     }
 
@@ -1215,8 +1643,12 @@ main {
         text-align: center;
     }
 
+    .ar-sobretitulo {
+        font-size: .72rem;
+    }
+
     .ar-descricao h3 {
-        font-size: clamp(1.6rem, 6vw, 2.2rem);
+        font-size: clamp(1.7rem, 6vw, 2.5rem);
     }
 
     .ar-descricao h3::after {
@@ -1225,44 +1657,364 @@ main {
 
     .ar-descricao p {
         margin-left: auto;
+
         margin-right: auto;
-        font-size: .95rem;
+
+        font-size: 1rem;
+
+        line-height: 1.65;
+
+        max-width: 40ch;
     }
 
+
+    /* SELO DIGITAL */
+
     .ar-visual #selo-carta.ar-selo-original {
-        width: clamp(150px, 43vw, 260px);
+        width: min(100%, 380px);
+
+        max-width: 100%;
+
+        height: auto;
     }
+
+
+    /* SELO FISICO */
+
+    .ar-visual-fisica {
+        grid-row: 1;
+    }
+
+    .ar-visual-fisica img,
+    .ar-visual-fisica #selo-flor-fisico {
+        width: min(100%, 300px) !important;
+
+        height: auto !important;
+    }
+
+
+    /* BOTOES */
 
     .ar-botao {
         width: 100%;
-        padding: 15px 10px;
+
+        min-height: 48px;
+
+        padding: 16px 12px;
+
+        margin-top: 22px;
+
+        font-size: .95rem;
+
         gap: 10px;
-        font-size: .9rem;
     }
 
     .ar-aviso {
         text-align: left;
     }
 
-    .ar-experiencia-fisica .ar-visual {
-        grid-row: 1;
-    }
-
-    .ar-marcador-pendente {
-        width: 100%;
-        max-width: 280px;
-        min-height: 160px;
-        margin: 0 auto;
-    }
-
     .ar-divisor {
-        margin: 35px auto;
+        margin: 40px auto;
+    }
+
+
+    /* SOBRE MIM */
+
+    .secao-sobre-mim {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        align-items: center;
+
+        justify-content: center;
+
+        aspect-ratio: auto;
+
+        padding: 25px 12px 40px;
+
+        gap: 0;
+
+        background:
+            #d8c6a5
+            url('imagens/fundo-sobre-mim.png')
+            center top / 100% auto repeat-y;
+    }
+
+    .secao-sobre-mim > .camada-fundo {
+        display: none;
+    }
+
+    .retrato {
+        position: relative;
+
+        inset: auto;
+
+        width: min(78%, 430px);
+
+        height: auto;
+
+        justify-self: center;
+
+        margin-bottom: -2%;
+    }
+
+    .quadro-apresentacao {
+        position: relative;
+
+        inset: auto;
+
+        width: min(100%, 620px);
+
+        height: auto;
+
+        aspect-ratio: 753 / 638;
+
+        justify-self: center;
+    }
+
+    .biografia {
+        inset: 23% 10% 16% 19%;
+
+        font-size: clamp(.6rem, 2.3vw, 1.05rem);
+
+        line-height: 1.3;
+
+        gap: .55em;
+
+        text-align: left;
+    }
+
+
+    /* ESCOLARIDADE */
+
+    .secao-escolaridade {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        aspect-ratio: auto;
+
+        padding: 35px 12px;
+
+        gap: 18px;
+
+        background:
+            #e5d7b8
+            url('imagens/fundo-formacao.png')
+            center top / 100% auto repeat-y;
+    }
+
+    .secao-escolaridade > .camada-fundo {
+        display: none;
+    }
+
+    .cartao-formacao {
+        position: relative;
+
+        inset: auto;
+
+        width: min(96%, 460px);
+
+        aspect-ratio: 366 / 228;
+    }
+
+    .texto-formacao {
+        inset: 18% 8% 12% 31%;
+
+        font-size: clamp(.8rem, 3.3vw, 1.25rem);
+
+        line-height: 1.25;
+    }
+
+
+    /* HABILIDADES */
+
+    .secao-habilidades {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        aspect-ratio: auto;
+
+        padding: 40px 12px;
+
+        background:
+            #e5d7b8
+            url('imagens/fundo-formacao.png')
+            center bottom / 100% auto repeat-y;
+    }
+
+    .secao-habilidades > .camada-fundo {
+        display: none;
+    }
+
+    .grade-habilidades {
+        position: relative;
+
+        inset: auto;
+
+        width: min(92%, 460px);
+
+        height: auto;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .etiqueta-programa {
+        width: 100%;
+
+        aspect-ratio: 285 / 89;
+    }
+
+    .etiqueta-programa .conteudo-caixa {
+        font-size: clamp(.9rem, 3.5vw, 1.35rem);
+    }
+
+
+    /* ABERTURA DOS TRABALHOS */
+
+    .secao-abertura-trabalhos {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        aspect-ratio: 1367 / 768;
+
+        padding: 15px;
+    }
+
+    .quadro-trabalhos {
+        position: relative;
+
+        inset: auto;
+
+        width: min(85%, 580px);
+
+        transform: none;
+    }
+
+
+    /* GALERIA */
+
+    .sequencia-galeria {
+        background:
+            #e3d6b7
+            url('imagens/fundo-galeria.png')
+            center top / 100% auto repeat-y;
+    }
+
+    .secao-galeria {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        aspect-ratio: auto;
+
+        height: auto;
+
+        padding: 35px 20px;
+
+        gap: 24px;
+    }
+
+    .secao-galeria .imagem-trabalho {
+        position: relative;
+
+        inset: auto;
+
+        width: min(100%, 440px);
+
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    .secao-galeria .legenda {
+        position: relative;
+
+        inset: auto;
+
+        width: min(100%, 480px);
+
+        order: -1;
+    }
+
+    .legenda .conteudo-caixa {
+        font-size: clamp(.8rem, 3.4vw, 1.3rem);
+
+        line-height: 1.2;
+    }
+
+    .legenda-personagens .conteudo-caixa {
+        font-size: clamp(.7rem, 3vw, 1.2rem);
     }
 
 }
 
 
-/* ACESSIBILIDADE */
+/* ==================================================
+   TELEMOVEIS MUITO PEQUENOS
+================================================== */
+
+@media (max-width: 360px) {
+
+    .menu-fixo nav {
+        gap: 2px 5px;
+
+        padding: 5px 8px;
+    }
+
+    .menu-fixo a {
+        font-size: .65rem;
+    }
+
+    .ar-editorial {
+        padding: 15% 9% 17%;
+    }
+
+    .ar-cabecalho h2 {
+        font-size: 1.9rem;
+    }
+
+    .ar-descricao h3 {
+        font-size: 1.7rem;
+    }
+
+    .ar-botao {
+        font-size: .85rem;
+    }
+
+    .biografia {
+        font-size: .6rem;
+
+        line-height: 1.25;
+    }
+
+    .texto-formacao {
+        font-size: .75rem;
+    }
+
+    .etiqueta-programa .conteudo-caixa {
+        font-size: .85rem;
+    }
+
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
