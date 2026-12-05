@@ -1,13 +1,14 @@
 /* ==================================================
    BRENNDA VERONEZ
-   AR DIGITAL - V55
+   AR DIGITAL - V56
 
-   220 FRAMES WEBP
-   20 FPS / 11 SEGUNDOS
-   PRE-CARREGAMENTO INTEGRAL
-   DESCODIFICACAO PROGRESSIVA
+   PNG ORIGINAL
+   220 FRAMES
+   20 FPS
+   11 SEGUNDOS
    AUDIO SINCRONIZADO
-   ESTABILIZACAO DA V54
+   BUFFER PROGRESSIVO
+   ESTABILIZACAO MANTIDA
 ================================================== */
 
 "use strict";
@@ -23,24 +24,32 @@ const FPS = 20;
 
 const FRAME_MS = 1000 / FPS;
 
-const DURACAO_CICLO = 11;
+const DURACAO_CICLO = TOTAL_FRAMES / FPS;
 
 const ATRASO_INICIO = 1000;
 
-const FRAME_FOLDER = "./Ar_frames_webp/";
 
-const MAX_DOWNLOADS = 6;
+/* PASTA ORIGINAL DOS PNG */
 
-const MAX_DECODIFICACOES = 2;
+const FRAME_FOLDER = "./Ar_frames_png/";
 
-const BUFFER_SIZE = 24;
+const FRAME_EXTENSION = ".png";
 
-const BUFFER_INICIAL = 20;
+
+/* CARREGAMENTO */
+
+const BUFFER_SIZE = 32;
+
+const BUFFER_INICIAL = 24;
+
+const MAX_DOWNLOADS = 4;
 
 const LIMITE_CARREGAMENTO = 180000;
 
+const LIMITE_ESPERA_FRAME = 45000;
 
-/* RESOLUCAO INTERNA DA V54 */
+
+/* RESOLUCAO INTERNA */
 
 const LARGURA_CANVAS = 880;
 
@@ -57,7 +66,7 @@ const MODO_DIAGNOSTICO =
 
 
 /* ==================================================
-   ESTADO
+   ESTADO GERAL
 ================================================== */
 
 let iniciado = false;
@@ -78,14 +87,10 @@ let audioPedido = 0;
 
 let somBloqueado = false;
 
-let framesDescarregados = 0;
-
 let temporizadorInicio = null;
 
 let temporizadorCarregamento = null;
 
-
-const ficheirosComprimidos = new Map();
 
 const controladorDownloads = new AbortController();
 
@@ -99,7 +104,7 @@ const $ = id => document.getElementById(id);
 
 
 /* ==================================================
-   CAMINHOS
+   CAMINHOS DOS PNG
 ================================================== */
 
 function caminhoFrame(numero) {
@@ -110,24 +115,24 @@ function caminhoFrame(numero) {
 
         String(numero).padStart(4, "0") +
 
-        ".webp";
+        FRAME_EXTENSION;
 
 }
 
 
-function proximoFrame(numero) {
+function aguardar(ms) {
 
-    return numero >= TOTAL_FRAMES
+    return new Promise(resolve =>
 
-        ? 1
+        setTimeout(resolve, ms)
 
-        : numero + 1;
+    );
 
 }
 
 
 /* ==================================================
-   CARREGAMENTO VISUAL
+   PROGRESSO
 ================================================== */
 
 function progresso(valor, mensagem) {
@@ -180,62 +185,42 @@ function atualizarCarregamento() {
     ) return;
 
 
-    const framesProntos =
+    const preparados = componente
 
-        componente
+        ? componente.contarBufferInicial()
 
-            ? componente.contarBufferInicial()
-
-            : 0;
+        : 0;
 
 
     const valor =
 
-        (framesDescarregados / TOTAL_FRAMES) * 70 +
+        (preparados / BUFFER_INICIAL) * 80 +
 
-        (framesProntos / BUFFER_INICIAL) * 15 +
-
-        (cameraPronta ? 15 : 0);
+        (cameraPronta ? 20 : 0);
 
 
-    let mensagem;
+    progresso(
 
+        valor,
 
-    if (framesDescarregados < TOTAL_FRAMES) {
+        "A preparar animação: " +
 
-        mensagem =
+        preparados +
 
-            "A carregar animação: " +
+        " de " +
 
-            framesDescarregados +
+        BUFFER_INICIAL +
 
-            " de " +
+        " imagens iniciais."
 
-            TOTAL_FRAMES +
-
-            " imagens.";
-
-    } else if (framesProntos < BUFFER_INICIAL) {
-
-        mensagem = "A preparar as primeiras imagens...";
-
-    } else {
-
-        mensagem = "A preparar a câmara...";
-
-    }
-
-
-    progresso(valor, mensagem);
+    );
 
 
     if (
 
         cameraPronta &&
 
-        framesDescarregados === TOTAL_FRAMES &&
-
-        framesProntos >= BUFFER_INICIAL
+        preparados >= BUFFER_INICIAL
 
     ) {
 
@@ -247,7 +232,13 @@ function atualizarCarregamento() {
         clearTimeout(temporizadorCarregamento);
 
 
-        progresso(100, "Experiência preparada!");
+        progresso(
+
+            100,
+
+            "Experiência preparada!"
+
+        );
 
 
         setTimeout(() => {
@@ -352,216 +343,19 @@ window.mostrarErroAR = function (mensagem) {
         });
 
 
-    console.error("AR V55:", mensagem);
+    console.error(
+
+        "AR DIGITAL V56:",
+
+        mensagem
+
+    );
 
 };
 
 
 /* ==================================================
-   DESCARREGAR WEBP COMPRIMIDOS
-
-   Os ficheiros sao guardados como Blob.
-   Nao sao todos descodificados em simultaneo.
-================================================== */
-
-async function descarregarFrame(numero) {
-
-    const endereco = caminhoFrame(numero);
-
-
-    for (let tentativa = 1; tentativa <= 3; tentativa++) {
-
-        if (falha) return;
-
-
-        try {
-
-            const resposta = await fetch(
-
-                endereco,
-
-                {
-
-                    cache: "default",
-
-                    signal: controladorDownloads.signal
-
-                }
-
-            );
-
-
-            if (!resposta.ok) {
-
-                throw new Error(
-
-                    "HTTP " + resposta.status
-
-                );
-
-            }
-
-
-            const blob = await resposta.blob();
-
-
-            if (blob.size < 12) {
-
-                throw new Error("Ficheiro vazio.");
-
-            }
-
-
-            /* CONFIRMAR FORMATO WEBP */
-
-            const bytes = new Uint8Array(
-
-                await blob.slice(0, 12).arrayBuffer()
-
-            );
-
-
-            const riff = String.fromCharCode(
-
-                ...bytes.slice(0, 4)
-
-            );
-
-
-            const webp = String.fromCharCode(
-
-                ...bytes.slice(8, 12)
-
-            );
-
-
-            if (riff !== "RIFF" || webp !== "WEBP") {
-
-                throw new Error(
-
-                    "O ficheiro não é um WebP válido."
-
-                );
-
-            }
-
-
-            if (falha) return;
-
-
-            ficheirosComprimidos.set(numero, blob);
-
-
-            framesDescarregados++;
-
-
-            atualizarCarregamento();
-
-
-            return;
-
-
-        } catch (erro) {
-
-            if (falha) return;
-
-
-            if (tentativa === 3) {
-
-                throw new Error(
-
-                    "Erro ao carregar " +
-
-                    endereco +
-
-                    ": " +
-
-                    erro.message
-
-                );
-
-            }
-
-
-            await new Promise(resolve =>
-
-                setTimeout(resolve, tentativa * 400)
-
-            );
-
-        }
-
-    }
-
-}
-
-
-/* ==================================================
-   DESCARREGAR TODA A ANIMACAO
-================================================== */
-
-async function descarregarAnimacao() {
-
-    let seguinte = 1;
-
-
-    async function trabalhador() {
-
-        while (
-
-            seguinte <= TOTAL_FRAMES &&
-
-            !falha
-
-        ) {
-
-            const numero = seguinte++;
-
-
-            await descarregarFrame(numero);
-
-        }
-
-    }
-
-
-    await Promise.all(
-
-        Array.from(
-
-            { length: MAX_DOWNLOADS },
-
-            () => trabalhador()
-
-        )
-
-    );
-
-
-    if (falha) return;
-
-
-    if (framesDescarregados !== TOTAL_FRAMES) {
-
-        throw new Error(
-
-            "A sequência de animação está incompleta."
-
-        );
-
-    }
-
-
-    componente.prepararBuffer(1);
-
-
-    atualizarCarregamento();
-
-}
-
-
-/* ==================================================
-   AUDIO NATIVO - MANTIDO DA V54
+   AUDIO
 ================================================== */
 
 function prepararAudio() {
@@ -598,7 +392,7 @@ function prepararAudio() {
 
             $("ativar-som").textContent =
 
-                "♫ Tentar carregar som";
+                "♫ Ativar som";
 
         }
 
@@ -607,7 +401,7 @@ function prepararAudio() {
 }
 
 
-/* AUTORIZACAO PELO CLIQUE INICIAL */
+/* AUTORIZAR AUDIO */
 
 async function autorizarAudio() {
 
@@ -655,7 +449,7 @@ async function autorizarAudio() {
 }
 
 
-/* REPRODUZIR */
+/* REPRODUZIR AUDIO */
 
 async function reproduzirSom(offset = 0) {
 
@@ -665,7 +459,9 @@ async function reproduzirSom(offset = 0) {
 
         falha ||
 
-        !marcadorEncontrado
+        !marcadorEncontrado ||
+
+        !componente?.ativo
 
     ) return;
 
@@ -685,7 +481,6 @@ async function reproduzirSom(offset = 0) {
     try {
 
         audio.muted = false;
-
 
         audio.volume = 1;
 
@@ -709,7 +504,17 @@ async function reproduzirSom(offset = 0) {
         if (pedido !== audioPedido) return;
 
 
-        if (!marcadorEncontrado || falha) {
+        if (
+
+            !marcadorEncontrado ||
+
+            falha ||
+
+            !componente?.ativo ||
+
+            componente.emEspera
+
+        ) {
 
             audio.pause();
 
@@ -740,14 +545,20 @@ async function reproduzirSom(offset = 0) {
             "♫ Ativar som";
 
 
-        console.warn("Erro de reprodução:", erro);
+        console.warn(
+
+            "Erro de reprodução:",
+
+            erro
+
+        );
 
     }
 
 }
 
 
-/* PAUSA DURANTE O BUFFER */
+/* PAUSAR AUDIO */
 
 function pausarSom() {
 
@@ -763,7 +574,7 @@ function pausarSom() {
 }
 
 
-/* REINICIAR SOM */
+/* PARAR AUDIO */
 
 function pararSom() {
 
@@ -787,84 +598,216 @@ function pararSom() {
 
 
 /* ==================================================
-   DESCODIFICAR WEBP
-
-   Apenas os frames proximos sao convertidos
-   em imagens prontas a desenhar.
+   CARREGAR E DESCODIFICAR PNG
 ================================================== */
 
-async function descodificarImagem(blob) {
+async function carregarPNG(numero) {
 
-    if (typeof createImageBitmap === "function") {
+    const endereco = caminhoFrame(numero);
+
+
+    for (let tentativa = 1; tentativa <= 3; tentativa++) {
+
+        if (falha) {
+
+            throw new Error("Carregamento interrompido.");
+
+        }
+
 
         try {
 
-            return await createImageBitmap(
+            const resposta = await fetch(
 
-                blob,
+                endereco,
 
                 {
 
-                    resizeWidth: LARGURA_CANVAS,
+                    cache: "default",
 
-                    resizeHeight: ALTURA_CANVAS,
-
-                    resizeQuality: "high"
+                    signal: controladorDownloads.signal
 
                 }
 
             );
 
-        } catch (erro) {
 
-            console.warn(
+            if (!resposta.ok) {
 
-                "A utilizar descodificação alternativa."
+                throw new Error(
+
+                    "HTTP " + resposta.status
+
+                );
+
+            }
+
+
+            const blob = await resposta.blob();
+
+
+            if (blob.size < 8) {
+
+                throw new Error(
+
+                    "Ficheiro PNG incompleto."
+
+                );
+
+            }
+
+
+            /* VALIDAR ASSINATURA PNG */
+
+            const assinatura = new Uint8Array(
+
+                await blob.slice(0, 8).arrayBuffer()
 
             );
+
+
+            const assinaturaPNG = [
+
+                137, 80, 78, 71, 13, 10, 26, 10
+
+            ];
+
+
+            const pngValido = assinaturaPNG.every(
+
+                (valor, indice) =>
+
+                    assinatura[indice] === valor
+
+            );
+
+
+            if (!pngValido) {
+
+                throw new Error(
+
+                    "O ficheiro não é um PNG válido."
+
+                );
+
+            }
+
+
+            /* DESCODIFICACAO OTIMIZADA */
+
+            if (typeof createImageBitmap === "function") {
+
+                try {
+
+                    return await createImageBitmap(
+
+                        blob,
+
+                        {
+
+                            resizeWidth: LARGURA_CANVAS,
+
+                            resizeHeight: ALTURA_CANVAS,
+
+                            resizeQuality: "high"
+
+                        }
+
+                    );
+
+                } catch (erro) {
+
+                    console.warn(
+
+                        "A utilizar descodificação alternativa."
+
+                    );
+
+                }
+
+            }
+
+
+            /* ALTERNATIVA PARA MOBILE */
+
+            return await new Promise((resolve, reject) => {
+
+                const url = URL.createObjectURL(blob);
+
+
+                const imagem = new Image();
+
+
+                imagem.onload = () => {
+
+                    URL.revokeObjectURL(url);
+
+
+                    resolve(imagem);
+
+                };
+
+
+                imagem.onerror = () => {
+
+                    URL.revokeObjectURL(url);
+
+
+                    reject(
+
+                        new Error(
+
+                            "Não foi possível descodificar a imagem."
+
+                        )
+
+                    );
+
+                };
+
+
+                imagem.src = url;
+
+            });
+
+
+        } catch (erro) {
+
+            if (
+
+                falha ||
+
+                controladorDownloads.signal.aborted
+
+            ) {
+
+                throw erro;
+
+            }
+
+
+            if (tentativa === 3) {
+
+                throw new Error(
+
+                    "Erro ao carregar " +
+
+                    endereco +
+
+                    ": " +
+
+                    erro.message
+
+                );
+
+            }
+
+
+            await aguardar(tentativa * 400);
 
         }
 
     }
-
-
-    /* ALTERNATIVA PARA OUTROS NAVEGADORES */
-
-    return new Promise((resolve, reject) => {
-
-        const url = URL.createObjectURL(blob);
-
-
-        const imagem = new Image();
-
-
-        imagem.onload = () => {
-
-            URL.revokeObjectURL(url);
-
-
-            resolve(imagem);
-
-        };
-
-
-        imagem.onerror = () => {
-
-            URL.revokeObjectURL(url);
-
-
-            reject(
-
-                new Error("Não foi possível descodificar o WebP.")
-
-            );
-
-        };
-
-
-        imagem.src = url;
-
-    });
 
 }
 
@@ -893,7 +836,9 @@ AFRAME.registerComponent(
 
             this.fila = [];
 
-            this.descodificacoes = 0;
+            this.necessarios = new Set();
+
+            this.downloads = 0;
 
 
             this.ativo = false;
@@ -930,7 +875,11 @@ AFRAME.registerComponent(
 
                 "2d",
 
-                { alpha: true }
+                {
+
+                    alpha: true
+
+                }
 
             );
 
@@ -1018,7 +967,7 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           BUFFER INICIAL
+           CONTAR FRAMES INICIAIS
         ====================================== */
 
         contarBufferInicial: function () {
@@ -1026,7 +975,15 @@ AFRAME.registerComponent(
             let total = 0;
 
 
-            for (let i = 1; i <= BUFFER_INICIAL; i++) {
+            for (
+
+                let i = 1;
+
+                i <= BUFFER_INICIAL;
+
+                i++
+
+            ) {
 
                 if (this.frames.has(i)) {
 
@@ -1043,7 +1000,7 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           SOLICITAR DESCODIFICACAO
+           SOLICITAR IMAGEM
         ====================================== */
 
         solicitar: function (numero) {
@@ -1052,11 +1009,13 @@ AFRAME.registerComponent(
 
                 falha ||
 
+                numero < 1 ||
+
+                numero > TOTAL_FRAMES ||
+
                 this.frames.has(numero) ||
 
-                this.pendentes.has(numero) ||
-
-                !ficheirosComprimidos.has(numero)
+                this.pendentes.has(numero)
 
             ) return;
 
@@ -1073,7 +1032,7 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           DESCODIFICACAO CONTROLADA
+           PROCESSAR FILA
         ====================================== */
 
         processarFila: function () {
@@ -1083,7 +1042,7 @@ AFRAME.registerComponent(
 
             while (
 
-                this.descodificacoes < MAX_DECODIFICACOES &&
+                this.downloads < MAX_DOWNLOADS &&
 
                 this.fila.length > 0
 
@@ -1092,36 +1051,56 @@ AFRAME.registerComponent(
                 const numero = this.fila.shift();
 
 
-                this.descodificacoes++;
+                this.downloads++;
 
 
-                this.descodificar(numero);
+                this.carregar(numero);
 
             }
 
         },
 
 
-        descodificar: async function (numero) {
+        /* =====================================
+           CARREGAR PNG
+        ====================================== */
+
+        carregar: async function (numero) {
 
             try {
 
-                const blob = ficheirosComprimidos.get(numero);
+                const imagem = await carregarPNG(numero);
 
 
-                const imagem = await descodificarImagem(blob);
+                if (
 
+                    falha ||
 
-                if (falha) {
+                    (
+
+                        !this.necessarios.has(numero) &&
+
+                        numero !== this.frameAtual
+
+                    )
+
+                ) {
 
                     if (imagem.close) imagem.close();
+
 
                     return;
 
                 }
 
 
-                this.frames.set(numero, imagem);
+                this.frames.set(
+
+                    numero,
+
+                    imagem
+
+                );
 
 
                 atualizarCarregamento();
@@ -1129,25 +1108,32 @@ AFRAME.registerComponent(
 
             } catch (erro) {
 
-                window.mostrarErroAR(
+                if (falha) return;
 
-                    "Erro ao preparar o frame " +
 
-                    numero +
+                if (
 
-                    ": " +
+                    this.necessarios.has(numero) ||
 
-                    erro.message
+                    numero === this.frameAtual
 
-                );
+                ) {
+
+                    window.mostrarErroAR(
+
+                        erro.message
+
+                    );
+
+                }
 
 
             } finally {
 
+                this.downloads--;
+
+
                 this.pendentes.delete(numero);
-
-
-                this.descodificacoes--;
 
 
                 this.processarFila();
@@ -1158,15 +1144,23 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           PREPARAR PROXIMAS IMAGENS
+           BUFFER PROGRESSIVO
         ====================================== */
 
-        prepararBuffer: function (inicio) {
+        prepararBuffer: function (inicio = 1) {
 
             const necessarios = new Set();
 
 
-            for (let i = 0; i < BUFFER_SIZE; i++) {
+            for (
+
+                let i = 0;
+
+                i < BUFFER_SIZE;
+
+                i++
+
+            ) {
 
                 const numero =
 
@@ -1178,7 +1172,10 @@ AFRAME.registerComponent(
             }
 
 
-            /* RETIRAR PEDIDOS ANTIGOS DA FILA */
+            this.necessarios = necessarios;
+
+
+            /* REMOVER PEDIDOS ANTIGOS */
 
             this.fila = this.fila.filter(numero => {
 
@@ -1197,7 +1194,7 @@ AFRAME.registerComponent(
             });
 
 
-            /* PEDIR FRAMES POR ORDEM */
+            /* CARREGAR FRAMES */
 
             for (const numero of necessarios) {
 
@@ -1206,9 +1203,15 @@ AFRAME.registerComponent(
             }
 
 
-            /* LIBERTAR IMAGENS QUE JA NAO SAO NECESSARIAS */
+            /* LIBERTAR MEMORIA */
 
-            for (const [numero, imagem] of this.frames) {
+            for (
+
+                const [numero, imagem]
+
+                of this.frames.entries()
+
+            ) {
 
                 if (
 
@@ -1218,7 +1221,11 @@ AFRAME.registerComponent(
 
                 ) {
 
-                    if (imagem.close) imagem.close();
+                    if (imagem.close) {
+
+                        imagem.close();
+
+                    }
 
 
                     this.frames.delete(numero);
@@ -1231,7 +1238,7 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           DESENHAR
+           DESENHAR FRAME
         ====================================== */
 
         desenhar: function (numero) {
@@ -1333,7 +1340,7 @@ AFRAME.registerComponent(
 
 
         /* =====================================
-           PARAR
+           PARAR ANIMACAO
         ====================================== */
 
         parar: function () {
@@ -1389,10 +1396,10 @@ AFRAME.registerComponent(
             this.ultimoDiagnostico = agora;
 
 
-            const painel = $("diagnostico-animacao");
-
-
             if (!MODO_DIAGNOSTICO) return;
+
+
+            const painel = $("diagnostico-animacao");
 
 
             painel.hidden = false;
@@ -1400,7 +1407,7 @@ AFRAME.registerComponent(
 
             painel.textContent = [
 
-                "V55",
+                "V56 PNG",
 
                 "Frame: " + this.frameAtual + "/220",
 
@@ -1408,9 +1415,15 @@ AFRAME.registerComponent(
 
                 "Buffer: " + this.frames.size,
 
+                "Downloads: " + this.downloads,
+
                 "Tempo: " + this.tempoCiclo.toFixed(2) + "s",
 
-                this.emEspera ? "A preparar imagens" : "Em reprodução"
+                this.emEspera
+
+                    ? "A aguardar imagem"
+
+                    : "Em reprodução"
 
             ].join(" | ");
 
@@ -1420,8 +1433,9 @@ AFRAME.registerComponent(
         /* =====================================
            LOOP PRINCIPAL
 
-           VELOCIDADE ORIGINAL: 20 FPS
-           DURACAO ORIGINAL: 11 SEGUNDOS
+           PNG ORIGINAL
+           20 FPS
+           SEM OMITIR FRAMES
         ====================================== */
 
         tick: function () {
@@ -1447,7 +1461,11 @@ AFRAME.registerComponent(
 
             if (!this.ultimoTick) {
 
-                if (!this.desenhar(1)) return;
+                if (!this.desenhar(1)) {
+
+                    return;
+
+                }
 
 
                 this.el.object3D.visible = true;
@@ -1472,8 +1490,6 @@ AFRAME.registerComponent(
             }
 
 
-            /* TEMPO DECORRIDO */
-
             const delta =
 
                 (agora - this.ultimoTick) / 1000;
@@ -1482,11 +1498,13 @@ AFRAME.registerComponent(
             this.ultimoTick = agora;
 
 
-            /* AGUARDAR FRAME SEM PERDER ANIMACAO */
+            /* AGUARDAR FRAME */
 
             if (this.emEspera) {
 
-                const seguinte = proximoFrame(this.frameAtual);
+                const seguinte =
+
+                    this.frameAtual + 1;
 
 
                 if (!this.frames.has(seguinte)) {
@@ -1494,11 +1512,21 @@ AFRAME.registerComponent(
                     this.prepararBuffer(seguinte);
 
 
-                    if (agora - this.inicioEspera > 15000) {
+                    if (
+
+                        agora - this.inicioEspera >
+
+                        LIMITE_ESPERA_FRAME
+
+                    ) {
 
                         window.mostrarErroAR(
 
-                            "O dispositivo não conseguiu preparar as imagens a tempo."
+                            "Não foi possível preparar o frame " +
+
+                            seguinte +
+
+                            ". Verifica a ligação à Internet."
 
                         );
 
@@ -1512,13 +1540,16 @@ AFRAME.registerComponent(
 
                 this.emEspera = false;
 
-
                 this.inicioEspera = 0;
 
 
                 if (!somBloqueado) {
 
-                    reproduzirSom(this.tempoCiclo);
+                    reproduzirSom(
+
+                        this.tempoCiclo
+
+                    );
 
                 }
 
@@ -1535,80 +1566,66 @@ AFRAME.registerComponent(
 
             /* RELOGIO DA ANIMACAO */
 
-            let tempoPretendido =
+            const tempoPretendido =
 
-                this.tempoCiclo + Math.min(delta, 0.15);
+                Math.min(
+
+                    DURACAO_CICLO,
+
+                    this.tempoCiclo +
+
+                    Math.min(delta, 0.10)
+
+                );
 
 
-            /* UTILIZAR AUDIO COMO REFERENCIA QUANDO DISPONIVEL */
+            /* TERMINAR LOOP */
 
             if (
 
-                audio &&
+                this.frameAtual === TOTAL_FRAMES &&
 
-                !audio.paused &&
-
-                !audio.seeking &&
-
-                audio.readyState >= 2 &&
-
-                !somBloqueado
+                tempoPretendido >= DURACAO_CICLO
 
             ) {
 
-                const diferenca =
-
-                    audio.currentTime - tempoPretendido;
+                this.iniciar();
 
 
-                if (Math.abs(diferenca) < 0.15) {
-
-                    tempoPretendido = Math.max(
-
-                        this.tempoCiclo,
-
-                        audio.currentTime
-
-                    );
-
-                }
+                return;
 
             }
 
 
-            /* TERMINAR O CICLO */
-
-            if (tempoPretendido >= DURACAO_CICLO) {
-
-                if (this.frameAtual === TOTAL_FRAMES) {
-
-                    this.iniciar();
-
-                    return;
-
-                }
-
-
-                tempoPretendido = DURACAO_CICLO;
-
-            }
-
+            /* CALCULAR FRAME */
 
             const framePretendido = Math.min(
 
                 TOTAL_FRAMES,
 
-                Math.floor(tempoPretendido * FPS) + 1
+                Math.floor(
+
+                    tempoPretendido * FPS
+
+                ) + 1
 
             );
 
 
-            /* AGUARDAR O PROXIMO FRAME REAL */
+            if (
 
-            if (framePretendido > this.frameAtual) {
+                framePretendido >
 
-                const seguinte = this.frameAtual + 1;
+                this.frameAtual
 
+            ) {
+
+                const seguinte =
+
+                    this.frameAtual + 1;
+
+
+                /* NAO SALTAR IMAGENS */
 
                 if (!this.frames.has(seguinte)) {
 
@@ -1634,12 +1651,7 @@ AFRAME.registerComponent(
                 }
 
 
-                /*
-                   Apresentar um frame de cada vez.
-
-                   Impede que partes importantes da carta
-                   sejam ignoradas por falta de imagens.
-                */
+                /* AVANCAR */
 
                 this.desenhar(seguinte);
 
@@ -1651,7 +1663,7 @@ AFRAME.registerComponent(
 
                     tempoPretendido,
 
-                    (seguinte / FPS)
+                    seguinte / FPS
 
                 );
 
@@ -1663,7 +1675,7 @@ AFRAME.registerComponent(
             }
 
 
-            /* CORRIGIR DESVIOS ENTRE IMAGEM E AUDIO */
+            /* SINCRONIZAR AUDIO */
 
             if (
 
@@ -1679,15 +1691,19 @@ AFRAME.registerComponent(
 
                 Math.abs(
 
-                    audio.currentTime - this.tempoCiclo
+                    audio.currentTime -
 
-                ) > 0.30
+                    this.tempoCiclo
+
+                ) > 0.35
 
             ) {
 
                 try {
 
-                    audio.currentTime = this.tempoCiclo;
+                    audio.currentTime =
+
+                        this.tempoCiclo;
 
                 } catch (erro) {
 
@@ -1711,7 +1727,11 @@ AFRAME.registerComponent(
 
             for (const imagem of this.frames.values()) {
 
-                if (imagem.close) imagem.close();
+                if (imagem.close) {
+
+                    imagem.close();
+
+                }
 
             }
 
@@ -1740,7 +1760,7 @@ AFRAME.registerComponent(
 
 
 /* ==================================================
-   RECONHECIMENTO
+   RECONHECIMENTO DO SELO
 ================================================== */
 
 function prepararInicio() {
@@ -1754,7 +1774,9 @@ function prepararInicio() {
 
         !marcadorEncontrado ||
 
-        !carregamentoPronto
+        !carregamentoPronto ||
+
+        document.hidden
 
     ) return;
 
@@ -1773,7 +1795,9 @@ function prepararInicio() {
 
             falha ||
 
-            !marcadorEncontrado
+            !marcadorEncontrado ||
+
+            document.hidden
 
         ) return;
 
@@ -1793,7 +1817,7 @@ function prepararInicio() {
 
 
 /* ==================================================
-   CAMARA - CONFIGURACAO DA V54
+   CONFIGURACAO DA CAMARA
 ================================================== */
 
 function configurarCamera() {
@@ -1839,9 +1863,17 @@ function configurarCamera() {
 
                         ...video,
 
-                        width: { ideal: 1280 },
+                        width: {
 
-                        height: { ideal: 720 },
+                            ideal: 1280
+
+                        },
+
+                        height: {
+
+                            ideal: 720
+
+                        },
 
                         frameRate: {
 
@@ -1915,27 +1947,43 @@ function configurarCamera() {
 
                     if (
 
-                        capacidades.focusMode?.includes("continuous")
+                        capacidades.focusMode?.includes(
+
+                            "continuous"
+
+                        )
 
                     ) {
 
-                        configuracoes.focusMode = "continuous";
+                        configuracoes.focusMode =
+
+                            "continuous";
 
                     }
 
 
                     if (
 
-                        capacidades.exposureMode?.includes("continuous")
+                        capacidades.exposureMode?.includes(
+
+                            "continuous"
+
+                        )
 
                     ) {
 
-                        configuracoes.exposureMode = "continuous";
+                        configuracoes.exposureMode =
+
+                            "continuous";
 
                     }
 
 
-                    if (Object.keys(configuracoes).length) {
+                    if (
+
+                        Object.keys(configuracoes).length
+
+                    ) {
 
                         await track.applyConstraints({
 
@@ -1987,10 +2035,16 @@ document.addEventListener(
 
     () => {
 
-        console.log("AR DIGITAL - V55");
+        console.log(
+
+            "AR DIGITAL V56 - PNG ORIGINAL"
+
+        );
 
 
-        const cena = document.querySelector("a-scene");
+        const cena =
+
+            document.querySelector("a-scene");
 
 
         const marcador = $("marcador");
@@ -2025,14 +2079,16 @@ document.addEventListener(
         configurarCamera();
 
 
-        /* BOTAO INICIAL */
+        /* ATIVAR BOTAO */
 
         function ativarBotao() {
 
             botao.disabled = false;
 
 
-            botao.textContent = "Iniciar experiência";
+            botao.textContent =
+
+                "Iniciar experiência";
 
         }
 
@@ -2088,19 +2144,21 @@ document.addEventListener(
                 );
 
 
-                temporizadorCarregamento = setTimeout(() => {
+                temporizadorCarregamento =
 
-                    if (!carregamentoPronto) {
+                    setTimeout(() => {
 
-                        window.mostrarErroAR(
+                        if (!carregamentoPronto) {
 
-                            "O carregamento demorou demasiado. Verifica a Internet."
+                            window.mostrarErroAR(
 
-                        );
+                                "O carregamento demorou demasiado."
 
-                    }
+                            );
 
-                }, LIMITE_CARREGAMENTO);
+                        }
+
+                    }, LIMITE_CARREGAMENTO);
 
 
                 try {
@@ -2109,26 +2167,25 @@ document.addEventListener(
 
                         throw new Error(
 
-                            "O componente de animação não está disponível."
+                            "A animação não está disponível."
 
                         );
 
                     }
 
 
-                    /* CARREGAR WEBP E INICIAR MINDAR */
+                    /* CARREGAR PNG INICIAIS */
 
-                    await Promise.all([
+                    componente.prepararBuffer(1);
 
-                        descarregarAnimacao(),
 
-                        cena.systems[
+                    /* INICIAR MINDAR */
 
-                            "mindar-image-system"
+                    await cena.systems[
 
-                        ].start()
+                        "mindar-image-system"
 
-                    ]);
+                    ].start();
 
 
                 } catch (erro) {
@@ -2148,7 +2205,7 @@ document.addEventListener(
         );
 
 
-        /* CAMARA PRONTA */
+        /* CAMERA PRONTA */
 
         cena.addEventListener(
 
@@ -2248,7 +2305,9 @@ document.addEventListener(
 
                     !marcadorEncontrado ||
 
-                    !componente?.ativo
+                    !componente?.ativo ||
+
+                    componente.emEspera
 
                 ) return;
 
@@ -2301,7 +2360,7 @@ document.addEventListener(
         );
 
 
-        /* PARAR QUANDO A PAGINA FICA OCULTA */
+        /* PAGINA OCULTA */
 
         document.addEventListener(
 
@@ -2311,7 +2370,11 @@ document.addEventListener(
 
                 if (document.hidden) {
 
-                    clearTimeout(temporizadorInicio);
+                    clearTimeout(
+
+                        temporizadorInicio
+
+                    );
 
 
                     if (componente) {

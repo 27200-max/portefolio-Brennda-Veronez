@@ -10,15 +10,15 @@
 
     <title>Experiência AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./ar.css?v=55">
-    <link rel="stylesheet" href="./camara.css?v=55">
+    <link rel="stylesheet" href="./ar.css?v=56">
+    <link rel="stylesheet" href="./camara.css?v=56">
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <script defer src="./ar.js?v=55"></script>
-    <script defer src="./camara.js?v=55"></script>
+    <script defer src="./ar.js?v=56"></script>
+    <script defer src="./camara.js?v=56"></script>
 
     <style>
 
@@ -54,6 +54,8 @@
             bottom: 12px;
             left: 12px;
 
+            max-width: calc(100% - 24px);
+
             z-index: 9998;
 
             padding: 8px 12px;
@@ -80,10 +82,15 @@
     <!-- AUDIO SINCRONIZADO -->
 
     <audio
+
         id="som-envelope"
+
         src="./musica/ar-digital-sincronizada.wav"
+
         preload="auto"
+
         playsinline>
+
     </audio>
 
 
@@ -181,7 +188,9 @@
             </div>
 
             <p id="texto-carregamento">
-                A descarregar a animação...
+
+                A preparar a animação...
+
             </p>
 
         </div>
@@ -262,7 +271,7 @@
         </button>
 
 
-        <!-- DIAGNOSTICO TEMPORARIO -->
+        <!-- DIAGNOSTICO -->
 
         <div id="diagnostico-animacao" hidden></div>
 
@@ -410,7 +419,7 @@
     </div>
 
 
-    <!-- MINDAR: ESTABILIZACAO DA V54 -->
+    <!-- MINDAR -->
 
     <a-scene
 
@@ -442,15 +451,18 @@
         embedded>
 
         <a-camera
+
             position="0 0 0"
+
             look-controls="enabled: false">
+
         </a-camera>
 
         <a-entity
-            id="marcador"
-            mindar-image-target="targetIndex: 0">
 
-            <!-- TAMANHO APROVADO NA V54 -->
+            id="marcador"
+
+            mindar-image-target="targetIndex: 0">
 
             <a-plane
 
