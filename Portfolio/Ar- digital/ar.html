@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 
@@ -10,15 +11,22 @@
 
     <title>Experiência AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./ar.css?v=56">
-    <link rel="stylesheet" href="./camara.css?v=56">
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="./ar.css?v=58">
+    <link rel="stylesheet" href="./camara.css?v=58">
+
+    <!-- AFRAME E MINDAR -->
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <script defer src="./ar.js?v=56"></script>
-    <script defer src="./camara.js?v=56"></script>
+    <!-- JAVASCRIPT V58 -->
+
+    <script defer src="./ar.js?v=58"></script>
+
+    <script defer src="./camara.js?v=58"></script>
 
     <style>
 
@@ -31,10 +39,14 @@
         }
 
         #ativar-som {
+
             position: fixed;
+
             bottom: 30px;
             left: 50%;
+
             transform: translateX(-50%);
+
             z-index: 9999;
 
             padding: 12px 24px;
@@ -46,21 +58,28 @@
             border-radius: 30px;
 
             font: inherit;
+
             pointer-events: auto;
+
         }
 
         #diagnostico-animacao {
+
             position: fixed;
+
             bottom: 12px;
             left: 12px;
 
             max-width: calc(100% - 24px);
 
+            box-sizing: border-box;
+
             z-index: 9998;
 
             padding: 8px 12px;
 
-            background: #350911dd;
+            background: #350911ee;
+
             color: #f3ead3;
 
             border: 1px solid #d6b47866;
@@ -70,7 +89,10 @@
             font-size: 11px;
             line-height: 1.5;
 
+            overflow-wrap: anywhere;
+
             pointer-events: none;
+
         }
 
     </style>
@@ -79,7 +101,9 @@
 
 <body>
 
-    <!-- AUDIO SINCRONIZADO -->
+    <!-- =========================================
+         AUDIO SINCRONIZADO
+    ========================================== -->
 
     <audio
 
@@ -89,12 +113,16 @@
 
         preload="auto"
 
-        playsinline>
+        playsinline
+
+        muted>
 
     </audio>
 
 
-    <!-- ECRA INICIAL -->
+    <!-- =========================================
+         ECRA INICIAL
+    ========================================== -->
 
     <div id="inicio-ar" class="ecra">
 
@@ -114,23 +142,33 @@
                 dentro do envelope.
             </p>
 
-            <button id="iniciar-experiencia"
-                    type="button"
-                    disabled>
+            <button
+
+                id="iniciar-experiencia"
+
+                type="button"
+
+                disabled>
 
                 A preparar...
 
             </button>
 
             <p class="nota">
+
                 Aponta a câmara para o selo dourado
                 apresentado noutro ecrã.
+
                 Ativa o som do teu dispositivo
                 para uma melhor experiência.
+
             </p>
 
-            <a class="regresso"
-               href="../Base%20Portfolio/index.html#carta">
+            <a
+
+                class="regresso"
+
+                href="../Base%20Portfolio/index.html#carta">
 
                 Voltar ao portefólio
 
@@ -141,13 +179,21 @@
     </div>
 
 
-    <!-- ECRA DE CARREGAMENTO -->
+    <!-- =========================================
+         ECRA DE CARREGAMENTO
+    ========================================== -->
 
-    <div id="carregamento-ar"
-         class="ecra"
-         role="status"
-         aria-live="polite"
-         hidden>
+    <div
+
+        id="carregamento-ar"
+
+        class="ecra"
+
+        role="status"
+
+        aria-live="polite"
+
+        hidden>
 
         <div class="conteudo">
 
@@ -160,26 +206,40 @@
                 <svg viewBox="0 0 120 120">
 
                     <circle
+
                         class="circulo-fundo"
+
                         cx="60"
+
                         cy="60"
+
                         r="52">
+
                     </circle>
 
                     <circle
+
                         id="circulo-progresso"
+
                         cx="60"
+
                         cy="60"
+
                         r="52">
+
                     </circle>
 
                 </svg>
 
-                <span id="percentagem">0%</span>
+                <span id="percentagem">
+                    0%
+                </span>
 
             </div>
 
-            <h2>A preparar a experiência AR</h2>
+            <h2>
+                A preparar a experiência AR
+            </h2>
 
             <div class="barra-carregamento">
 
@@ -198,12 +258,19 @@
     </div>
 
 
-    <!-- ECRA DE ERRO -->
+    <!-- =========================================
+         ECRA DE ERRO
+    ========================================== -->
 
-    <div id="erro-ar"
-         class="ecra"
-         role="alert"
-         hidden>
+    <div
+
+        id="erro-ar"
+
+        class="ecra"
+
+        role="alert"
+
+        hidden>
 
         <div class="conteudo">
 
@@ -211,23 +278,35 @@
                 BRENNDA VERONEZ
             </span>
 
-            <div class="simbolo-erro">!</div>
+            <div class="simbolo-erro">
+                !
+            </div>
 
-            <h2>Ocorreu um erro</h2>
+            <h2>
+                Ocorreu um erro
+            </h2>
 
             <p id="mensagem-erro">
+
                 Não foi possível iniciar a experiência.
+
             </p>
 
-            <button id="tentar-novamente"
-                    type="button">
+            <button
+
+                id="tentar-novamente"
+
+                type="button">
 
                 Tentar novamente
 
             </button>
 
-            <a class="regresso"
-               href="../Base%20Portfolio/index.html#carta">
+            <a
+
+                class="regresso"
+
+                href="../Base%20Portfolio/index.html#carta">
 
                 Voltar ao portefólio
 
@@ -238,12 +317,17 @@
     </div>
 
 
-    <!-- INTERFACE AR -->
+    <!-- =========================================
+         INTERFACE DA EXPERIENCIA AR
+    ========================================== -->
 
     <div id="interface-ar">
 
-        <a href="../Base%20Portfolio/index.html#carta"
-           class="voltar">
+        <a
+
+            href="../Base%20Portfolio/index.html#carta"
+
+            class="voltar">
 
             ← Voltar ao portefólio
 
@@ -251,50 +335,77 @@
 
         <div class="instrucoes">
 
-            <h1>Experiência AR Digital</h1>
+            <h1>
+                Experiência AR Digital
+            </h1>
 
             <p id="estado">
+
                 Aponta a câmara para o selo dourado.
+
             </p>
 
         </div>
 
 
-        <!-- SOM -->
+        <!-- ATIVAR SOM -->
 
-        <button id="ativar-som"
-                type="button"
-                hidden>
+        <button
+
+            id="ativar-som"
+
+            type="button"
+
+            hidden>
 
             ♫ Ativar som
 
         </button>
 
 
-        <!-- DIAGNOSTICO -->
+        <!-- DIAGNOSTICO DA ANIMACAO -->
 
-        <div id="diagnostico-animacao" hidden></div>
+        <div
+
+            id="diagnostico-animacao"
+
+            hidden>
+
+        </div>
 
 
-        <!-- CONFIGURACOES DA CAMARA -->
+        <!-- BOTAO DA CAMARA -->
 
-        <button id="camera-abrir"
-                type="button"
-                hidden>
+        <button
+
+            id="camera-abrir"
+
+            type="button"
+
+            hidden>
 
             Câmara
 
         </button>
 
+
+        <!-- PAINEL DE CONFIGURACAO DA CAMARA -->
+
         <div id="camera-painel" hidden>
 
             <div class="camera-cabecalho">
 
-                <h2>Configurações da câmara</h2>
+                <h2>
+                    Configurações da câmara
+                </h2>
 
-                <button id="camera-fechar"
-                        type="button"
-                        aria-label="Fechar configurações">
+                <button
+
+                    id="camera-fechar"
+
+                    type="button"
+
+                    aria-label="Fechar configurações">
 
                     ×
 
@@ -302,69 +413,137 @@
 
             </div>
 
+
+            <!-- DIAGNOSTICO DA CAMARA -->
+
             <div class="camera-diagnostico">
 
                 <div>
+
                     <span>Câmara</span>
-                    <strong id="diag-camera">---</strong>
+
+                    <strong id="diag-camera">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>Resolução</span>
-                    <strong id="diag-resolucao">---</strong>
+
+                    <strong id="diag-resolucao">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>FPS</span>
-                    <strong id="diag-fps">---</strong>
+
+                    <strong id="diag-fps">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>Focagem</span>
-                    <strong id="diag-foco">---</strong>
+
+                    <strong id="diag-foco">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>Exposição</span>
-                    <strong id="diag-exposicao">---</strong>
+
+                    <strong id="diag-exposicao">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>Zoom</span>
-                    <strong id="diag-zoom">---</strong>
+
+                    <strong id="diag-zoom">
+                        ---
+                    </strong>
+
                 </div>
 
                 <div>
+
                     <span>Target</span>
-                    <strong id="diag-target">---</strong>
+
+                    <strong id="diag-target">
+                        ---
+                    </strong>
+
                 </div>
 
             </div>
 
+
+            <!-- SELECIONAR CAMARA -->
+
             <label for="camera-lista">
+
                 Selecionar câmara
+
             </label>
 
             <select id="camera-lista"></select>
 
-            <button id="camera-trocar" type="button">
+            <button
+
+                id="camera-trocar"
+
+                type="button">
+
                 Usar esta câmara
+
             </button>
 
-            <button id="camera-foco" type="button">
+
+            <!-- FOCAGEM -->
+
+            <button
+
+                id="camera-foco"
+
+                type="button">
+
                 Ativar foco contínuo
+
             </button>
 
             <label class="camera-checkbox">
 
-                <input id="camera-toque" type="checkbox">
+                <input
+
+                    id="camera-toque"
+
+                    type="checkbox">
 
                 Focar ao tocar no ecrã
 
             </label>
 
-            <button id="camera-exposicao-auto"
-                    type="button">
+
+            <!-- EXPOSICAO -->
+
+            <button
+
+                id="camera-exposicao-auto"
+
+                type="button">
 
                 Ativar exposição automática
 
@@ -373,40 +552,68 @@
             <div class="camera-slider-titulo">
 
                 <label for="camera-exposicao">
+
                     Exposição
+
                 </label>
 
-                <span id="valor-exposicao">0</span>
+                <span id="valor-exposicao">
+                    0
+                </span>
 
             </div>
 
-            <input id="camera-exposicao"
-                   type="range"
-                   disabled>
+            <input
+
+                id="camera-exposicao"
+
+                type="range"
+
+                disabled>
+
+
+            <!-- ZOOM -->
 
             <div class="camera-slider-titulo">
 
                 <label for="camera-zoom">
+
                     Zoom
+
                 </label>
 
-                <span id="valor-zoom">1</span>
+                <span id="valor-zoom">
+                    1
+                </span>
 
             </div>
 
-            <input id="camera-zoom"
-                   type="range"
-                   disabled>
+            <input
 
-            <button id="camera-atualizar"
-                    type="button">
+                id="camera-zoom"
+
+                type="range"
+
+                disabled>
+
+
+            <!-- ATUALIZAR DIAGNOSTICO -->
+
+            <button
+
+                id="camera-atualizar"
+
+                type="button">
 
                 Atualizar diagnóstico
 
             </button>
 
-            <p id="camera-mensagem"
-               aria-live="polite">
+            <p
+
+                id="camera-mensagem"
+
+                aria-live="polite">
 
                 A consultar as capacidades da câmara...
 
@@ -419,7 +626,10 @@
     </div>
 
 
-    <!-- MINDAR -->
+    <!-- =========================================
+         MINDAR
+         ESTABILIZACAO MANTIDA
+    ========================================== -->
 
     <a-scene
 
@@ -450,6 +660,9 @@
 
         embedded>
 
+
+        <!-- CAMARA AR -->
+
         <a-camera
 
             position="0 0 0"
@@ -458,21 +671,35 @@
 
         </a-camera>
 
+
+        <!-- MARCADOR DO SELO DOURADO -->
+
         <a-entity
 
             id="marcador"
 
             mindar-image-target="targetIndex: 0">
 
+
+            <!--
+                ENVELOPE ANIMADO
+
+                O tamanho e a resolução são ajustados
+                automaticamente pelo JavaScript V58.
+
+                Desktop: largura 2.208
+                Mobile: largura 1.90
+            -->
+
             <a-plane
 
                 id="animacao-envelope"
 
-                width="2.76"
+                width="2.208"
 
-                height="3.136364"
+                height="2.509091"
 
-                position="0 0.9288 0.001"
+                position="0 0.74304 0.001"
 
                 rotation="0 0 0"
 
