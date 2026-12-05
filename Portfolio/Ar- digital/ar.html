@@ -10,17 +10,18 @@
 
     <title>Experiência AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./ar.css?v=53">
-    <link rel="stylesheet" href="./camara.css?v=53">
+    <link rel="stylesheet" href="./ar.css?v=54">
+    <link rel="stylesheet" href="./camara.css?v=54">
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <script defer src="./ar.js?v=53"></script>
-    <script defer src="./camara.js?v=53"></script>
+    <script defer src="./ar.js?v=54"></script>
+    <script defer src="./camara.js?v=54"></script>
 
     <style>
+
         [hidden] {
             display: none !important;
         }
@@ -28,23 +29,47 @@
         #som-envelope {
             display: none;
         }
+
+        #ativar-som {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+
+            padding: 12px 24px;
+
+            color: #f3ead3;
+            background: #510d17;
+
+            border: 1px solid #d6b478;
+            border-radius: 30px;
+
+            font: inherit;
+        }
+
     </style>
 
 </head>
 
 <body>
 
-    <!-- AUDIO DIGITAL -->
+    <!-- AUDIO -->
 
     <audio
+
         id="som-envelope"
+
         src="./musica/ar-digital-sincronizada.wav"
+
         preload="auto"
+
         playsinline>
+
     </audio>
 
 
-    <!-- ECRA DE ENTRADA -->
+    <!-- ECRA INICIAL -->
 
     <div id="inicio-ar" class="ecra">
 
@@ -138,7 +163,7 @@
             </div>
 
             <p id="texto-carregamento">
-                A preparar a animação e o som...
+                A preparar a animação...
             </p>
 
         </div>
@@ -206,6 +231,17 @@
             </p>
 
         </div>
+
+
+        <!-- BOTAO DE SOM -->
+
+        <button id="ativar-som"
+                type="button"
+                hidden>
+
+            ♫ Ativar som
+
+        </button>
 
 
         <!-- CONFIGURACOES DA CAMARA -->
@@ -383,23 +419,34 @@
         embedded>
 
         <a-camera
+
             position="0 0 0"
+
             look-controls="enabled: false">
+
         </a-camera>
 
+
+        <!-- TARGET -->
+
         <a-entity
+
             id="marcador"
+
             mindar-image-target="targetIndex: 0">
+
+
+            <!-- ENVELOPE REDUZIDO EM 40% -->
 
             <a-plane
 
                 id="animacao-envelope"
 
-                width="4.60"
+                width="2.76"
 
-                height="5.227273"
+                height="3.136364"
 
-                position="0 1.548 0.001"
+                position="0 0.9288 0.001"
 
                 rotation="0 0 0"
 
