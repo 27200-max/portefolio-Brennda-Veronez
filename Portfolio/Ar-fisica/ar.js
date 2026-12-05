@@ -11,8 +11,8 @@
     const ATRASO = 1000;
     const LIMITE = 60000;
 
-    const LARGURA_PC = 4.60;
-    const LARGURA_MOBILE = 3.80;
+    const LARGURA_PC = 2.208;
+    const LARGURA_MOBILE = 1.90;
 
     const POSICAO_X = 0;
     const POSICAO_Y = 0;
