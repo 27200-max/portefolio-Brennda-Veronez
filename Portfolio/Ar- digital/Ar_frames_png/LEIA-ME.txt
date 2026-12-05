@@ -4,5 +4,6 @@ SEQUÊNCIA PNG — PORTFOLIO
 Resolução: 1100 × 1250 px. Fundo transparente (RGBA).
 Reprodução: 20 frames por segundo. Duração: 11 segundos.
 A sequência inclui os frames repetidos das pausas, para preservar o tempo original.
+
 Importar como sequência PNG a 20 fps e configurar repetição para reproduzir o loop.
 Exportação das imagens originais da versão v5 aprovada, antes da compressão GIF/WebP.
