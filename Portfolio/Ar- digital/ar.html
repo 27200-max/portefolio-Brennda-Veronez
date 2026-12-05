@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -9,8 +10,9 @@
 
     <title>Experiência AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./ar.css?v=40">
-    <link rel="stylesheet" href="./camara.css?v=40">
+    <link rel="stylesheet" href="./ar.css?v=52">
+
+    <link rel="stylesheet" href="./camara.css?v=52">
 
     <!-- BIBLIOTECAS AR -->
 
@@ -18,11 +20,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <!-- CODIGO DA EXPERIENCIA -->
+    <script defer src="./ar.js?v=52"></script>
 
-    <script src="./ar.js?v=40"></script>
-
-    <script defer src="./camara.js?v=40"></script>
+    <script defer src="./camara.js?v=52"></script>
 
 </head>
 
@@ -47,7 +47,7 @@
 
             <p>
                 Descobre o que se esconde
-                por detrás do selo dourado.
+                dentro do envelope.
             </p>
 
             <button id="iniciar-experiencia"
@@ -59,13 +59,14 @@
             </button>
 
             <p class="nota">
-                Abre o portefólio noutro ecrã,
-                aponta a câmara para o selo dourado
-                e ativa o som do teu dispositivo.
+                Aponta a câmara para o selo dourado
+                apresentado noutro ecrã.
+                Ativa o som do teu dispositivo
+                para uma melhor experiência.
             </p>
 
             <a class="regresso"
-               href="../Base%20Portfolio/index.html#realidade-aumentada">
+               href="../Base%20Portfolio/index.html#carta">
 
                 Voltar ao portefólio
 
@@ -125,7 +126,9 @@
             </div>
 
             <p id="texto-carregamento">
-                A iniciar a experiência...
+
+                A preparar a animação e o som...
+
             </p>
 
         </div>
@@ -169,7 +172,7 @@
             </button>
 
             <a class="regresso"
-               href="../Base%20Portfolio/index.html#realidade-aumentada">
+               href="../Base%20Portfolio/index.html#carta">
 
                 Voltar ao portefólio
 
@@ -181,13 +184,13 @@
 
 
     <!-- =====================================
-         INTERFACE DA CAMARA
+         INTERFACE DA EXPERIENCIA
     ====================================== -->
 
     <div id="interface-ar">
 
-        <a class="voltar"
-           href="../Base%20Portfolio/index.html#realidade-aumentada">
+        <a href="../Base%20Portfolio/index.html#carta"
+           class="voltar">
 
             ← Voltar ao portefólio
 
@@ -195,7 +198,7 @@
 
         <div class="instrucoes">
 
-            <h1>Experiência AR</h1>
+            <h1>Experiência AR Digital</h1>
 
             <p id="estado">
                 Aponta a câmara para o selo dourado.
@@ -204,7 +207,7 @@
         </div>
 
 
-        <!-- BOTAO CAMARA -->
+        <!-- CONFIGURACOES DA CAMARA -->
 
         <button id="camera-abrir"
                 type="button"
@@ -213,9 +216,6 @@
             Câmara
 
         </button>
-
-
-        <!-- PAINEL DE CONFIGURACAO -->
 
         <div id="camera-painel" hidden>
 
@@ -279,23 +279,31 @@
             <select id="camera-lista"></select>
 
             <button id="camera-trocar" type="button">
+
                 Usar esta câmara
+
             </button>
 
             <button id="camera-foco" type="button">
+
                 Ativar foco contínuo
+
             </button>
 
             <label class="camera-checkbox">
 
-                <input id="camera-toque" type="checkbox">
+                <input id="camera-toque"
+                       type="checkbox">
 
                 Focar ao tocar no ecrã
 
             </label>
 
-            <button id="camera-exposicao-auto" type="button">
+            <button id="camera-exposicao-auto"
+                    type="button">
+
                 Ativar exposição automática
+
             </button>
 
             <div class="camera-slider-titulo">
@@ -348,20 +356,22 @@
 
 
     <!-- =====================================
-         MINDAR V40
+         MINDAR - ESTABILIZACAO V52
     ====================================== -->
 
     <a-scene
-        id="cena-ar"
 
         mindar-image="
             imageTargetSrc: ./target%20selo.mind;
             autoStart: false;
             maxTrack: 1;
-            filterMinCF: 0.001;
-            filterBeta: 100;
-            warmupTolerance: 3;
-            missTolerance: 2;
+
+            filterMinCF: 0.0001;
+            filterBeta: 10;
+
+            warmupTolerance: 5;
+            missTolerance: 0;
+
             uiLoading: no;
             uiScanning: no;
             uiError: no;
@@ -382,7 +392,9 @@
         embedded>
 
         <a-camera
+
             position="0 0 0"
+
             look-controls="enabled: false">
 
         </a-camera>
@@ -391,13 +403,16 @@
         <!-- MARCADOR DO SELO -->
 
         <a-entity
+
             id="marcador"
+
             mindar-image-target="targetIndex: 0">
 
 
             <!-- ANIMACAO DO ENVELOPE -->
 
             <a-plane
+
                 id="animacao-envelope"
 
                 width="4.60"

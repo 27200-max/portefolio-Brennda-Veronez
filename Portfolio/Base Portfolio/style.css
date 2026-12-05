@@ -1,7 +1,6 @@
 /* ==================================================
    BRENNDA VERONEZ
-   V48 - RED VELVET RESPONSIVE
-   PROPORCOES ORIGINAIS DAS IMAGENS
+   V50 - RED VELVET RESPONSIVE
 ================================================== */
 
 /* FONTES LOCAIS */
@@ -80,20 +79,12 @@ body {
     overflow-x: clip;
     background: var(--vinho);
     color: #282017;
-
-    font-family:
-        'Maquina Elegante',
-        'Courier New',
-        monospace;
-
+    font-family: 'Maquina Elegante', 'Courier New', monospace;
     font-size: 1rem;
     font-weight: 400;
 }
 
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
     margin: 0;
 }
 
@@ -101,18 +92,12 @@ a {
     color: inherit;
 }
 
-
-/* PRESERVAR A QUALIDADE DAS IMAGENS */
-
 img {
     display: block;
     max-width: 100%;
     height: auto;
-
     object-fit: contain;
-
     image-rendering: auto;
-
     filter: none;
 }
 
@@ -146,7 +131,6 @@ img {
 
 header.menu-fixo {
     position: fixed !important;
-
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
@@ -158,18 +142,15 @@ header.menu-fixo {
     max-height: var(--altura-menu) !important;
 
     display: flex !important;
-
     align-items: center;
     justify-content: center;
 
     margin: 0 !important;
     padding: 0 !important;
-
     transform: none !important;
     aspect-ratio: auto !important;
 
     z-index: 1000;
-
     background: #510d17;
     color: var(--papel);
 
@@ -179,35 +160,27 @@ header.menu-fixo {
 
 .menu-fixo nav {
     position: static;
-
     width: 100%;
     height: 100%;
     min-height: 0;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     flex-wrap: nowrap;
 
     gap: clamp(14px, 2.8vw, 42px);
-
     padding: 0 18px;
     margin: 0;
-
     background: transparent;
 }
 
 .menu-fixo a {
     flex-shrink: 0;
-
     font-size: clamp(.72rem, .85vw, .95rem);
     line-height: 1.3;
-
     text-decoration: none;
     white-space: nowrap;
-
     padding: 5px 0;
 }
 
@@ -242,7 +215,6 @@ main {
     max-width: 1920px;
 
     margin: 0 auto;
-
     padding-top: var(--altura-menu);
 }
 
@@ -254,7 +226,6 @@ main {
     height: auto;
 
     aspect-ratio: 16 / 9;
-
     overflow: hidden;
 
     container-type: inline-size;
@@ -262,14 +233,8 @@ main {
     background: #e5d7b8;
 }
 
-
-/* ==================================================
-   FUNDOS COM PROPORCOES PRESERVADAS
-================================================== */
-
 .camada-fundo {
     position: absolute;
-
     inset: 0;
 
     width: 100%;
@@ -279,42 +244,34 @@ main {
     object-position: center;
 
     z-index: 1;
-
     pointer-events: none;
 }
 
 .imagem-sobreposta {
     position: absolute;
-
     z-index: 2;
 
     height: auto;
-
     object-fit: contain;
 }
 
 .caixa-visual {
     position: absolute;
-
     z-index: 3;
 }
 
 .imagem-caixa {
     width: 100%;
     height: 100%;
-
     object-fit: contain;
 }
 
 .conteudo-caixa {
     position: absolute;
-
     z-index: 4;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
 
     min-width: 0;
@@ -333,9 +290,7 @@ main {
 
 .secao-capa {
     aspect-ratio: 1415 / 786;
-
     margin: 0;
-
     background: #510d17;
 }
 
@@ -346,7 +301,6 @@ main {
     top: 0;
 
     width: 61%;
-
     aspect-ratio: 878 / 746;
 
     transform: translateX(-50%);
@@ -354,7 +308,6 @@ main {
 
 .conteudo-capa {
     inset: 30% 15% 13% 18%;
-
     justify-content: space-between;
 }
 
@@ -367,7 +320,6 @@ main {
         minmax(0, 1fr);
 
     gap: 1em;
-
     align-items: start;
 }
 
@@ -385,9 +337,7 @@ main {
 .contato-capa,
 .producao-capa {
     font-size: clamp(.5rem, .8cqw, .95rem);
-
     line-height: 1.35;
-
     overflow-wrap: anywhere;
 }
 
@@ -409,72 +359,57 @@ main {
     min-height: 0;
 
     padding: 0;
-
     color: var(--marfim);
 
     background:
         #d8c6a5
         url('imagens/fundo-carta.png')
-        center top / 100% auto repeat-y;
+        center center / cover no-repeat;
 }
-
-
-/* O FUNDO DE JORNAIS E MANTIDO SEM ESTICAR */
 
 .secao-experiencias > .camada-fundo {
     display: none;
 }
 
 
-/* ==================================================
-   PAPEL BORGONHA RASGADO
-
-   PROPORCAO ORIGINAL: 1448 x 1086
-================================================== */
+/* PAPEL BORGONHA RASGADO */
 
 .ar-editorial {
     position: relative;
-
     isolation: isolate;
-
     z-index: 2;
 
-    width: min(100%, 1448px);
+    width: 100%;
+    max-width: 1448px;
+    min-height: 0;
 
     aspect-ratio: 1448 / 1086;
 
     margin: 0 auto;
-
-    padding: 7% 9%;
+    padding: 7% 10%;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
 
-    background: transparent;
+    background: transparent !important;
 
     border: none;
-
     border-radius: 0;
-
     box-shadow: none;
 
     container-type: inline-size;
 }
 
-
-/* IMAGEM COMPLETA DO PAPEL */
-
 .ar-editorial::before {
     content: '';
-
     display: block;
 
     position: absolute;
-
     inset: 0;
+
+    width: 100%;
+    height: 100%;
 
     z-index: -1;
 
@@ -482,23 +417,23 @@ main {
         url('imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png');
 
     background-position: center;
-
     background-repeat: no-repeat;
+    background-size: cover;
 
-    background-size: contain;
+    border: none;
+    filter: none;
 
     pointer-events: none;
 }
 
 .ar-editorial::after {
-    content: none;
-    display: none;
+    content: none !important;
+    display: none !important;
+    background: none !important;
 }
 
 
-/* ==================================================
-   CABECALHO DAS EXPERIENCIAS
-================================================== */
+/* CABECALHO DAS EXPERIENCIAS */
 
 .ar-cabecalho {
     position: relative;
@@ -506,18 +441,15 @@ main {
     width: 100%;
 
     margin: 0 auto 2.5cqw;
-
     text-align: center;
 }
 
 .ar-cabecalho h2 {
     font-family: Georgia, serif;
-
     font-style: italic;
     font-weight: 400;
 
     font-size: clamp(2rem, 5cqw, 4.5rem);
-
     line-height: 1.12;
 
     color: var(--marfim);
@@ -525,32 +457,20 @@ main {
 
 .ar-cabecalho p {
     font-family: Georgia, serif;
-
     font-size: clamp(.95rem, 1.8cqw, 1.55rem);
-
     font-style: italic;
-
     line-height: 1.4;
-
     letter-spacing: .03em;
-
     color: #f3d9a1;
 }
 
 .ar-sobretitulo {
     display: block;
 
-    font-family:
-        'Maquina Elegante',
-        Georgia,
-        serif;
-
+    font-family: 'Maquina Elegante', Georgia, serif;
     font-size: clamp(.65rem, 1.05cqw, .9rem);
-
     font-weight: 700;
-
     line-height: 1.5;
-
     letter-spacing: .13em;
 
     color: #f3d9a1;
@@ -561,53 +481,43 @@ main {
 
 .ar-ornamento {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 15px;
-
     width: min(280px, 75%);
 
     margin: 1.2cqw auto;
-
     color: var(--dourado);
 }
 
 .ar-ornamento span {
     display: block;
-
     flex: 1;
-
     height: 1px;
 
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #d6b478
-        );
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6b478
+    );
 }
 
 .ar-ornamento span:last-child {
-    background:
-        linear-gradient(
-            90deg,
-            #d6b478,
-            transparent
-        );
+    background: linear-gradient(
+        90deg,
+        #d6b478,
+        transparent
+    );
 }
 
 .ar-ornamento b {
     font-size: 19px;
-
     font-weight: 400;
 }
 
 
-/* ==================================================
-   ORGANIZACAO DAS DUAS EXPERIENCIAS
-================================================== */
+/* ORGANIZACAO DAS DUAS EXPERIENCIAS */
 
 .ar-experiencia {
     display: grid;
@@ -617,39 +527,36 @@ main {
         minmax(0, 1fr);
 
     align-items: center;
-
     gap: 4cqw;
+
+    background: transparent;
 }
 
 .ar-descricao {
     min-width: 0;
+    background: transparent;
 }
 
 .ar-descricao h3 {
     font-family: Georgia, serif;
-
     font-style: italic;
     font-weight: 400;
 
     font-size: clamp(1.55rem, 3.4cqw, 3.2rem);
-
     line-height: 1.12;
 
     color: var(--marfim);
-
     margin: 8px 0;
 }
 
 .ar-descricao h3::after {
     content: '';
-
     display: block;
 
     width: 65px;
     height: 1px;
 
     margin: 1.2cqw 0;
-
     background: var(--dourado);
 }
 
@@ -657,136 +564,99 @@ main {
     max-width: 44ch;
 
     font-size: clamp(.85rem, 1.55cqw, 1.15rem);
-
     line-height: 1.55;
 
     color: var(--marfim);
-
     overflow-wrap: break-word;
 }
 
 
-/* ==================================================
-   SELOS ORIGINAIS SEM FUNDO
-================================================== */
+/* SELOS ORIGINAIS SEM FUNDO */
 
 .ar-visual {
     min-width: 0;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     text-align: center;
+    background: transparent;
 }
 
 .ar-visual-carta {
     padding: 0;
 }
 
-
-/* SELO DIGITAL */
-
 .ar-visual #selo-carta.ar-selo-original {
     position: static;
-
     display: block;
 
     width: min(100%, 380px);
-
     max-width: 100%;
-
     height: auto;
 
     margin: 0 auto;
 
     object-fit: contain;
-
     transform: none;
-
     filter: none;
-
     opacity: 1;
 
     background: transparent;
-
     image-rendering: auto;
 
     user-select: none;
-
     -webkit-user-drag: none;
 }
-
-
-/* SELO FISICO FLORAL */
 
 .ar-visual-fisica img,
 .ar-visual-fisica #selo-flor-fisico {
     display: block;
 
     width: min(100%, 310px) !important;
-
     max-width: 100% !important;
-
     height: auto !important;
 
     margin: 0 auto;
 
     object-fit: contain;
-
     background: transparent;
-
     filter: none;
-
     image-rendering: auto;
 }
 
 
-/* ==================================================
-   BOTOES RED VELVET
-================================================== */
+/* BOTOES RED VELVET */
 
 .ar-botao {
     display: inline-flex;
-
     justify-content: center;
     align-items: center;
 
     gap: 14px;
-
     max-width: 100%;
-
     min-height: 44px;
 
     margin-top: 1.5cqw;
-
     padding: 12px 24px;
 
     color: var(--marfim);
 
-    background:
-        linear-gradient(
-            115deg,
-            #79273a,
-            #390912
-        );
+    background: linear-gradient(
+        115deg,
+        #79273a,
+        #390912
+    );
 
     border: 1px solid var(--dourado);
-
     border-radius: 40px;
 
-    font-family:
-        'Maquina Elegante',
-        Georgia,
-        serif;
-
+    font-family: 'Maquina Elegante', Georgia, serif;
     font-size: clamp(.85rem, 1.3cqw, 1.1rem);
-
     font-weight: 700;
 
     text-align: center;
-
     text-decoration: none;
 
     box-shadow: 0 5px 14px #23050c44;
@@ -799,9 +669,7 @@ main {
 
 .ar-botao:hover {
     background: var(--dourado);
-
     color: #390912;
-
     transform: translateY(-2px);
 }
 
@@ -810,34 +678,25 @@ main {
 }
 
 
-/* ==================================================
-   DIVISOR ENTRE AS EXPERIENCIAS
-================================================== */
+/* DIVISOR ENTRE AS EXPERIENCIAS */
 
 .ar-divisor {
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 22px;
-
     width: 95%;
 
     margin: 2.5cqw auto;
-
     color: var(--dourado);
 }
 
 .ar-divisor::before,
 .ar-divisor::after {
     content: '';
-
     flex: 1;
-
     height: 1px;
-
     background: #d6b47888;
 }
 
@@ -846,50 +705,37 @@ main {
 }
 
 
-/* ==================================================
-   AVISO DA AR FISICA
-================================================== */
+/* AVISO DA AR FISICA */
 
 .ar-descricao .ar-aviso {
     margin-top: 12px;
-
     padding: 10px 12px;
 
     border-left: 1px solid var(--dourado);
 
     background: #35091155;
-
     color: var(--marfim);
 
     font-size: clamp(.75rem, 1.2cqw, .95rem);
-
     line-height: 1.5;
 }
 
 .ar-aviso strong {
     display: block;
-
     margin-bottom: 5px;
-
     color: #f3d9a1;
 }
 
 .ar-pdf-pendente {
     display: block;
-
     margin-top: 10px;
-
     color: #f3d9a1;
-
     font-size: .8rem;
 }
 
 
 /* ==================================================
    SECCAO 03 - SOBRE MIM
-
-   FOTOGRAFIA GRANDE
-   TEXTO AO LADO
 ================================================== */
 
 .secao-sobre-mim {
@@ -902,41 +748,32 @@ main {
         minmax(0, 57fr);
 
     align-items: center;
-
     justify-content: center;
 
     gap: 0;
-
     padding: 3% 3%;
 }
 
 .retrato {
     position: relative;
-
     inset: auto;
 
     width: 100%;
-
     max-width: 680px;
-
     max-height: 100%;
-
     height: auto;
 
     justify-self: end;
 
     object-fit: contain;
-
     z-index: 2;
 }
 
 .quadro-apresentacao {
     position: relative;
-
     inset: auto;
 
     width: 100%;
-
     max-width: 1000px;
 
     aspect-ratio: 753 / 638;
@@ -946,17 +783,13 @@ main {
 
 .biografia {
     inset: 23% 10% 16% 19%;
-
     gap: .75em;
 
     font-size: clamp(.7rem, 1.15cqw, 1.45rem);
-
     line-height: 1.4;
 
     text-align: left;
-
     hyphens: auto;
-
     overflow-wrap: break-word;
 }
 
@@ -970,14 +803,9 @@ main {
     aspect-ratio: 1369 / 769;
 }
 
-
-/* FUNDO ORIGINAL CONTINUO */
-
 .fundo-formacao-continuo {
     height: 200%;
-
     object-fit: contain;
-
     object-position: center top;
 }
 
@@ -985,51 +813,38 @@ main {
     top: -100%;
 }
 
-
-/* CARTOES AUMENTADOS */
-
 .cartao-formacao {
     width: 33%;
-
     aspect-ratio: 366 / 228;
 }
 
 .cartao-ensino-secundario {
     left: 15%;
-
     top: 7%;
 }
 
 .cartao-design-multimedia {
     left: 54%;
-
     top: 12%;
 }
 
 .cartao-administracao {
     left: 15%;
-
     top: 50%;
 }
 
 .cartao-curso-blender {
     left: 54%;
-
     top: 55%;
 }
-
-
-/* TEXTO DOS CARTOES */
 
 .texto-formacao {
     inset: 18% 8% 12% 31%;
 
     align-items: center;
-
     text-align: center;
 
     font-size: clamp(.72rem, 1.4cqw, 1.65rem);
-
     line-height: 1.25;
 
     overflow-wrap: break-word;
@@ -1037,9 +852,7 @@ main {
 
 .texto-formacao h3 {
     font: inherit;
-
     font-weight: 700;
-
     color: #753225;
 }
 
@@ -1050,15 +863,12 @@ main {
 
 .grade-habilidades {
     position: absolute;
-
     z-index: 3;
 
     left: 15%;
-
     top: 7%;
 
     width: 70%;
-
     height: 80%;
 
     display: grid;
@@ -1067,7 +877,6 @@ main {
         repeat(2, minmax(0, 1fr));
 
     align-content: space-between;
-
     align-items: center;
 
     gap: 2rem 5%;
@@ -1075,9 +884,7 @@ main {
 
 .etiqueta-programa {
     position: relative;
-
     width: 100%;
-
     aspect-ratio: 285 / 89;
 }
 
@@ -1085,41 +892,119 @@ main {
     inset: 17% 7% 15% 37%;
 
     align-items: center;
-
     text-align: center;
 
     font-size: clamp(.75rem, 1.45cqw, 1.7rem);
-
     line-height: 1.2;
 }
 
 
 /* ==================================================
    SECCAO 06 - ABERTURA DOS TRABALHOS
+
+   V50 - CORRECAO DO ALINHAMENTO
 ================================================== */
 
 .secao-abertura-trabalhos {
+    position: relative;
     aspect-ratio: 1367 / 768;
 }
 
+
+/* MOLDURA BRANCA */
+
 .quadro-trabalhos {
+    position: absolute;
+
     left: 50%;
+    top: 50%;
 
-    top: 13%;
-
-    width: 56%;
+    width: 62%;
+    height: auto;
 
     aspect-ratio: 788 / 552;
 
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+
+    overflow: hidden;
 }
 
-.quadro-trabalhos .conteudo-caixa {
-    inset: 29% 14%;
-}
 
-.quadro-trabalhos h2 img {
+/* IMAGEM ORIGINAL DA MOLDURA */
+
+.quadro-trabalhos > .imagem-caixa {
+    position: relative;
+
+    display: block;
+
     width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0;
+}
+
+
+/* CENTRAR O TITULO DENTRO DA MOLDURA */
+
+.quadro-trabalhos > h2#titulo-trabalhos {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    display: flex !important;
+
+    flex-direction: row;
+
+    justify-content: center !important;
+    align-items: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+
+    z-index: 4;
+
+    text-align: center;
+}
+
+
+/* IMAGEM DA PALAVRA TRABALHOS */
+
+.quadro-trabalhos > h2#titulo-trabalhos > img {
+    position: static !important;
+
+    display: block !important;
+
+    width: 65% !important;
+    max-width: 65% !important;
+
+    height: auto !important;
+    max-height: 55% !important;
+
+    flex: 0 1 auto;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    transform: none !important;
+
+    image-rendering: auto;
 }
 
 
@@ -1129,7 +1014,6 @@ main {
 
 .sequencia-galeria {
     position: relative;
-
     isolation: isolate;
 
     background:
@@ -1144,19 +1028,14 @@ main {
 
 .secao-galeria {
     z-index: 2;
-
     aspect-ratio: auto;
-
     height: auto;
-
     background: transparent;
 }
 
 .imagem-trabalho {
     height: auto;
-
     object-fit: contain;
-
     image-rendering: auto;
 }
 
@@ -1165,7 +1044,6 @@ main {
 
 .legenda {
     height: auto;
-
     aspect-ratio: 675 / 565;
 }
 
@@ -1173,15 +1051,12 @@ main {
     inset: 39% 20% 30% 47%;
 
     align-items: center;
-
     text-align: center;
 
     color: #6e1f20;
 
     font-size: clamp(.65rem, 1.3cqw, 1.5rem);
-
     font-weight: 700;
-
     line-height: 1.25;
 
     overflow-wrap: break-word;
@@ -1189,7 +1064,6 @@ main {
 
 .legenda h2 span {
     color: #282017;
-
     font-weight: 700;
 }
 
@@ -1204,33 +1078,25 @@ main {
 
 .imagem-poster {
     left: 3%;
-
     top: 3%;
-
     width: 40%;
 }
 
 .imagem-cartaz {
     left: 44%;
-
     top: 35%;
-
     width: 26%;
 }
 
 .imagem-flyer {
     left: 71%;
-
     top: 35%;
-
     width: 26%;
 }
 
 .legenda-cartazes {
     left: 43%;
-
     top: 2%;
-
     width: 43%;
 
     aspect-ratio: 675 / 396;
@@ -1251,17 +1117,13 @@ main {
 
 .trabalho-lampada {
     left: 3%;
-
     top: 3%;
-
     width: 39%;
 }
 
 .legenda-lampada {
     left: 44%;
-
     top: 14%;
-
     width: 45%;
 }
 
@@ -1276,25 +1138,19 @@ main {
 
 .imagem-personagem-colorida {
     left: 3%;
-
     top: 2%;
-
     width: 31%;
 }
 
 .imagem-personagem-preto-branco {
     left: 36%;
-
     top: 2%;
-
     width: 31%;
 }
 
 .legenda-personagens {
     left: 68%;
-
     top: 24%;
-
     width: 30%;
 
     aspect-ratio: 508 / 336;
@@ -1304,7 +1160,6 @@ main {
     inset: 39% 22% 30% 43%;
 
     font-size: clamp(.6rem, 1.1cqw, 1.3rem);
-
     line-height: 1.15;
 }
 
@@ -1319,89 +1174,48 @@ main {
 
 .trabalho-cenario {
     left: 61%;
-
     top: 1%;
-
     width: 35.5%;
 }
 
 .legenda-cenario {
     left: 8%;
-
     top: 7%;
-
     width: 45%;
 }
 
 
 /* ==================================================
-   TABLETS E ECRAS INTERMEDIOS
+   ECRAS INTERMEDIOS
 ================================================== */
 
 @media (max-width: 1200px) {
 
-    /*
-       O conteudo pode crescer sem obrigar
-       a imagem do papel a esticar.
-
-       As extremidades usam a imagem original.
-    */
-
     .ar-editorial {
         aspect-ratio: auto;
-
         width: 100%;
 
         padding: 10% 10%;
 
-        background:
-            linear-gradient(
-                #510d17,
-                #510d17
-            )
-            center / 90% calc(100% - 18vw)
-            no-repeat;
-    }
-
-    .ar-editorial::before,
-    .ar-editorial::after {
-        content: '';
-
-        display: block;
-
-        position: absolute;
-
-        left: 0;
-        right: 0;
-
-        height: 20vw;
-
-        max-height: 240px;
-
-        z-index: -1;
-
-        background-image:
-            url('imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png');
-
-        background-repeat: no-repeat;
-
-        background-size: 100% auto;
-
-        pointer-events: none;
+        background: transparent !important;
     }
 
     .ar-editorial::before {
-        top: 0;
-        bottom: auto;
+        position: absolute;
+        inset: 0;
 
-        background-position: center top;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     .ar-editorial::after {
-        top: auto;
-        bottom: 0;
-
-        background-position: center bottom;
+        content: none !important;
+        display: none !important;
     }
 
     .ar-cabecalho {
@@ -1427,7 +1241,6 @@ main {
     .ar-botao {
         margin-top: 20px;
     }
-
 }
 
 
@@ -1451,7 +1264,6 @@ main {
             minmax(0, 60fr);
 
         gap: 0;
-
         padding: 3% 2%;
     }
 
@@ -1465,9 +1277,7 @@ main {
 
     .biografia {
         font-size: clamp(.65rem, 1.25cqw, 1.2rem);
-
         line-height: 1.3;
-
         gap: .55em;
     }
 
@@ -1491,7 +1301,6 @@ main {
 
     .grade-habilidades {
         left: 14%;
-
         width: 72%;
     }
 
@@ -1499,6 +1308,9 @@ main {
         font-size: clamp(.72rem, 1.5cqw, 1.4rem);
     }
 
+    .quadro-trabalhos {
+        width: 62%;
+    }
 }
 
 
@@ -1525,17 +1337,13 @@ main {
             repeat(2, minmax(0, 1fr));
 
         gap: 2px 10px;
-
         padding: 6px 12px;
     }
 
     .menu-fixo a {
         text-align: center;
-
         font-size: .75rem;
-
         padding: 4px 0;
-
         white-space: normal;
     }
 
@@ -1548,13 +1356,10 @@ main {
 
     .secao-capa {
         display: flex;
-
         align-items: center;
-
         justify-content: center;
 
         aspect-ratio: auto;
-
         min-height: 0;
 
         padding: 15px 10px;
@@ -1566,11 +1371,9 @@ main {
 
     .caderno-capa {
         position: relative;
-
         inset: auto;
 
         width: min(100%, 600px);
-
         transform: none;
     }
 
@@ -1579,7 +1382,6 @@ main {
     .producao-capa,
     .contato-capa {
         font-size: clamp(.5rem, 1.8vw, .9rem);
-
         line-height: 1.4;
     }
 
@@ -1588,31 +1390,33 @@ main {
 
     .secao-experiencias {
         aspect-ratio: auto;
-
         padding: 0;
     }
 
     .ar-editorial {
         width: 100%;
-
         aspect-ratio: auto;
 
-        padding: 13% 10% 15%;
+        padding: 13% 12% 15%;
 
-        background:
-            linear-gradient(
-                #510d17,
-                #510d17
-            )
-            center / 90% calc(100% - 18vw)
-            no-repeat;
+        background: transparent !important;
     }
 
-    .ar-editorial::before,
-    .ar-editorial::after {
-        height: 25vw;
+    .ar-editorial::before {
+        inset: 0;
 
-        background-size: 100% auto;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .ar-editorial::after {
+        content: none !important;
+        display: none !important;
     }
 
     .ar-cabecalho {
@@ -1625,7 +1429,6 @@ main {
 
     .ar-cabecalho p {
         font-size: 1.05rem;
-
         line-height: 1.5;
     }
 
@@ -1635,7 +1438,6 @@ main {
 
     .ar-experiencia {
         grid-template-columns: minmax(0, 1fr);
-
         gap: 25px;
     }
 
@@ -1657,13 +1459,10 @@ main {
 
     .ar-descricao p {
         margin-left: auto;
-
         margin-right: auto;
 
         font-size: 1rem;
-
         line-height: 1.65;
-
         max-width: 40ch;
     }
 
@@ -1672,9 +1471,7 @@ main {
 
     .ar-visual #selo-carta.ar-selo-original {
         width: min(100%, 380px);
-
         max-width: 100%;
-
         height: auto;
     }
 
@@ -1688,7 +1485,6 @@ main {
     .ar-visual-fisica img,
     .ar-visual-fisica #selo-flor-fisico {
         width: min(100%, 300px) !important;
-
         height: auto !important;
     }
 
@@ -1697,15 +1493,12 @@ main {
 
     .ar-botao {
         width: 100%;
-
         min-height: 48px;
 
         padding: 16px 12px;
-
         margin-top: 22px;
 
         font-size: .95rem;
-
         gap: 10px;
     }
 
@@ -1726,13 +1519,10 @@ main {
         grid-template-columns: minmax(0, 1fr);
 
         align-items: center;
-
         justify-content: center;
 
         aspect-ratio: auto;
-
         padding: 25px 12px 40px;
-
         gap: 0;
 
         background:
@@ -1747,29 +1537,23 @@ main {
 
     .retrato {
         position: relative;
-
         inset: auto;
 
         width: min(78%, 430px);
-
         height: auto;
 
         justify-self: center;
-
         margin-bottom: -2%;
     }
 
     .quadro-apresentacao {
         position: relative;
-
         inset: auto;
 
         width: min(100%, 620px);
-
         height: auto;
 
         aspect-ratio: 753 / 638;
-
         justify-self: center;
     }
 
@@ -1777,9 +1561,7 @@ main {
         inset: 23% 10% 16% 19%;
 
         font-size: clamp(.6rem, 2.3vw, 1.05rem);
-
         line-height: 1.3;
-
         gap: .55em;
 
         text-align: left;
@@ -1790,15 +1572,11 @@ main {
 
     .secao-escolaridade {
         display: flex;
-
         flex-direction: column;
-
         align-items: center;
 
         aspect-ratio: auto;
-
         padding: 35px 12px;
-
         gap: 18px;
 
         background:
@@ -1813,7 +1591,6 @@ main {
 
     .cartao-formacao {
         position: relative;
-
         inset: auto;
 
         width: min(96%, 460px);
@@ -1825,7 +1602,6 @@ main {
         inset: 18% 8% 12% 31%;
 
         font-size: clamp(.8rem, 3.3vw, 1.25rem);
-
         line-height: 1.25;
     }
 
@@ -1834,13 +1610,10 @@ main {
 
     .secao-habilidades {
         display: flex;
-
         align-items: center;
-
         justify-content: center;
 
         aspect-ratio: auto;
-
         padding: 40px 12px;
 
         background:
@@ -1855,21 +1628,17 @@ main {
 
     .grade-habilidades {
         position: relative;
-
         inset: auto;
 
         width: min(92%, 460px);
-
         height: auto;
 
         grid-template-columns: minmax(0, 1fr);
-
         gap: 20px;
     }
 
     .etiqueta-programa {
         width: 100%;
-
         aspect-ratio: 285 / 89;
     }
 
@@ -1878,28 +1647,67 @@ main {
     }
 
 
-    /* ABERTURA DOS TRABALHOS */
+    /* ==================================================
+       TRABALHOS - TITULO CENTRADO NO TELEMOVEL
+    ================================================== */
 
     .secao-abertura-trabalhos {
         display: flex;
-
         align-items: center;
-
         justify-content: center;
 
-        aspect-ratio: 1367 / 768;
+        aspect-ratio: auto;
+        min-height: 0;
 
-        padding: 15px;
+        padding: 20px 10px;
+    }
+
+    .secao-abertura-trabalhos > .camada-fundo {
+        object-fit: cover;
+        object-position: center;
     }
 
     .quadro-trabalhos {
         position: relative;
-
         inset: auto;
 
-        width: min(85%, 580px);
+        width: min(92%, 620px);
+        height: auto;
+
+        aspect-ratio: 788 / 552;
 
         transform: none;
+    }
+
+    .quadro-trabalhos > h2#titulo-trabalhos {
+        position: absolute !important;
+
+        inset: 0 !important;
+
+        width: auto !important;
+        height: auto !important;
+
+        display: flex !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .quadro-trabalhos > h2#titulo-trabalhos > img {
+        width: 65% !important;
+        max-width: 65% !important;
+
+        height: auto !important;
+        max-height: 55% !important;
+
+        margin: 0 !important;
+
+        object-fit: contain !important;
+
+        transform: none !important;
     }
 
 
@@ -1914,27 +1722,21 @@ main {
 
     .secao-galeria {
         display: flex;
-
         flex-direction: column;
-
         align-items: center;
 
         aspect-ratio: auto;
-
         height: auto;
 
         padding: 35px 20px;
-
         gap: 24px;
     }
 
     .secao-galeria .imagem-trabalho {
         position: relative;
-
         inset: auto;
 
         width: min(100%, 440px);
-
         height: auto;
 
         object-fit: contain;
@@ -1942,24 +1744,20 @@ main {
 
     .secao-galeria .legenda {
         position: relative;
-
         inset: auto;
 
         width: min(100%, 480px);
-
         order: -1;
     }
 
     .legenda .conteudo-caixa {
         font-size: clamp(.8rem, 3.4vw, 1.3rem);
-
         line-height: 1.2;
     }
 
     .legenda-personagens .conteudo-caixa {
         font-size: clamp(.7rem, 3vw, 1.2rem);
     }
-
 }
 
 
@@ -1971,7 +1769,6 @@ main {
 
     .menu-fixo nav {
         gap: 2px 5px;
-
         padding: 5px 8px;
     }
 
@@ -1980,7 +1777,7 @@ main {
     }
 
     .ar-editorial {
-        padding: 15% 9% 17%;
+        padding: 15% 10% 17%;
     }
 
     .ar-cabecalho h2 {
@@ -1997,7 +1794,6 @@ main {
 
     .biografia {
         font-size: .6rem;
-
         line-height: 1.25;
     }
 
@@ -2008,7 +1804,6 @@ main {
     .etiqueta-programa .conteudo-caixa {
         font-size: .85rem;
     }
-
 }
 
 
@@ -2025,5 +1820,4 @@ main {
     .ar-botao {
         transition: none;
     }
-
 }
