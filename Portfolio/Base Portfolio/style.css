@@ -1,7 +1,10 @@
+
 /* ==================================================
    BRENNDA VERONEZ
-   V50 - RED VELVET RESPONSIVE
+   V76 - RED VELVET RESPONSIVE
+   ACESSOS AOS PROJETOS AR
 ================================================== */
+
 
 /* FONTES LOCAIS */
 
@@ -47,7 +50,7 @@
 
 
 /* ==================================================
-   CONFIGURACOES GERAIS
+   CONFIGURAÇÕES GERAIS
 ================================================== */
 
 :root {
@@ -285,7 +288,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 01 - CAPA
+   SECÇÃO 01 - CAPA
 ================================================== */
 
 .secao-capa {
@@ -348,7 +351,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 02 - EXPERIENCIAS AR
+   SECÇÃO 02 - EXPERIÊNCIAS AR
 ================================================== */
 
 .secao-experiencias {
@@ -383,7 +386,7 @@ main {
     max-width: 1448px;
     min-height: 0;
 
-    aspect-ratio: 1448 / 1086;
+    aspect-ratio: auto;
 
     margin: 0 auto;
     padding: 7% 10%;
@@ -433,11 +436,10 @@ main {
 }
 
 
-/* CABECALHO DAS EXPERIENCIAS */
+/* CABEÇALHO DAS EXPERIÊNCIAS */
 
 .ar-cabecalho {
     position: relative;
-
     width: 100%;
 
     margin: 0 auto 2.5cqw;
@@ -517,7 +519,7 @@ main {
 }
 
 
-/* ORGANIZACAO DAS DUAS EXPERIENCIAS */
+/* ORGANIZAÇÃO DAS DUAS EXPERIÊNCIAS */
 
 .ar-experiencia {
     display: grid;
@@ -627,7 +629,23 @@ main {
 }
 
 
-/* BOTOES RED VELVET */
+/* ==================================================
+   BOTÕES DAS EXPERIÊNCIAS AR
+================================================== */
+
+.ar-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 22px;
+}
+
+
+/* BOTÃO PRINCIPAL - INICIAR EXPERIÊNCIA */
 
 .ar-botao {
     display: inline-flex;
@@ -635,10 +653,12 @@ main {
     align-items: center;
 
     gap: 14px;
+
+    width: min(100%, 340px);
     max-width: 100%;
     min-height: 44px;
 
-    margin-top: 1.5cqw;
+    margin: 0;
     padding: 12px 24px;
 
     color: var(--marfim);
@@ -678,7 +698,62 @@ main {
 }
 
 
-/* DIVISOR ENTRE AS EXPERIENCIAS */
+/* NOVO BOTÃO - VER PROJETO */
+
+.ar-botao-projeto {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    width: min(100%, 340px);
+    max-width: 100%;
+    min-height: 44px;
+
+    padding: 12px 24px;
+
+    color: var(--dourado);
+    background: transparent;
+
+    border: 1px solid #d6b47899;
+    border-radius: 40px;
+
+    font-family: 'Maquina Elegante', Georgia, serif;
+    font-size: clamp(.85rem, 1.2cqw, 1rem);
+    font-weight: 400;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.ar-botao-projeto:hover {
+    color: var(--marfim);
+    background: #d6b47822;
+    border-color: var(--dourado);
+
+    transform: translateY(-2px);
+}
+
+.ar-botao-projeto:focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+.ar-botao-projeto span {
+    color: inherit;
+    font-size: 1.1em;
+}
+
+
+/* DIVISOR ENTRE AS EXPERIÊNCIAS */
 
 .ar-divisor {
     display: flex;
@@ -705,7 +780,7 @@ main {
 }
 
 
-/* AVISO DA AR FISICA */
+/* AVISO DA AR FÍSICA */
 
 .ar-descricao .ar-aviso {
     margin-top: 12px;
@@ -735,7 +810,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 03 - SOBRE MIM
+   SECÇÃO 03 - SOBRE MIM
 ================================================== */
 
 .secao-sobre-mim {
@@ -795,7 +870,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 04 - ESCOLARIDADE
+   SECÇÃO 04 - ESCOLARIDADE
 ================================================== */
 
 .secao-escolaridade,
@@ -858,7 +933,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 05 - HABILIDADES
+   SECÇÃO 05 - HABILIDADES
 ================================================== */
 
 .grade-habilidades {
@@ -900,9 +975,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 06 - ABERTURA DOS TRABALHOS
-
-   V50 - CORRECAO DO ALINHAMENTO
+   SECÇÃO 06 - ABERTURA DOS TRABALHOS
 ================================================== */
 
 .secao-abertura-trabalhos {
@@ -947,7 +1020,7 @@ main {
 }
 
 
-/* CENTRAR O TITULO DENTRO DA MOLDURA */
+/* CENTRAR O TÍTULO DENTRO DA MOLDURA */
 
 .quadro-trabalhos > h2#titulo-trabalhos {
     position: absolute !important;
@@ -1069,7 +1142,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 07 - CARTAZES
+   SECÇÃO 07 - CARTAZES
 ================================================== */
 
 .secao-cartazes {
@@ -1108,7 +1181,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 08 - ILUSTRACAO VETORIAL
+   SECÇÃO 08 - ILUSTRAÇÃO VETORIAL
 ================================================== */
 
 .secao-ilustracao-vetorial {
@@ -1129,7 +1202,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 09 - PERSONAGENS
+   SECÇÃO 09 - PERSONAGENS
 ================================================== */
 
 .secao-personagens {
@@ -1165,7 +1238,7 @@ main {
 
 
 /* ==================================================
-   SECCAO 10 - CENARIO
+   SECÇÃO 10 - CENÁRIO
 ================================================== */
 
 .secao-cenario {
@@ -1186,7 +1259,7 @@ main {
 
 
 /* ==================================================
-   ECRAS INTERMEDIOS
+   ECRÃS INTERMÉDIOS
 ================================================== */
 
 @media (max-width: 1200px) {
@@ -1238,9 +1311,10 @@ main {
         margin: 35px auto;
     }
 
-    .ar-botao {
+    .ar-acoes {
         margin-top: 20px;
     }
+
 }
 
 
@@ -1256,6 +1330,14 @@ main {
 
     .ar-descricao h3 {
         font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    }
+
+    .ar-acoes {
+        gap: 10px;
+    }
+
+    .ar-botao-projeto {
+        font-size: .9rem;
     }
 
     .secao-sobre-mim {
@@ -1311,11 +1393,12 @@ main {
     .quadro-trabalhos {
         width: 62%;
     }
+
 }
 
 
 /* ==================================================
-   TELEMOVEIS
+   TELEMÓVEIS
 ================================================== */
 
 @media (max-width: 720px) {
@@ -1386,7 +1469,7 @@ main {
     }
 
 
-    /* EXPERIENCIAS AR */
+    /* EXPERIÊNCIAS AR */
 
     .secao-experiencias {
         aspect-ratio: auto;
@@ -1476,7 +1559,7 @@ main {
     }
 
 
-    /* SELO FISICO */
+    /* SELO FÍSICO */
 
     .ar-visual-fisica {
         grid-row: 1;
@@ -1489,14 +1572,26 @@ main {
     }
 
 
-    /* BOTOES */
+    /* BOTÕES DAS EXPERIÊNCIAS E PROJETOS */
 
-    .ar-botao {
+    .ar-acoes {
+        align-items: center;
+
         width: 100%;
+
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .ar-botao,
+    .ar-botao-projeto {
+        width: 100%;
+        max-width: 400px;
+
         min-height: 48px;
 
-        padding: 16px 12px;
-        margin-top: 22px;
+        padding: 14px 12px;
+        margin: 0;
 
         font-size: .95rem;
         gap: 10px;
@@ -1647,9 +1742,7 @@ main {
     }
 
 
-    /* ==================================================
-       TRABALHOS - TITULO CENTRADO NO TELEMOVEL
-    ================================================== */
+    /* TRABALHOS - TÍTULO CENTRADO */
 
     .secao-abertura-trabalhos {
         display: flex;
@@ -1758,11 +1851,12 @@ main {
     .legenda-personagens .conteudo-caixa {
         font-size: clamp(.7rem, 3vw, 1.2rem);
     }
+
 }
 
 
 /* ==================================================
-   TELEMOVEIS MUITO PEQUENOS
+   TELEMÓVEIS MUITO PEQUENOS
 ================================================== */
 
 @media (max-width: 360px) {
@@ -1788,7 +1882,8 @@ main {
         font-size: 1.7rem;
     }
 
-    .ar-botao {
+    .ar-botao,
+    .ar-botao-projeto {
         font-size: .85rem;
     }
 
@@ -1804,6 +1899,7 @@ main {
     .etiqueta-programa .conteudo-caixa {
         font-size: .85rem;
     }
+
 }
 
 
@@ -1817,7 +1913,14 @@ main {
         scroll-behavior: auto;
     }
 
-    .ar-botao {
+    .ar-botao,
+    .ar-botao-projeto {
         transition: none;
     }
+
+    .ar-botao:hover,
+    .ar-botao-projeto:hover {
+        transform: none;
+    }
+
 }
