@@ -3,636 +3,284 @@
 <html lang="pt-PT">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <title>Experiência AR Digital | Brennda Veronez</title>
+    <meta name="description"
+          content="Experiência de realidade aumentada através do reconhecimento de um selo digital.">
 
-    <!-- ESTILOS -->
+    <title>Experiência AR Digital</title>
 
-    <link rel="stylesheet" href="./ar.css?v=58">
-    <link rel="stylesheet" href="./camara.css?v=58">
-
-    <!-- AFRAME E MINDAR -->
+    <link rel="stylesheet" href="./ar.css?v=61">
+    <link rel="stylesheet" href="./camara.css?v=61">
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-    <!-- JAVASCRIPT V58 -->
-
-    <script defer src="./ar.js?v=58"></script> 
-
-    <script defer src="./camara.js?v=58"></script>
-
-    <style>
-
-        [hidden] {
-            display: none !important;
-        }
-
-        #som-envelope {
-            display: none;
-        }
-
-        #ativar-som {
-
-            position: fixed;
-
-            bottom: 30px;
-            left: 50%;
-
-            transform: translateX(-50%);
-
-            z-index: 9999;
-
-            padding: 12px 24px;
-
-            color: #f3ead3;
-            background: #510d17;
-
-            border: 1px solid #d6b478;
-            border-radius: 30px;
-
-            font: inherit;
-
-            pointer-events: auto;
-
-        }
-
-        #diagnostico-animacao {
-
-            position: fixed;
-
-            bottom: 12px;
-            left: 12px;
-
-            max-width: calc(100% - 24px);
-
-            box-sizing: border-box;
-
-            z-index: 9998;
-
-            padding: 8px 12px;
-
-            background: #350911ee;
-
-            color: #f3ead3;
-
-            border: 1px solid #d6b47866;
-            border-radius: 5px;
-
-            font-family: monospace;
-            font-size: 11px;
-            line-height: 1.5;
-
-            overflow-wrap: anywhere;
-
-            pointer-events: none;
-
-        }
-
-    </style>
-
+    <script defer src="./camara.js?v=61"></script>
+    <script defer src="./ar.js?v=61"></script>
 </head>
 
 <body>
 
-    <!-- =========================================
-         AUDIO SINCRONIZADO
-    ========================================== -->
+    <!-- Ecrã de entrada -->
 
-    <audio
-
-        id="som-envelope"
-
-        src="./musica/ar-digital-sincronizada.wav"
-
-        preload="auto"
-
-        playsinline
-
-        muted>
-
-    </audio>
-
-
-    <!-- =========================================
-         ECRA INICIAL
-    ========================================== -->
-
-    <div id="inicio-ar" class="ecra">
-
+    <main id="inicio-ar" class="ecra">
         <div class="conteudo">
 
-            <span class="ar-assinatura">
-                BRENNDA VERONEZ
-            </span>
-
-            <h1>
-                Experiência AR<br>
-                Digital
-            </h1>
+            <h1>Experiência AR<br>Digital</h1>
 
             <p>
-                Descobre o que se esconde
-                dentro do envelope.
+                Descobre o que se esconde dentro do envelope.
             </p>
 
-            <button
-
-                id="iniciar-experiencia"
-
-                type="button"
-
-                disabled>
-
+            <button id="iniciar-experiencia" type="button" disabled>
                 A preparar...
-
             </button>
 
             <p class="nota">
-
-                Aponta a câmara para o selo dourado
-                apresentado noutro ecrã.
-
-                Ativa o som do teu dispositivo
-                para uma melhor experiência.
-
+                Abre o portefólio no computador e aponta
+                a câmara do telemóvel para o selo dourado.
+                Permite o acesso à câmara e ativa o som
+                do dispositivo.
             </p>
 
-            <a
-
-                class="regresso"
-
-                href="../Base%20Portfolio/index.html#carta">
-
+            <a class="regresso"
+               href="../Base%20Portfolio/index.html#carta">
                 Voltar ao portefólio
-
             </a>
 
         </div>
+    </main>
 
-    </div>
 
+    <!-- Ecrã de carregamento -->
 
-    <!-- =========================================
-         ECRA DE CARREGAMENTO
-    ========================================== -->
-
-    <div
-
-        id="carregamento-ar"
-
-        class="ecra"
-
-        role="status"
-
-        aria-live="polite"
-
-        hidden>
+    <section id="carregamento-ar"
+             class="ecra"
+             role="status"
+             aria-live="polite"
+             hidden>
 
         <div class="conteudo">
 
-            <span class="ar-assinatura">
-                BRENNDA VERONEZ
-            </span>
-
             <div class="circulo-carregamento">
 
-                <svg viewBox="0 0 120 120">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="circulo-fundo"
+                            cx="60" cy="60" r="52"></circle>
 
-                    <circle
-
-                        class="circulo-fundo"
-
-                        cx="60"
-
-                        cy="60"
-
-                        r="52">
-
-                    </circle>
-
-                    <circle
-
-                        id="circulo-progresso"
-
-                        cx="60"
-
-                        cy="60"
-
-                        r="52">
-
-                    </circle>
-
+                    <circle id="circulo-progresso"
+                            cx="60" cy="60" r="52"></circle>
                 </svg>
 
-                <span id="percentagem">
-                    0%
-                </span>
+                <span id="percentagem">0%</span>
 
             </div>
 
-            <h2>
-                A preparar a experiência AR
-            </h2>
+            <h2>A preparar a experiência</h2>
 
-            <div class="barra-carregamento">
+            <div class="barra-carregamento"
+                 role="progressbar"
+                 aria-label="Carregamento"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
 
                 <div id="barra-progresso"></div>
 
             </div>
 
             <p id="texto-carregamento">
-
-                A preparar a animação...
-
+                A carregar os recursos...
             </p>
 
         </div>
 
-    </div>
+    </section>
 
 
-    <!-- =========================================
-         ECRA DE ERRO
-    ========================================== -->
+    <!-- Ecrã de erro -->
 
-    <div
-
-        id="erro-ar"
-
-        class="ecra"
-
-        role="alert"
-
-        hidden>
+    <section id="erro-ar" class="ecra" role="alert" hidden>
 
         <div class="conteudo">
 
-            <span class="ar-assinatura">
-                BRENNDA VERONEZ
-            </span>
+            <div class="simbolo-erro" aria-hidden="true">!</div>
 
-            <div class="simbolo-erro">
-                !
-            </div>
-
-            <h2>
-                Ocorreu um erro
-            </h2>
+            <h2>Ocorreu um erro</h2>
 
             <p id="mensagem-erro">
-
                 Não foi possível iniciar a experiência.
-
             </p>
 
-            <button
-
-                id="tentar-novamente"
-
-                type="button">
-
+            <button id="tentar-novamente" type="button">
                 Tentar novamente
-
             </button>
 
-            <a
-
-                class="regresso"
-
-                href="../Base%20Portfolio/index.html#carta">
-
+            <a class="regresso"
+               href="../Base%20Portfolio/index.html#carta">
                 Voltar ao portefólio
-
             </a>
 
         </div>
 
-    </div>
+    </section>
 
 
-    <!-- =========================================
-         INTERFACE DA EXPERIENCIA AR
-    ========================================== -->
+    <!-- Interface da experiência -->
 
-    <div id="interface-ar">
+    <div id="interface-ar" hidden>
 
-        <a
-
-            href="../Base%20Portfolio/index.html#carta"
-
-            class="voltar">
-
+        <a class="voltar"
+           href="../Base%20Portfolio/index.html#carta">
             ← Voltar ao portefólio
-
         </a>
 
         <div class="instrucoes">
+            <h2>Experiência AR Digital</h2>
 
-            <h1>
-                Experiência AR Digital
-            </h1>
-
-            <p id="estado">
-
+            <p id="estado" aria-live="polite">
                 Aponta a câmara para o selo dourado.
-
             </p>
-
         </div>
 
-
-        <!-- ATIVAR SOM -->
-
-        <button
-
-            id="ativar-som"
-
-            type="button"
-
-            hidden>
-
-            ♫ Ativar som
-
+        <button id="ativar-som" type="button" hidden>
+            Ativar som
         </button>
 
+        <div id="diagnostico-animacao" hidden></div>
 
-        <!-- DIAGNOSTICO DA ANIMACAO -->
-
-        <div
-
-            id="diagnostico-animacao"
-
-            hidden>
-
-        </div>
-
-
-        <!-- BOTAO DA CAMARA -->
-
-        <button
-
-            id="camera-abrir"
-
-            type="button"
-
-            hidden>
-
+        <button id="camera-abrir"
+                type="button"
+                aria-controls="camera-painel"
+                aria-expanded="false"
+                hidden>
             Câmara
-
         </button>
 
 
-        <!-- PAINEL DE CONFIGURACAO DA CAMARA -->
+        <!-- Configurações da câmara -->
 
-        <div id="camera-painel" hidden>
+        <section id="camera-painel"
+                 aria-labelledby="titulo-camera"
+                 hidden>
 
             <div class="camera-cabecalho">
 
-                <h2>
+                <h2 id="titulo-camera">
                     Configurações da câmara
                 </h2>
 
-                <button
-
-                    id="camera-fechar"
-
-                    type="button"
-
-                    aria-label="Fechar configurações">
-
+                <button id="camera-fechar"
+                        type="button"
+                        aria-label="Fechar configurações">
                     ×
-
                 </button>
 
             </div>
 
-
-            <!-- DIAGNOSTICO DA CAMARA -->
-
             <div class="camera-diagnostico">
 
                 <div>
-
                     <span>Câmara</span>
-
-                    <strong id="diag-camera">
-                        ---
-                    </strong>
-
+                    <strong id="diag-camera">—</strong>
                 </div>
 
                 <div>
-
                     <span>Resolução</span>
-
-                    <strong id="diag-resolucao">
-                        ---
-                    </strong>
-
+                    <strong id="diag-resolucao">—</strong>
                 </div>
 
                 <div>
-
-                    <span>FPS</span>
-
-                    <strong id="diag-fps">
-                        ---
-                    </strong>
-
+                    <span>FPS da câmara</span>
+                    <strong id="diag-fps">—</strong>
                 </div>
 
                 <div>
-
                     <span>Focagem</span>
-
-                    <strong id="diag-foco">
-                        ---
-                    </strong>
-
+                    <strong id="diag-foco">—</strong>
                 </div>
 
                 <div>
-
                     <span>Exposição</span>
-
-                    <strong id="diag-exposicao">
-                        ---
-                    </strong>
-
+                    <strong id="diag-exposicao">—</strong>
                 </div>
 
                 <div>
-
                     <span>Zoom</span>
-
-                    <strong id="diag-zoom">
-                        ---
-                    </strong>
-
+                    <strong id="diag-zoom">—</strong>
                 </div>
 
                 <div>
-
-                    <span>Target</span>
-
-                    <strong id="diag-target">
-                        ---
-                    </strong>
-
+                    <span>Marcador</span>
+                    <strong id="diag-target">—</strong>
                 </div>
 
             </div>
 
-
-            <!-- SELECIONAR CAMARA -->
-
             <label for="camera-lista">
-
                 Selecionar câmara
-
             </label>
 
             <select id="camera-lista"></select>
 
-            <button
-
-                id="camera-trocar"
-
-                type="button">
-
+            <button id="camera-trocar" type="button">
                 Usar esta câmara
-
             </button>
 
-
-            <!-- FOCAGEM -->
-
-            <button
-
-                id="camera-foco"
-
-                type="button">
-
+            <button id="camera-foco" type="button">
                 Ativar foco contínuo
-
             </button>
 
             <label class="camera-checkbox">
-
-                <input
-
-                    id="camera-toque"
-
-                    type="checkbox">
-
+                <input id="camera-toque" type="checkbox">
                 Focar ao tocar no ecrã
-
             </label>
 
-
-            <!-- EXPOSICAO -->
-
-            <button
-
-                id="camera-exposicao-auto"
-
-                type="button">
-
+            <button id="camera-exposicao-auto" type="button">
                 Ativar exposição automática
-
             </button>
 
             <div class="camera-slider-titulo">
 
-                <label for="camera-exposicao">
+                <label for="camera-exposicao">Exposição</label>
 
-                    Exposição
-
-                </label>
-
-                <span id="valor-exposicao">
-                    0
-                </span>
+                <span id="valor-exposicao">0</span>
 
             </div>
 
-            <input
-
-                id="camera-exposicao"
-
-                type="range"
-
-                disabled>
-
-
-            <!-- ZOOM -->
+            <input id="camera-exposicao" type="range" disabled>
 
             <div class="camera-slider-titulo">
 
-                <label for="camera-zoom">
+                <label for="camera-zoom">Zoom</label>
 
-                    Zoom
-
-                </label>
-
-                <span id="valor-zoom">
-                    1
-                </span>
+                <span id="valor-zoom">1</span>
 
             </div>
 
-            <input
+            <input id="camera-zoom" type="range" disabled>
 
-                id="camera-zoom"
-
-                type="range"
-
-                disabled>
-
-
-            <!-- ATUALIZAR DIAGNOSTICO -->
-
-            <button
-
-                id="camera-atualizar"
-
-                type="button">
-
+            <button id="camera-atualizar" type="button">
                 Atualizar diagnóstico
-
             </button>
 
-            <p
-
-                id="camera-mensagem"
-
-                aria-live="polite">
-
+            <p id="camera-mensagem" aria-live="polite">
                 A consultar as capacidades da câmara...
-
             </p>
 
-        </div>
+        </section>
 
         <div id="camera-ponto" hidden></div>
 
     </div>
 
 
-    <!-- =========================================
-         MINDAR
-         ESTABILIZACAO MANTIDA
-    ========================================== -->
+    <!-- Cena de realidade aumentada -->
 
     <a-scene
-
         mindar-image="
             imageTargetSrc: ./target%20selo.mind;
             autoStart: false;
@@ -645,81 +293,47 @@
             uiScanning: no;
             uiError: no;
         "
-
         color-space="sRGB"
-
         renderer="
             colorManagement: true;
             alpha: true;
             antialias: false;
         "
-
         vr-mode-ui="enabled: false"
-
         device-orientation-permission-ui="enabled: false"
-
         embedded>
 
-
-        <!-- CAMARA AR -->
-
         <a-camera
-
             position="0 0 0"
-
             look-controls="enabled: false">
-
         </a-camera>
 
-
-        <!-- MARCADOR DO SELO DOURADO -->
-
         <a-entity
-
             id="marcador"
-
             mindar-image-target="targetIndex: 0">
 
-
-            <!--
-                ENVELOPE ANIMADO
-
-                O tamanho e a resolução são ajustados
-                automaticamente pelo JavaScript V58.
-
-                Desktop: largura 2.208
-                Mobile: largura 1.90
-            -->
-
             <a-plane
-
                 id="animacao-envelope"
-
                 width="2.208"
-
                 height="2.509091"
-
                 position="0 0.74304 0.001"
-
                 rotation="0 0 0"
-
                 material="
                     shader: flat;
                     transparent: true;
                     side: double;
                     depthWrite: false;
                 "
-
-                visible="false"
-
-                sequencia-envelope>
-
+                visible="false">
             </a-plane>
 
         </a-entity>
 
     </a-scene>
 
-</body>
+    <noscript>
+        Esta experiência necessita de JavaScript para funcionar.
+    </noscript>
 
+</body>
 </html>
