@@ -296,7 +296,10 @@
             toneMapped: false
         });
 
-        const largura = mobile ? 1.65 : 2.208;
+
+        // Tamanho da animação em cada dispositivo
+
+        const largura = mobile ? 1.90 : 2.208;
 
         plano.setAttribute("width", largura);
 
