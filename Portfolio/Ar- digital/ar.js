@@ -24,7 +24,7 @@ const FRAME_DURATION = 1000 / FPS;
 const FRAME_FOLDER = "./Ar_frames_png/";
 
 const AUDIO_PATH =
-    "./m%C3%BAsica/ar-digital-sincronizada.wav";
+    "./musica/ar-digital-sincronizada.wav";
 
 const ATRASO_INICIO = 3000;
 
