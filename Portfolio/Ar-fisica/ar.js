@@ -141,13 +141,14 @@
     }
 
 
-    // Preparação do vídeo
+    // Criação do elemento de vídeo
 
     function criarVideo() {
 
         video = document.createElement("video");
 
         video.id = "video-animacao";
+
         video.preload = "auto";
         video.loop = true;
         video.muted = true;
@@ -168,26 +169,132 @@
         document.body.appendChild(suporte);
     }
 
-    async function carregarVideo() {
 
-        const resposta = await fetch(VIDEO, {
-            signal: controlador.signal
-        });
+    // Localização do ficheiro de vídeo
 
-        if (!resposta.ok) {
+    async function encontrarVideo() {
 
-            throw new Error(
-                "Não foi possível encontrar o vídeo do postal."
-            );
+        const caminhos = [
+
+            new URL(VIDEO, window.location.href).href,
+
+            new URL(
+                "./ar video/cartao-ar-fisica-elementos.mp4",
+                window.location.href
+            ).href,
+
+            new URL(
+                "./ar%20video/cartao-ar-fisica-elementos.mp4",
+                "https://27200-max.github.io/portefolio-Brennda-Veronez/Portfolio/Ar-fisica/"
+            ).href
+        ];
+
+        const caminhosUnicos = [...new Set(caminhos)];
+
+        const erros = [];
+
+        for (const caminho of caminhosUnicos) {
+
+            if (controlador.signal.aborted) {
+
+                throw new Error("Carregamento interrompido.");
+            }
+
+            try {
+
+                console.log("A procurar vídeo:", caminho);
+
+                const resposta = await fetch(caminho, {
+
+                    signal: controlador.signal,
+
+                    cache: "no-cache"
+                });
+
+                if (!resposta.ok) {
+
+                    erros.push(
+                        `${resposta.status} — ${caminho}`
+                    );
+
+                    continue;
+                }
+
+                const tipo =
+                    resposta.headers.get("content-type") || "";
+
+                if (tipo.includes("text/html")) {
+
+                    erros.push(
+                        `Resposta HTML — ${caminho}`
+                    );
+
+                    continue;
+                }
+
+                const ficheiro = await resposta.blob();
+
+                if (ficheiro.size === 0) {
+
+                    erros.push(
+                        `Ficheiro vazio — ${caminho}`
+                    );
+
+                    continue;
+                }
+
+                console.log("Vídeo encontrado:", caminho);
+
+                console.log(
+                    "Peso do vídeo:",
+                    ficheiro.size,
+                    "bytes"
+                );
+
+                window.enderecoVideoAR = caminho;
+
+                return ficheiro;
+
+            } catch (erro) {
+
+                if (controlador.signal.aborted) throw erro;
+
+                erros.push(
+                    `${erro.message} — ${caminho}`
+                );
+            }
         }
 
-        const ficheiro = await resposta.blob();
+        console.error("Erros de localização:", erros);
+
+        throw new Error(
+
+            "Não foi possível encontrar o vídeo. " +
+
+            "Confirma se cartao-ar-fisica-elementos.mp4 " +
+
+            "está dentro da pasta ar video e se foi publicado no GitHub."
+        );
+    }
+
+
+    // Carregamento do vídeo
+
+    async function carregarVideo() {
+
+        const ficheiro = await encontrarVideo();
 
         if (falha) return;
 
         pesoVideo = ficheiro.size;
 
-        enderecoVideo = URL.createObjectURL(ficheiro);
+        enderecoVideo = URL.createObjectURL(
+
+            new Blob([ficheiro], {
+
+                type: "video/mp4"
+            })
+        );
 
         await new Promise((resolve, reject) => {
 
@@ -198,7 +305,9 @@
                 video.removeEventListener("error", erro);
 
                 controlador.signal.removeEventListener(
+
                     "abort",
+
                     cancelar
                 );
             }
@@ -218,7 +327,8 @@
                 limparEventos();
 
                 reject(new Error(
-                    "Não foi possível descodificar o vídeo."
+
+                    "O vídeo foi encontrado, mas o navegador não conseguiu reproduzi-lo."
                 ));
             }
 
@@ -234,8 +344,11 @@
             video.addEventListener("error", erro);
 
             controlador.signal.addEventListener(
+
                 "abort",
+
                 cancelar,
+
                 { once: true }
             );
 
@@ -266,17 +379,24 @@
 
         textura.minFilter = THREE.LinearFilter;
         textura.magFilter = THREE.LinearFilter;
+
         textura.generateMipmaps = false;
+
         textura.colorSpace = THREE.NoColorSpace;
 
         // A metade esquerda contém a animação.
-        // A metade direita contém a máscara de transparência.
+        // A metade direita contém a transparência.
 
         material = new THREE.ShaderMaterial({
 
             uniforms: {
+
                 mapa: { value: textura },
-                margem: { value: 0.5 / video.videoWidth }
+
+                margem: {
+
+                    value: 0.5 / video.videoWidth
+                }
             },
 
             vertexShader: `
@@ -329,13 +449,16 @@
             `,
 
             transparent: true,
+
             depthWrite: false,
+
             side: THREE.DoubleSide,
+
             toneMapped: false
         });
 
 
-        // Dimensões e posicionamento do postal
+        // Dimensões da animação
 
         const largura =
             mobile ? LARGURA_MOBILE : LARGURA_PC;
@@ -344,12 +467,15 @@
             largura * video.videoHeight / (video.videoWidth / 2);
 
         plano.setAttribute("width", largura);
+
         plano.setAttribute("height", altura);
 
         plano.setAttribute("position", {
 
             x: POSICAO_X,
+
             y: POSICAO_Y,
+
             z: POSICAO_Z
         });
 
@@ -358,6 +484,7 @@
             const mesh = plano.getObject3D("mesh");
 
             if (mesh) {
+
                 mesh.material = material;
             }
         }
@@ -369,6 +496,7 @@
         if (!plano.getObject3D("mesh")) {
 
             throw new Error(
+
                 "Não foi possível preparar a animação."
             );
         }
@@ -377,7 +505,7 @@
     }
 
 
-    // Reprodução do vídeo e do som
+    // Reprodução da animação e do som
 
     async function reproduzirAnimacao(reiniciar = true) {
 
@@ -391,6 +519,7 @@
         const pedido = ++pedidoReproducao;
 
         if (reiniciar) {
+
             video.currentTime = 0;
         }
 
@@ -403,8 +532,6 @@
         } catch (erro) {
 
             if (pedido !== pedidoReproducao) return;
-
-            // Alternativa para navegadores que bloqueiam o som.
 
             try {
 
@@ -484,11 +611,12 @@
         document.body.classList.remove("alvo-encontrado");
 
         $("ativar-som").hidden = true;
+
         $("diagnostico-animacao").hidden = true;
     }
 
 
-    // Reconhecimento do selo
+    // Reconhecimento do marcador
 
     function prepararAnimacao() {
 
@@ -532,6 +660,7 @@
         pararAnimacao();
 
         $("estado").textContent =
+
             "Selo perdido. Volta a apresentar o postal à câmara.";
     }
 
@@ -581,7 +710,9 @@
                 }
 
                 atualizarDiagnostico(
+
                     agora,
+
                     dados.presentedFrames
                 );
 
@@ -758,9 +889,11 @@
         controlador.abort();
 
         pararAnimacao();
+
         libertarCamera();
 
         textura?.dispose();
+
         material?.dispose();
 
         if (video) {
@@ -802,6 +935,7 @@
         ) {
 
             mostrarErro(
+
                 "Não foi possível carregar as bibliotecas de realidade aumentada."
             );
 
@@ -814,6 +948,7 @@
         ) {
 
             mostrarErro(
+
                 "Utiliza um navegador compatível e uma ligação HTTPS."
             );
 
@@ -839,6 +974,7 @@
         limiteCarregamento = setTimeout(() => {
 
             mostrarErro(
+
                 "Não foi possível preparar a realidade aumentada."
             );
 
@@ -851,12 +987,13 @@
         } else {
 
             cena.addEventListener("loaded", ativarBotao, {
+
                 once: true
             });
         }
 
 
-        // A câmara só é iniciada após a interação do utilizador.
+        // Iniciar a câmara após autorização
 
         botao.addEventListener("click", async () => {
 
@@ -945,9 +1082,19 @@
 
         // Estados do marcador
 
-        marcador.addEventListener("targetFound", encontrarSelo);
+        marcador.addEventListener(
 
-        marcador.addEventListener("targetLost", perderSelo);
+            "targetFound",
+
+            encontrarSelo
+        );
+
+        marcador.addEventListener(
+
+            "targetLost",
+
+            perderSelo
+        );
 
 
         // Ativação manual do som
@@ -958,7 +1105,7 @@
         });
 
 
-        // Suspensão da animação ao mudar de página
+        // Suspensão da animação
 
         document.addEventListener("visibilitychange", () => {
 
@@ -976,7 +1123,12 @@
             }
         });
 
-        window.addEventListener("pagehide", libertarRecursos);
+        window.addEventListener(
+
+            "pagehide",
+
+            libertarRecursos
+        );
 
         window.addEventListener("pageshow", evento => {
 
