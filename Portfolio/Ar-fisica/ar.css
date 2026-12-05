@@ -1,16 +1,64 @@
-/* ==================================================
-   BRENNDA VERONEZ
-   AR FISICA - RED VELVET V44
-================================================== */
+
+/* Tipografias do portefólio */
+
+@font-face {
+    font-family: 'Maquina Elegante';
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-regular.ttf')
+         format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Maquina Elegante';
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-negrito.ttf')
+         format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Maquina Elegante';
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-italico.ttf')
+         format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Maquina Elegante';
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-leve.ttf')
+         format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Chomsky';
+    src: url('../Base%20Portfolio/fontes/chomsky.otf')
+         format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Configurações gerais */
 
 :root {
-    --vinho-escuro: #23050c;
     --vinho: #510d17;
+    --vinho-escuro: #23050c;
     --vinho-claro: #81263b;
-
     --dourado: #d6b478;
-    --marfim: #fff0d6;
-    --texto: #e8d3a3;
+    --marfim: #f3ead3;
+    --texto-secundario: #e4c995;
+
+    --fonte-principal: 'Maquina Elegante', Georgia, serif;
+    --fonte-titulo: 'Maquina Elegante', Georgia, serif;
 }
 
 * {
@@ -24,7 +72,7 @@ body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    font-family: Georgia, serif;
+    font-family: var(--fonte-principal);
     background: transparent !important;
 }
 
@@ -37,13 +85,31 @@ body {
     display: none !important;
 }
 
+button,
+select,
+input {
+    font: inherit;
+}
 
-/* ==================================================
-   CAMARA NATURAL
-================================================== */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+
+/* Câmara e cena de realidade aumentada */
 
 body > video {
     position: absolute;
+
     z-index: 0 !important;
 
     display: block !important;
@@ -52,14 +118,10 @@ body > video {
     opacity: 1 !important;
 
     filter: none !important;
-
     backdrop-filter: none !important;
 
-    pointer-events: none !important;
+    pointer-events: none;
 }
-
-
-/* CENA MINDAR */
 
 a-scene {
     position: absolute !important;
@@ -78,14 +140,47 @@ a-scene canvas {
     background: transparent !important;
 }
 
+.a-enter-vr,
+.a-enter-ar,
+.a-enter-vr-button,
+.a-enter-ar-button,
+.a-orientation-modal {
+    display: none !important;
+}
 
-/* ==================================================
-   ECRAS RED VELVET
-================================================== */
+
+/* Vídeo utilizado como textura */
+
+.suporte-video {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.suporte-video video {
+    display: block;
+
+    width: 1px;
+    height: 1px;
+}
+
+
+/* Ecrãs de entrada, carregamento e erro */
 
 .ecra {
     position: fixed;
+
     inset: 0;
+
     z-index: 1000;
 
     display: flex;
@@ -96,42 +191,40 @@ a-scene canvas {
     overflow-y: auto;
 
     padding:
-        max(45px, env(safe-area-inset-top))
-        max(25px, env(safe-area-inset-right))
-        max(45px, env(safe-area-inset-bottom))
-        max(25px, env(safe-area-inset-left));
+        max(30px, env(safe-area-inset-top))
+        clamp(22px, 6vw, 70px)
+        max(30px, env(safe-area-inset-bottom));
+
+    color: var(--marfim);
 
     background:
 
         radial-gradient(
-            ellipse at 78% 20%,
-            #81263b 0%,
+            ellipse at 82% 18%,
+            #8d263e 0%,
+            transparent 52%
+        ),
+
+        radial-gradient(
+            ellipse at 12% 90%,
+            #68162b 0%,
             transparent 55%
         ),
 
         linear-gradient(
             135deg,
-            #23050c 0%,
-            #510d17 55%,
-            #31070e 100%
+            #23050c,
+            #510d17 58%,
+            #350912
         );
-
-    color: var(--marfim);
 }
-
-
-/* MOLDURA DOURADA */
 
 .ecra::before {
     content: '';
 
     position: fixed;
 
-    inset:
-        max(22px, env(safe-area-inset-top))
-        max(22px, env(safe-area-inset-right))
-        max(22px, env(safe-area-inset-bottom))
-        max(22px, env(safe-area-inset-left));
+    inset: clamp(10px, 2vw, 24px);
 
     border: 1px solid #d6b47866;
 
@@ -142,138 +235,88 @@ a-scene canvas {
     z-index: 1001;
 }
 
-
-/* ==================================================
-   CONTEUDO CENTRAL
-================================================== */
-
-.ecra .conteudo {
+.conteudo {
     position: relative;
-    z-index: 2;
 
-    width: min(100%, 620px);
+    width: min(100%, 640px);
 
     margin: auto;
-
-    padding: 20px 10px;
+    padding: 20px 0;
 
     text-align: center;
 }
 
 
-/* ASSINATURA */
-
-.ar-assinatura {
-    display: block;
-
-    color: var(--dourado);
-
-    font-size: clamp(.7rem, 1vw, .9rem);
-
-    font-weight: 700;
-
-    letter-spacing: .18em;
-
-    line-height: 1.5;
-
-    margin-bottom: 30px;
-}
-
-
-/* TITULO PRINCIPAL */
+/* Títulos e textos */
 
 .conteudo h1 {
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
-
-    font-weight: 400;
-
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.4rem, 6vw, 5rem);
     font-style: italic;
+    font-weight: 400;
 
     line-height: 1.1;
 
-    color: var(--marfim);
-
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
-
-/* TITULOS SECUNDARIOS */
-
 .conteudo h2 {
-    font-size: clamp(1.8rem, 3.5vw, 3rem);
-
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.7rem, 4vw, 3rem);
     font-weight: 400;
 
     line-height: 1.2;
 
-    color: var(--marfim);
-
-    margin-bottom: 26px;
+    margin: 22px 0;
 }
-
-
-/* TEXTOS */
 
 .conteudo p {
     max-width: 48ch;
 
     margin: 16px auto;
 
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    line-height: 1.65;
+
     color: var(--marfim);
 
-    font-size: clamp(1rem, 1.5vw, 1.3rem);
-
-    line-height: 1.65;
+    overflow-wrap: anywhere;
 }
 
 .conteudo .nota {
-    max-width: 48ch;
+    font-size: .85rem;
 
-    font-size: clamp(.85rem, 1.1vw, 1rem);
-
-    line-height: 1.6;
-
-    color: var(--texto);
-
-    margin: 12px auto;
+    color: var(--texto-secundario);
 }
 
 
-/* ==================================================
-   BOTOES
-================================================== */
+/* Botões principais */
 
 .conteudo button {
     display: block;
 
-    width: min(100%, 480px);
+    width: min(100%, 430px);
+    min-height: 48px;
 
-    min-height: 55px;
-
-    margin: 30px auto 20px;
-
-    padding: 17px 24px;
-
-    background:
-
-        linear-gradient(
-            110deg,
-            #81263b,
-            #390912
-        );
+    margin: 25px auto 10px;
+    padding: 19px 24px;
 
     color: var(--marfim);
 
+    background: linear-gradient(
+        120deg,
+        #7c2336,
+        #45101d
+    );
+
     border: 1px solid var(--dourado);
+    border-radius: 5px;
 
-    border-radius: 7px;
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+    font-family: var(--fonte-principal);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 700;
 
     cursor: pointer;
-
     touch-action: manipulation;
 
     transition:
@@ -283,55 +326,40 @@ a-scene canvas {
 
 .conteudo button:hover:not(:disabled) {
     background: var(--dourado);
+
     color: var(--vinho-escuro);
 }
 
 .conteudo button:disabled {
     opacity: .5;
+
     cursor: wait;
 }
-
-.conteudo button:focus-visible,
-.regresso:focus-visible,
-.voltar:focus-visible {
-    outline: 2px solid var(--dourado);
-    outline-offset: 5px;
-}
-
-
-/* REGRESSAR AO PORTEFOLIO */
 
 .regresso {
     display: inline-block;
 
-    margin-top: 20px;
+    margin-top: 22px;
 
-    color: var(--dourado);
+    color: var(--texto-secundario);
 
-    font-size: clamp(.95rem, 1.2vw, 1.15rem);
+    font-size: .95rem;
 
     text-decoration: underline;
-
     text-underline-offset: 5px;
 }
 
-.regresso:hover {
-    color: var(--marfim);
-}
 
-
-/* ==================================================
-   ECRA DE CARREGAMENTO
-================================================== */
+/* Indicador de carregamento */
 
 .circulo-carregamento {
     position: relative;
 
-    width: clamp(115px, 15vw, 185px);
+    width: clamp(125px, 14vw, 180px);
 
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
 
-    margin: 0 auto 30px;
+    margin: 0 auto 24px;
 }
 
 .circulo-carregamento svg {
@@ -346,9 +374,9 @@ a-scene canvas {
 .circulo-fundo {
     fill: none;
 
-    stroke: #d6b47833;
+    stroke: #e8d3a326;
 
-    stroke-width: 3;
+    stroke-width: 2;
 }
 
 #circulo-progresso {
@@ -356,12 +384,10 @@ a-scene canvas {
 
     stroke: var(--dourado);
 
-    stroke-width: 4;
-
+    stroke-width: 3;
     stroke-linecap: round;
 
     stroke-dasharray: 326.7256;
-
     stroke-dashoffset: 326.7256;
 
     transition: stroke-dashoffset .2s ease;
@@ -372,29 +398,20 @@ a-scene canvas {
 
     inset: 0;
 
-    display: flex;
+    display: grid;
 
-    align-items: center;
-    justify-content: center;
+    place-items: center;
 
-    color: var(--marfim);
-
-    font-family: Georgia, serif;
-
-    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
-
-/* BARRA DE PROGRESSO */
-
 .barra-carregamento {
-    width: min(100%, 460px);
+    width: min(100%, 430px);
+    height: 5px;
 
-    height: 6px;
+    margin: 20px auto;
 
-    margin: 25px auto;
-
-    background: #d6b47833;
+    background: #e8d3a326;
 
     border-radius: 10px;
 
@@ -403,7 +420,6 @@ a-scene canvas {
 
 #barra-progresso {
     width: 0;
-
     height: 100%;
 
     background: var(--dourado);
@@ -414,45 +430,33 @@ a-scene canvas {
 }
 
 #texto-carregamento {
-    color: var(--texto);
+    color: var(--texto-secundario);
 }
 
 
-/* ==================================================
-   ECRA DE ERRO
-================================================== */
+/* Ecrã de erro */
 
 .simbolo-erro {
-    display: flex;
+    display: grid;
 
-    align-items: center;
-    justify-content: center;
+    place-items: center;
 
-    width: clamp(85px, 12vw, 125px);
+    width: 100px;
 
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
 
-    margin: 0 auto 30px;
+    margin: 0 auto 25px;
 
     border: 1px solid var(--dourado);
-
     border-radius: 50%;
 
     color: var(--dourado);
 
-    font-size: clamp(2.6rem, 5vw, 4.5rem);
-
-    font-weight: 400;
-}
-
-#mensagem-erro {
-    overflow-wrap: anywhere;
+    font-size: 3rem;
 }
 
 
-/* ==================================================
-   INTERFACE DA REALIDADE AUMENTADA
-================================================== */
+/* Interface da experiência */
 
 #interface-ar {
     position: fixed;
@@ -462,13 +466,14 @@ a-scene canvas {
     z-index: 10;
 
     pointer-events: none;
+
+    background: transparent;
 }
 
 .voltar {
     position: absolute;
 
     top: max(16px, env(safe-area-inset-top));
-
     left: max(16px, env(safe-area-inset-left));
 
     display: inline-flex;
@@ -477,57 +482,49 @@ a-scene canvas {
 
     min-height: 44px;
 
-    max-width: calc(100% - 32px);
-
-    padding: 11px 16px;
-
-    background: #510d17e8;
-
-    border: 1px solid #d6b478aa;
-
-    border-radius: 7px;
+    padding: 10px 15px;
 
     color: var(--marfim);
 
-    font-size: .95rem;
+    background: #510d17e8;
+
+    border: 1px solid #c2a36b;
+    border-radius: 6px;
+
+    font-size: .85rem;
 
     text-decoration: none;
 
     pointer-events: auto;
-
-    touch-action: manipulation;
 }
-
-
-/* INSTRUCOES DE RECONHECIMENTO */
 
 .instrucoes {
     position: absolute;
 
-    bottom:
-        max(24px, env(safe-area-inset-bottom));
-
     left: 50%;
+
+    bottom: max(20px, env(safe-area-inset-bottom));
 
     transform: translateX(-50%);
 
-    width: min(90%, 520px);
+    width: min(88%, 360px);
 
-    padding: 16px 20px;
-
-    text-align: center;
+    padding: 15px 18px;
 
     color: var(--marfim);
 
-    background: #510d17e8;
+    background: #340710d9;
 
-    border: 1px solid #d6b47888;
-
+    border: 1px solid #c2a36b;
     border-radius: 8px;
+
+    text-align: center;
+
+    transition: opacity .2s ease;
 }
 
-.instrucoes h1 {
-    font-size: 1.15rem;
+.instrucoes h2 {
+    font-size: 1.25rem;
 
     font-weight: 400;
 
@@ -535,144 +532,167 @@ a-scene canvas {
 }
 
 .instrucoes p {
-    font-size: .95rem;
+    font-size: .85rem;
 
     line-height: 1.5;
 }
 
 body.alvo-encontrado .instrucoes {
-    display: none;
+    opacity: 0;
 }
 
 
-/* OCULTAR BOTOES DE VR */
+/* Ativação manual do som */
 
-.a-enter-vr,
-.a-enter-ar,
-.a-orientation-modal {
-    display: none !important;
+#ativar-som {
+    position: absolute;
+
+    left: 50%;
+
+    bottom:
+        calc(120px + env(safe-area-inset-bottom));
+
+    transform: translateX(-50%);
+
+    max-width: 90%;
+
+    min-height: 44px;
+
+    padding: 12px 24px;
+
+    color: var(--marfim);
+
+    background: var(--vinho);
+
+    border: 1px solid var(--dourado);
+    border-radius: 30px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    z-index: 15;
+}
+
+body.alvo-encontrado #ativar-som {
+    bottom: max(40px, env(safe-area-inset-bottom));
 }
 
 
-/* ==================================================
-   ADAPTACAO PARA TABLETS E TELEMOVEIS
-================================================== */
+/* Diagnóstico técnico */
 
-@media (max-width: 720px) {
+#diagnostico-animacao {
+    position: absolute;
 
-    .ecra {
-        padding:
-            max(35px, env(safe-area-inset-top))
-            28px
-            max(35px, env(safe-area-inset-bottom));
-    }
+    bottom: 10px;
+    left: 10px;
 
-    .ecra::before {
-        inset: 12px;
-    }
+    max-width: calc(100% - 20px);
 
-    .ecra .conteudo {
-        width: 100%;
-        max-width: 480px;
-        padding: 20px 0;
-    }
+    padding: 8px 12px;
 
-    .ar-assinatura {
-        margin-bottom: 24px;
-        font-size: .75rem;
-    }
+    color: var(--marfim);
+
+    background: #350911ee;
+
+    border: 1px solid #d6b47866;
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    pointer-events: none;
+
+    z-index: 14;
+}
+
+
+/* Adaptação a telemóveis */
+
+@media (max-width: 600px) {
 
     .conteudo h1 {
-        font-size: clamp(2rem, 8.5vw, 3rem);
-        margin-bottom: 22px;
+        font-size: clamp(2rem, 9vw, 3rem);
     }
 
     .conteudo h2 {
-        font-size: clamp(1.7rem, 6.5vw, 2.4rem);
+        font-size: 1.6rem;
     }
 
     .conteudo p {
-        font-size: 1.05rem;
-        line-height: 1.6;
+        font-size: .95rem;
+    }
+
+    .conteudo .nota {
+        font-size: .8rem;
     }
 
     .conteudo button {
-        width: 100%;
-        padding: 16px 14px;
-        margin-top: 25px;
-        font-size: 1.15rem;
-    }
+        padding: 15px 18px;
 
-    .circulo-carregamento {
-        width: 130px;
-    }
-
-    .simbolo-erro {
-        width: 95px;
+        font-size: 1.1rem;
     }
 
     .voltar {
-        font-size: .85rem;
-        padding: 10px 12px;
+        font-size: .75rem;
+
+        padding: 9px 12px;
     }
 
+    .instrucoes {
+        padding: 12px 15px;
+    }
+
+    .instrucoes h2 {
+        font-size: 1.1rem;
+    }
+
+    .instrucoes p {
+        font-size: .8rem;
+    }
 }
 
 
-/* ==================================================
-   ECRAS HORIZONTAIS COM POUCA ALTURA
-================================================== */
+/* Ecrãs horizontais */
 
 @media (max-height: 500px) {
 
     .ecra {
-        padding: 30px 25px;
+        padding: 25px;
     }
 
-    .ecra .conteudo {
-        padding: 10px 0;
-    }
-
-    .ar-assinatura {
-        margin-bottom: 12px;
+    .conteudo {
+        padding: 8px 0;
     }
 
     .conteudo h1 {
         font-size: 2rem;
+
         margin-bottom: 14px;
     }
 
     .conteudo h2 {
-        font-size: 1.7rem;
-        margin-bottom: 14px;
-    }
-
-    .conteudo p {
-        margin: 10px auto;
-        font-size: .95rem;
-    }
-
-    .conteudo button {
-        margin: 15px auto;
-        min-height: 44px;
-        padding: 10px 15px;
+        font-size: 1.5rem;
     }
 
     .circulo-carregamento,
     .simbolo-erro {
         width: 80px;
-        margin-bottom: 15px;
     }
-
 }
 
 
-/* ACESSIBILIDADE */
+/* Preferências de acessibilidade */
 
 @media (prefers-reduced-motion: reduce) {
 
     * {
         transition: none !important;
     }
-
 }
