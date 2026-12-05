@@ -1,12 +1,13 @@
+
 /* ==================================================
    BRENNDA VERONEZ
-   AR DIGITAL - V57
+   AR DIGITAL - V58 MULTIPLATAFORMA
 
    PNG ORIGINAL
-   220 FRAMES / 20 FPS / 11 SEGUNDOS
-   PRE-CARREGAMENTO INTEGRAL
-   AUDIO CONTINUO
-   ENVELOPE REDUZIDO EM 20%
+   220 FRAMES / 20 FPS
+   RESOLUCAO ADAPTATIVA
+   REPRODUCAO SEQUENCIAL
+   AUDIO SEM CORTES ARTIFICIAIS
    ESTABILIZACAO MANTIDA
 ================================================== */
 
@@ -14,11 +15,14 @@
 
 (() => {
 
-    /* CONFIGURACOES */
+    /* ==================================================
+       CONFIGURACOES
+    ================================================== */
 
     const TOTAL_FRAMES = 220;
     const FPS = 20;
-    const DURACAO = 11;
+    const FRAME_MS = 1000 / FPS;
+    const DURACAO_CICLO = 11;
 
     const FRAME_FOLDER = "./Ar_frames_png/";
 
@@ -27,23 +31,62 @@
 
     const ATRASO_INICIO = 1000;
 
-    const MAX_DOWNLOADS = 6;
-    const MAX_DECODIFICACOES = 3;
-
-    const BUFFER_SIZE = 30;
-    const BUFFER_INICIAL = 24;
-
+    const MAX_DOWNLOADS = 4;
     const LIMITE_CARREGAMENTO = 300000;
-
-    const LARGURA_CANVAS = 880;
-    const ALTURA_CANVAS = 1000;
 
     const DEBUG = new URLSearchParams(
         location.search
     ).get("debug") === "1";
 
 
-    /* ESTADO */
+    /* ==================================================
+       IDENTIFICAR O DISPOSITIVO
+    ================================================== */
+
+    const MOBILE =
+
+        /Android|iPhone|iPad|iPod/i.test(
+            navigator.userAgent
+        ) ||
+
+        (
+            navigator.maxTouchPoints > 1 &&
+            window.matchMedia(
+                "(pointer: coarse)"
+            ).matches
+        );
+
+
+    const LARGURA_CANVAS =
+        MOBILE ? 550 : 1100;
+
+    const ALTURA_CANVAS =
+        MOBILE ? 625 : 1250;
+
+
+    const LARGURA_ENVELOPE =
+        MOBILE ? 1.90 : 2.208;
+
+    const ALTURA_ENVELOPE =
+        LARGURA_ENVELOPE * 1250 / 1100;
+
+    const POSICAO_ENVELOPE =
+        LARGURA_ENVELOPE * 1.548 / 4.60;
+
+
+    /*
+       Limite de memoria estimada para as imagens
+       descodificadas.
+    */
+
+    const LIMITE_MEMORIA =
+        MOBILE ? 220 * 1024 * 1024
+               : 350 * 1024 * 1024;
+
+
+    /* ==================================================
+       ESTADO
+    ================================================== */
 
     let iniciado = false;
     let cameraPronta = false;
@@ -55,14 +98,18 @@
     let audio = null;
 
     let audioPedido = 0;
-    let somBloqueado = false;
 
     let temporizadorInicio = null;
     let temporizadorCarregamento = null;
 
-    let framesDescarregados = 0;
+    let totalDescarregado = 0;
+    let totalPreparado = 0;
+
+    let larguraReal = LARGURA_CANVAS;
+    let alturaReal = ALTURA_CANVAS;
 
     const ficheiros = new Map();
+    const imagensPreparadas = new Map();
 
     const controlador = new AbortController();
 
@@ -72,7 +119,9 @@
     window.arFalhou = false;
 
 
-    /* CAMINHOS */
+    /* ==================================================
+       CAMINHOS
+    ================================================== */
 
     function caminhoFrame(numero) {
 
@@ -83,16 +132,21 @@
 
     }
 
+
     function aguardar(ms) {
 
         return new Promise(resolve =>
+
             setTimeout(resolve, ms)
+
         );
 
     }
 
 
-    /* PROGRESSO */
+    /* ==================================================
+       PROGRESSO
+    ================================================== */
 
     function progresso(valor, mensagem) {
 
@@ -107,8 +161,10 @@
         $("barra-progresso").style.width =
             valor + "%";
 
-        $("circulo-progresso").style.strokeDashoffset =
-            326.7256 * (1 - valor / 100);
+        $("circulo-progresso")
+            .style.strokeDashoffset =
+
+                326.7256 * (1 - valor / 100);
 
         $("texto-carregamento").textContent =
             mensagem;
@@ -118,65 +174,86 @@
 
     function atualizarCarregamento() {
 
-        if (!iniciado || falha || carregamentoPronto) {
-            return;
-        }
+        if (
+            !iniciado ||
+            falha ||
+            carregamentoPronto
+        ) return;
 
-        const preparados = componente
-            ? componente.contarBufferInicial()
-            : 0;
 
         const valor =
-            (framesDescarregados / TOTAL_FRAMES) * 80 +
-            (preparados / BUFFER_INICIAL) * 10 +
+
+            (totalDescarregado / TOTAL_FRAMES) * 55 +
+
+            (totalPreparado / TOTAL_FRAMES) * 35 +
+
             (cameraPronta ? 10 : 0);
+
 
         let mensagem;
 
-        if (framesDescarregados < TOTAL_FRAMES) {
+
+        if (totalDescarregado < TOTAL_FRAMES) {
 
             mensagem =
+
                 "A carregar animação: " +
-                framesDescarregados +
+
+                totalDescarregado +
+
                 " de 220 imagens.";
 
-        } else if (preparados < BUFFER_INICIAL) {
+        } else if (totalPreparado < TOTAL_FRAMES) {
 
             mensagem =
-                "A preparar a animação...";
+
+                "A preparar animação: " +
+
+                totalPreparado +
+
+                " de 220 imagens.";
 
         } else {
 
-            mensagem =
-                "A preparar a câmara...";
+            mensagem = "A preparar a câmara.";
 
         }
 
+
         progresso(valor, mensagem);
 
+
         if (
+
             cameraPronta &&
-            framesDescarregados === TOTAL_FRAMES &&
-            preparados >= BUFFER_INICIAL
+
+            totalPreparado === TOTAL_FRAMES
+
         ) {
 
             carregamentoPronto = true;
 
             window.arPronto = true;
 
+
             clearTimeout(
                 temporizadorCarregamento
             );
+
 
             progresso(
                 100,
                 "Experiência preparada!"
             );
 
+
             $("carregamento-ar").hidden = true;
 
+
             $("estado").textContent =
+
                 "Aponta a câmara para o selo dourado.";
+
 
             if (marcadorEncontrado) {
 
@@ -189,7 +266,9 @@
     }
 
 
-    /* ERROS */
+    /* ==================================================
+       ERROS
+    ================================================== */
 
     window.mostrarErroAR = function (mensagem) {
 
@@ -199,29 +278,44 @@
 
         window.arFalhou = true;
 
+
         controlador.abort();
 
+
         clearTimeout(temporizadorInicio);
+
         clearTimeout(temporizadorCarregamento);
+
 
         pararSom();
 
+
         if (componente) {
+
             componente.parar();
+
         }
 
+
         $("inicio-ar").hidden = true;
+
         $("carregamento-ar").hidden = true;
+
         $("erro-ar").hidden = false;
+
         $("ativar-som").hidden = true;
+
 
         $("mensagem-erro").textContent =
             mensagem;
 
+
         try {
 
             document.querySelector("a-scene")
+
                 .systems["mindar-image-system"]
+
                 .stop();
 
         } catch (erro) {
@@ -230,27 +324,31 @@
 
         }
 
+
         document.querySelectorAll("video")
+
             .forEach(video => {
 
                 if (video.srcObject) {
 
                     video.srcObject
+
                         .getTracks()
+
                         .forEach(track => track.stop());
 
                 }
 
             });
 
-        console.error("AR V57:", mensagem);
+
+        console.error("AR V58:", mensagem);
 
     };
 
 
     /* ==================================================
        AUDIO
-       SEM SOM DURANTE O CARREGAMENTO
     ================================================== */
 
     function prepararAudio() {
@@ -259,21 +357,25 @@
 
         if (!audio) return;
 
+
         audio.src = AUDIO_PATH;
 
         audio.preload = "auto";
+
         audio.loop = false;
+
         audio.volume = 1;
 
         audio.muted = true;
 
+
         audio.addEventListener("error", () => {
 
-            console.error(
+            console.warn(
                 "Erro no áudio:",
-                audio.src,
                 audio.error
             );
+
 
             if (marcadorEncontrado) {
 
@@ -286,34 +388,36 @@
     }
 
 
-    /* AUTORIZAR SEM REPRODUZIR SOM AUDIVEL */
+    /* AUTORIZAR AUDIO SEM SOM NO CARREGAMENTO */
 
     async function autorizarAudio() {
 
         if (!audio) return;
 
+
         const pedido = ++audioPedido;
+
 
         try {
 
             audio.muted = true;
 
+
             await audio.play();
 
+
             if (pedido !== audioPedido) return;
+
 
             audio.pause();
 
             audio.currentTime = 0;
 
-            somBloqueado = false;
 
         } catch (erro) {
 
-            somBloqueado = true;
-
             console.warn(
-                "Autorização de áudio:",
+                "Autorização de som:",
                 erro
             );
 
@@ -322,40 +426,61 @@
     }
 
 
-    /* REPRODUZIR APENAS QUANDO APARECE O ENVELOPE */
+    /* REPRODUZIR SOM APENAS DURANTE A EXPERIENCIA */
 
     async function reproduzirSom(offset = 0) {
 
         if (
+
             !audio ||
+
             falha ||
+
             !carregamentoPronto ||
+
             !marcadorEncontrado ||
+
             !componente?.ativo
+
         ) return;
+
 
         if (
+
             Number.isFinite(audio.duration) &&
+
             offset >= audio.duration
+
         ) return;
 
+
         const pedido = ++audioPedido;
+
 
         try {
 
             audio.muted = false;
+
             audio.volume = 1;
+
 
             audio.currentTime = offset;
 
+
             await audio.play();
+
 
             if (pedido !== audioPedido) return;
 
+
             if (
+
                 !marcadorEncontrado ||
-                falha ||
-                !componente?.ativo
+
+                !componente?.ativo ||
+
+                falha
+
             ) {
 
                 audio.pause();
@@ -364,23 +489,24 @@
 
             }
 
-            somBloqueado = false;
 
             $("ativar-som").hidden = true;
+
 
         } catch (erro) {
 
             if (pedido !== audioPedido) return;
 
-            somBloqueado = true;
 
             $("ativar-som").hidden = false;
+
 
             $("ativar-som").textContent =
                 "♫ Ativar som";
 
+
             console.warn(
-                "Reprodução de áudio:",
+                "Reprodução de som:",
                 erro
             );
 
@@ -395,11 +521,14 @@
 
         audioPedido++;
 
+
         if (!audio) return;
+
 
         audio.pause();
 
         audio.muted = true;
+
 
         try {
 
@@ -415,13 +544,13 @@
 
 
     /* ==================================================
-       DESCARREGAR PNG ANTES DA EXPERIENCIA
-       SEM DESCODIFICAR TODOS AO MESMO TEMPO
+       DESCARREGAR PNG
     ================================================== */
 
     async function descarregarFrame(numero) {
 
         const endereco = caminhoFrame(numero);
+
 
         for (
             let tentativa = 1;
@@ -430,6 +559,7 @@
         ) {
 
             if (falha) return;
+
 
             try {
 
@@ -444,6 +574,7 @@
 
                 );
 
+
                 if (!resposta.ok) {
 
                     throw new Error(
@@ -452,21 +583,31 @@
 
                 }
 
+
                 const blob = await resposta.blob();
 
+
                 const assinatura = new Uint8Array(
+
                     await blob.slice(0, 8).arrayBuffer()
+
                 );
 
+
                 const png = [
+
                     137, 80, 78, 71, 13, 10, 26, 10
+
                 ];
 
+
                 if (
+
                     !png.every(
                         (valor, i) =>
                             assinatura[i] === valor
                     )
+
                 ) {
 
                     throw new Error(
@@ -475,25 +616,38 @@
 
                 }
 
+
                 ficheiros.set(numero, blob);
 
-                framesDescarregados++;
+
+                totalDescarregado++;
+
 
                 atualizarCarregamento();
 
+
                 return;
+
 
             } catch (erro) {
 
                 if (falha) return;
 
+
                 if (tentativa === 3) {
 
                     throw new Error(
-                        endereco + ": " + erro.message
+
+                        endereco +
+
+                        ": " +
+
+                        erro.message
+
                     );
 
                 }
+
 
                 await aguardar(
                     tentativa * 400
@@ -506,26 +660,32 @@
     }
 
 
-    /* DESCARREGAR A SEQUENCIA COMPLETA */
+    /* DESCARREGAR SEQUENCIA COMPLETA */
 
     async function descarregarAnimacao() {
 
         let seguinte = 1;
 
+
         async function trabalhador() {
 
             while (
+
                 seguinte <= TOTAL_FRAMES &&
+
                 !falha
+
             ) {
 
                 const numero = seguinte++;
+
 
                 await descarregarFrame(numero);
 
             }
 
         }
+
 
         await Promise.all(
 
@@ -539,30 +699,200 @@
 
         );
 
+
         if (falha) return;
 
-        if (framesDescarregados !== TOTAL_FRAMES) {
+
+        if (
+            totalDescarregado !== TOTAL_FRAMES
+        ) {
 
             throw new Error(
+
                 "A sequência PNG está incompleta."
+
             );
 
         }
-
-        componente.prepararBuffer(1);
-
-        atualizarCarregamento();
 
     }
 
 
     /* ==================================================
-       DESCODIFICACAO DE IMAGENS
+       IDENTIFICAR IMAGENS REPETIDAS
+
+       Preserva as pausas originais sem guardar
+       varias copias da mesma imagem em memoria.
+    ================================================== */
+
+    async function identificarImagens() {
+
+        const referencias = new Map();
+
+        const hashes = new Map();
+
+        const unicas = new Map();
+
+
+        for (
+            let numero = 1;
+            numero <= TOTAL_FRAMES;
+            numero++
+        ) {
+
+            if (falha) return null;
+
+
+            const blob = ficheiros.get(numero);
+
+
+            let chave;
+
+
+            if (window.crypto?.subtle) {
+
+                const dados =
+                    await blob.arrayBuffer();
+
+
+                const hash =
+                    await crypto.subtle.digest(
+
+                        "SHA-256",
+                        dados
+
+                    );
+
+
+                chave = Array.from(
+
+                    new Uint8Array(hash),
+
+                    b => b.toString(16).padStart(2, "0")
+
+                ).join("");
+
+
+            } else {
+
+                chave = "frame-" + numero;
+
+            }
+
+
+            if (!hashes.has(chave)) {
+
+                hashes.set(chave, numero);
+
+                unicas.set(numero, blob);
+
+            }
+
+
+            referencias.set(
+
+                numero,
+
+                hashes.get(chave)
+
+            );
+
+        }
+
+
+        ficheiros.clear();
+
+
+        return {
+
+            referencias,
+
+            unicas
+
+        };
+
+    }
+
+
+    /* ==================================================
+       AJUSTAR RESOLUCAO A MEMORIA DISPONIVEL
+    ================================================== */
+
+    function ajustarResolucao(totalUnicas) {
+
+        const memoriaEstimada =
+
+            totalUnicas *
+
+            larguraReal *
+
+            alturaReal *
+
+            4;
+
+
+        if (
+            memoriaEstimada > LIMITE_MEMORIA
+        ) {
+
+            const fator = Math.sqrt(
+
+                LIMITE_MEMORIA /
+                memoriaEstimada
+
+            );
+
+
+            larguraReal = Math.max(
+
+                1,
+
+                Math.floor(larguraReal * fator)
+
+            );
+
+
+            alturaReal = Math.max(
+
+                1,
+
+                Math.round(
+
+                    larguraReal * 1250 / 1100
+
+                )
+
+            );
+
+        }
+
+
+        console.log(
+
+            "V58 - Resolução adaptada:",
+
+            larguraReal,
+
+            alturaReal,
+
+            "Imagens únicas:",
+
+            totalUnicas
+
+        );
+
+    }
+
+
+    /* ==================================================
+       DESCODIFICAR PNG
     ================================================== */
 
     async function descodificarPNG(blob) {
 
-        if (typeof createImageBitmap === "function") {
+        if (
+            typeof createImageBitmap === "function"
+        ) {
 
             try {
 
@@ -571,9 +901,13 @@
                     blob,
 
                     {
-                        resizeWidth: LARGURA_CANVAS,
-                        resizeHeight: ALTURA_CANVAS,
+
+                        resizeWidth: larguraReal,
+
+                        resizeHeight: alturaReal,
+
                         resizeQuality: "high"
+
                     }
 
                 );
@@ -581,44 +915,214 @@
             } catch (erro) {
 
                 console.warn(
+
                     "Descodificação alternativa."
+
                 );
 
             }
 
         }
 
-        return new Promise((resolve, reject) => {
 
-            const url = URL.createObjectURL(blob);
+        /* ALTERNATIVA COMPATIVEL COM MOBILE */
 
-            const imagem = new Image();
+        const url = URL.createObjectURL(blob);
 
-            imagem.onload = () => {
 
-                URL.revokeObjectURL(url);
+        try {
 
-                resolve(imagem);
+            const imagem = await new Promise(
 
-            };
+                (resolve, reject) => {
 
-            imagem.onerror = () => {
+                    const img = new Image();
 
-                URL.revokeObjectURL(url);
 
-                reject(
+                    img.onload = () => resolve(img);
 
-                    new Error(
-                        "Não foi possível preparar o PNG."
-                    )
 
-                );
+                    img.onerror = () => reject(
 
-            };
+                        new Error(
 
-            imagem.src = url;
+                            "Não foi possível preparar o PNG."
 
-        });
+                        )
+
+                    );
+
+
+                    img.src = url;
+
+                }
+
+            );
+
+
+            const canvas =
+                document.createElement("canvas");
+
+
+            canvas.width = larguraReal;
+
+            canvas.height = alturaReal;
+
+
+            const ctx = canvas.getContext("2d");
+
+
+            ctx.imageSmoothingEnabled = true;
+
+            ctx.imageSmoothingQuality = "high";
+
+
+            ctx.drawImage(
+
+                imagem,
+
+                0,
+
+                0,
+
+                larguraReal,
+
+                alturaReal
+
+            );
+
+
+            return canvas;
+
+
+        } finally {
+
+            URL.revokeObjectURL(url);
+
+        }
+
+    }
+
+
+    /* ==================================================
+       PREPARAR TODAS AS IMAGENS ANTES DA AR
+    ================================================== */
+
+    async function prepararAnimacao() {
+
+        const resultado =
+            await identificarImagens();
+
+
+        if (!resultado || falha) return;
+
+
+        const {
+
+            referencias,
+
+            unicas
+
+        } = resultado;
+
+
+        ajustarResolucao(unicas.size);
+
+
+        componente.configurarCanvas();
+
+
+        const preparados = new Map();
+
+        const contagem = new Map();
+
+
+        for (
+            const referencia of referencias.values()
+        ) {
+
+            contagem.set(
+
+                referencia,
+
+                (contagem.get(referencia) || 0) + 1
+
+            );
+
+        }
+
+
+        for (
+            const [numero, blob] of unicas
+        ) {
+
+            if (falha) return;
+
+
+            const imagem =
+                await descodificarPNG(blob);
+
+
+            if (falha) {
+
+                if (imagem.close) imagem.close();
+
+                return;
+
+            }
+
+
+            preparados.set(numero, imagem);
+
+
+            unicas.delete(numero);
+
+
+            totalPreparado +=
+                contagem.get(numero);
+
+
+            atualizarCarregamento();
+
+
+            /*
+               Permitir que o navegador atualize
+               o ecrã de carregamento.
+            */
+
+            if (totalPreparado % 5 === 0) {
+
+                await aguardar(0);
+
+            }
+
+        }
+
+
+        for (
+            const [numero, referencia] of referencias
+        ) {
+
+            imagensPreparadas.set(
+
+                numero,
+
+                preparados.get(referencia)
+
+            );
+
+        }
+
+
+        console.log(
+
+            "V58 - Animação preparada:",
+
+            imagensPreparadas.size,
+
+            "frames."
+
+        );
 
     }
 
@@ -637,51 +1141,61 @@
 
                 componente = this;
 
+
                 const THREE = AFRAME.THREE;
 
-                this.frames = new Map();
-                this.pendentes = new Set();
-                this.necessarios = new Set();
-
-                this.fila = [];
-
-                this.descodificacoes = 0;
 
                 this.ativo = false;
-                this.emEspera = false;
 
                 this.frameAtual = 1;
 
                 this.tempoCiclo = 0;
-                this.inicioCiclo = 0;
+
+                this.acumulado = 0;
+
+                this.ultimoTick = 0;
+
+                this.inicioCiclo = false;
+
 
                 this.framesExibidos = 0;
-                this.framesOmitidos = 0;
 
                 this.ultimoDiagnostico =
                     performance.now();
 
 
-                /* TAMANHO DO ENVELOPE */
+                /* TAMANHO RESPONSIVO */
 
                 this.el.setAttribute(
+
                     "width",
-                    2.208
+
+                    LARGURA_ENVELOPE
+
                 );
 
+
                 this.el.setAttribute(
+
                     "height",
-                    2.509091
+
+                    ALTURA_ENVELOPE
+
                 );
+
 
                 this.el.setAttribute(
 
                     "position",
 
                     {
+
                         x: 0,
-                        y: 0.74304,
+
+                        y: POSICAO_ENVELOPE,
+
                         z: 0.001
+
                     }
 
                 );
@@ -692,11 +1206,11 @@
                 this.canvas =
                     document.createElement("canvas");
 
-                this.canvas.width =
-                    LARGURA_CANVAS;
 
-                this.canvas.height =
-                    ALTURA_CANVAS;
+                this.canvas.width = larguraReal;
+
+                this.canvas.height = alturaReal;
+
 
                 this.ctx = this.canvas.getContext(
 
@@ -706,28 +1220,31 @@
 
                 );
 
-                this.ctx.imageSmoothingEnabled =
-                    true;
 
-                this.ctx.imageSmoothingQuality =
-                    "high";
+                this.configurarCanvas();
 
 
                 /* TEXTURA */
 
                 this.textura =
                     new THREE.CanvasTexture(
+
                         this.canvas
+
                     );
+
 
                 this.textura.colorSpace =
                     THREE.SRGBColorSpace;
 
+
                 this.textura.minFilter =
                     THREE.LinearFilter;
 
+
                 this.textura.magFilter =
                     THREE.LinearFilter;
+
 
                 this.textura.generateMipmaps =
                     false;
@@ -752,10 +1269,12 @@
 
                     });
 
+
                 this.aplicarMaterial = () => {
 
                     const mesh =
                         this.el.getObject3D("mesh");
+
 
                     if (mesh) {
 
@@ -766,6 +1285,7 @@
 
                 };
 
+
                 this.el.addEventListener(
 
                     "object3dset",
@@ -774,286 +1294,103 @@
 
                 );
 
+
                 this.aplicarMaterial();
+
 
                 this.el.object3D.visible = false;
 
             },
 
 
-            /* CONTAR BUFFER INICIAL */
+            /* CONFIGURAR RESOLUCAO */
 
-            contarBufferInicial: function () {
+            configurarCanvas: function () {
 
-                let total = 0;
+                this.canvas.width = larguraReal;
 
-                for (
-                    let i = 1;
-                    i <= BUFFER_INICIAL;
-                    i++
-                ) {
-
-                    if (this.frames.has(i)) {
-
-                        total++;
-
-                    }
-
-                }
-
-                return total;
-
-            },
+                this.canvas.height = alturaReal;
 
 
-            /* SOLICITAR FRAME */
-
-            solicitar: function (numero) {
-
-                if (
-
-                    falha ||
-
-                    numero < 1 ||
-
-                    numero > TOTAL_FRAMES ||
-
-                    this.frames.has(numero) ||
-
-                    this.pendentes.has(numero) ||
-
-                    !ficheiros.has(numero)
-
-                ) return;
-
-                this.pendentes.add(numero);
-
-                this.fila.push(numero);
-
-                this.processarFila();
-
-            },
+                this.ctx.imageSmoothingEnabled =
+                    true;
 
 
-            /* PROCESSAR FILA */
+                this.ctx.imageSmoothingQuality =
+                    "high";
 
-            processarFila: function () {
 
-                if (falha) return;
+                if (this.textura) {
 
-                while (
-
-                    this.descodificacoes <
-                        MAX_DECODIFICACOES &&
-
-                    this.fila.length > 0
-
-                ) {
-
-                    const numero =
-                        this.fila.shift();
-
-                    this.descodificacoes++;
-
-                    this.descodificar(numero);
+                    this.textura.needsUpdate = true;
 
                 }
 
             },
 
 
-            /* DESCODIFICAR FRAME */
-
-            descodificar: async function (numero) {
-
-                try {
-
-                    const blob =
-                        ficheiros.get(numero);
-
-                    const imagem =
-                        await descodificarPNG(blob);
-
-                    if (
-
-                        falha ||
-
-                        !this.necessarios.has(numero)
-
-                    ) {
-
-                        if (imagem.close) {
-
-                            imagem.close();
-
-                        }
-
-                        return;
-
-                    }
-
-                    this.frames.set(
-                        numero,
-                        imagem
-                    );
-
-                    atualizarCarregamento();
-
-                } catch (erro) {
-
-                    if (!falha) {
-
-                        window.mostrarErroAR(
-
-                            "Erro no frame " +
-                            numero +
-                            ": " +
-                            erro.message
-
-                        );
-
-                    }
-
-                } finally {
-
-                    this.pendentes.delete(numero);
-
-                    this.descodificacoes--;
-
-                    this.processarFila();
-
-                }
-
-            },
-
-
-            /* PREPARAR BUFFER */
-
-            prepararBuffer: function (inicio = 1) {
-
-                const necessarios = new Set();
-
-                for (
-                    let i = 0;
-                    i < BUFFER_SIZE;
-                    i++
-                ) {
-
-                    const numero =
-
-                        ((inicio - 1 + i) %
-                        TOTAL_FRAMES) + 1;
-
-                    necessarios.add(numero);
-
-                }
-
-                this.necessarios =
-                    necessarios;
-
-
-                /* RETIRAR PEDIDOS ANTIGOS */
-
-                this.fila = this.fila.filter(numero => {
-
-                    if (necessarios.has(numero)) {
-
-                        return true;
-
-                    }
-
-                    this.pendentes.delete(numero);
-
-                    return false;
-
-                });
-
-
-                /* PEDIR IMAGENS */
-
-                for (const numero of necessarios) {
-
-                    this.solicitar(numero);
-
-                }
-
-
-                /* LIBERTAR MEMORIA */
-
-                for (
-                    const [numero, imagem]
-                    of this.frames
-                ) {
-
-                    if (
-
-                        !necessarios.has(numero) &&
-
-                        numero !== this.frameAtual
-
-                    ) {
-
-                        if (imagem.close) {
-
-                            imagem.close();
-
-                        }
-
-                        this.frames.delete(numero);
-
-                    }
-
-                }
-
-            },
-
-
-            /* DESENHAR */
+            /* DESENHAR FRAME */
 
             desenhar: function (numero) {
 
                 const imagem =
-                    this.frames.get(numero);
+                    imagensPreparadas.get(numero);
+
 
                 if (!imagem) {
-
-                    this.solicitar(numero);
 
                     return false;
 
                 }
 
-                this.ctx.clearRect(
 
-                    0,
+                /*
+                   Nao redesenhar imagens repetidas
+                   durante as pausas da animacao.
+                */
 
-                    0,
+                if (this.ultimaImagem !== imagem) {
 
-                    LARGURA_CANVAS,
+                    this.ctx.clearRect(
 
-                    ALTURA_CANVAS
+                        0,
 
-                );
+                        0,
 
-                this.ctx.drawImage(
+                        larguraReal,
 
-                    imagem,
+                        alturaReal
 
-                    0,
+                    );
 
-                    0,
 
-                    LARGURA_CANVAS,
+                    this.ctx.drawImage(
 
-                    ALTURA_CANVAS
+                        imagem,
 
-                );
+                        0,
 
-                this.textura.needsUpdate = true;
+                        0,
+
+                        larguraReal,
+
+                        alturaReal
+
+                    );
+
+
+                    this.textura.needsUpdate = true;
+
+
+                    this.ultimaImagem = imagem;
+
+                }
+
 
                 this.frameAtual = numero;
 
                 this.framesExibidos++;
+
 
                 return true;
 
@@ -1076,21 +1413,26 @@
 
                 ) return;
 
+
                 pararSom();
 
-                this.ativo = true;
 
-                this.emEspera = false;
+                this.ativo = true;
 
                 this.frameAtual = 1;
 
                 this.tempoCiclo = 0;
 
-                this.inicioCiclo = 0;
+                this.acumulado = 0;
+
+                this.ultimoTick = 0;
+
+                this.inicioCiclo = false;
+
+                this.ultimaImagem = null;
+
 
                 this.el.object3D.visible = false;
-
-                this.prepararBuffer(1);
 
             },
 
@@ -1101,21 +1443,19 @@
 
                 this.ativo = false;
 
-                this.emEspera = false;
+                this.inicioCiclo = false;
 
-                this.inicioCiclo = 0;
+                this.ultimoTick = 0;
 
                 this.tempoCiclo = 0;
 
+                this.acumulado = 0;
+
+
                 this.el.object3D.visible = false;
 
+
                 pararSom();
-
-                if (!falha) {
-
-                    this.prepararBuffer(1);
-
-                }
 
             },
 
@@ -1128,32 +1468,39 @@
 
                     agora - this.ultimoDiagnostico;
 
+
                 if (intervalo < 1000) return;
+
 
                 const fpsReal =
 
                     this.framesExibidos *
+
                     1000 /
+
                     intervalo;
+
 
                 this.framesExibidos = 0;
 
                 this.ultimoDiagnostico = agora;
 
+
                 if (!DEBUG) return;
+
 
                 const painel =
                     $("diagnostico-animacao");
 
+
                 painel.hidden = false;
+
 
                 painel.textContent = [
 
-                    "V57 PNG",
+                    "V58",
 
-                    "Carregados: " +
-                        framesDescarregados +
-                        "/220",
+                    MOBILE ? "Mobile" : "Desktop",
 
                     "Frame: " +
                         this.frameAtual +
@@ -1162,22 +1509,20 @@
                     "FPS: " +
                         fpsReal.toFixed(1),
 
-                    "Buffer: " +
-                        this.frames.size,
+                    "Preparados: " +
+                        imagensPreparadas.size +
+                        "/220",
 
-                    "Omitidos: " +
-                        this.framesOmitidos,
+                    "Resolução: " +
+                        larguraReal +
+                        "x" +
+                        alturaReal,
 
                     "Tempo: " +
                         this.tempoCiclo.toFixed(2) +
                         "s",
 
-                    "Som: " +
-                        (
-                            audio && !audio.paused
-                                ? "Ativo"
-                                : "Parado"
-                        )
+                    "Omitidos: 0"
 
                 ].join(" | ");
 
@@ -1187,8 +1532,9 @@
             /* ==================================================
                LOOP PRINCIPAL
 
-               AUDIO SEM INTERRUPCOES ARTIFICIAIS
-               VELOCIDADE ORIGINAL DE 20 FPS
+               NAO SALTAR FRAMES
+               NAO INTERROMPER O AUDIO
+               TODAS AS IMAGENS JA PREPARADAS
             ================================================== */
 
             tick: function () {
@@ -1203,6 +1549,7 @@
 
                 ) return;
 
+
                 const agora = performance.now();
 
 
@@ -1210,165 +1557,121 @@
 
                 if (!this.inicioCiclo) {
 
-                    if (
-                        this.contarBufferInicial() <
-                        BUFFER_INICIAL
-                    ) {
+                    if (!this.desenhar(1)) return;
 
-                        this.prepararBuffer(1);
-
-                        return;
-
-                    }
-
-                    if (!this.desenhar(1)) {
-
-                        return;
-
-                    }
 
                     this.el.object3D.visible = true;
 
-                    this.inicioCiclo = agora;
+
+                    this.inicioCiclo = true;
+
+                    this.ultimoTick = agora;
 
                     this.tempoCiclo = 0;
 
-                    this.framesOmitidos = 0;
 
                     reproduzirSom(0);
 
+
                     $("estado").textContent =
+
                         "Experiência AR Digital";
 
-                    return;
-
-                }
-
-
-                /* TEMPO REAL */
-
-                this.tempoCiclo =
-
-                    (agora - this.inicioCiclo) /
-                    1000;
-
-
-                /* AUDIO COMO REFERENCIA */
-
-                if (
-
-                    audio &&
-
-                    !audio.paused &&
-
-                    !audio.seeking &&
-
-                    !audio.ended &&
-
-                    audio.readyState >= 2 &&
-
-                    !somBloqueado
-
-                ) {
-
-                    this.tempoCiclo =
-                        audio.currentTime;
-
-                    this.inicioCiclo =
-
-                        agora -
-                        audio.currentTime * 1000;
-
-                }
-
-
-                /* TERMINAR O CICLO */
-
-                const duracaoCiclo =
-
-                    audio &&
-                    Number.isFinite(audio.duration)
-
-                        ? Math.max(
-                            DURACAO,
-                            audio.duration
-                        )
-
-                        : DURACAO;
-
-                if (
-                    this.tempoCiclo >= duracaoCiclo
-                ) {
-
-                    this.iniciar();
 
                     return;
 
                 }
 
 
-                /* FRAME PRETENDIDO */
+                /* TEMPO ENTRE ATUALIZACOES */
 
-                const pretendido = Math.min(
+                const delta =
 
-                    TOTAL_FRAMES,
+                    agora - this.ultimoTick;
 
-                    Math.floor(
-                        this.tempoCiclo * FPS
-                    ) + 1
+
+                this.ultimoTick = agora;
+
+
+                this.acumulado += delta;
+
+
+                if (
+                    this.acumulado < FRAME_MS
+                ) {
+
+                    this.atualizarDiagnostico(agora);
+
+                    return;
+
+                }
+
+
+                /*
+                   Manter apenas um frame de atraso
+                   para evitar acelerar abruptamente.
+                */
+
+                this.acumulado = Math.min(
+
+                    this.acumulado - FRAME_MS,
+
+                    FRAME_MS
 
                 );
 
 
-                /* PREPARAR IMAGENS SEGUINTES */
-
-                this.prepararBuffer(pretendido);
-
-
-                /* APRESENTAR FRAME */
+                /* AVANCAR UM FRAME DE CADA VEZ */
 
                 if (
-                    pretendido > this.frameAtual
+                    this.frameAtual < TOTAL_FRAMES
                 ) {
 
-                    let disponivel = pretendido;
+                    const seguinte =
+                        this.frameAtual + 1;
 
-                    /*
-                       Se o frame exato ainda nao estiver
-                       preparado, procurar um frame recente.
 
-                       Nao parar nem reposicionar o audio.
-                    */
-
-                    while (
-
-                        disponivel > this.frameAtual &&
-
-                        !this.frames.has(disponivel)
-
+                    if (
+                        !this.desenhar(seguinte)
                     ) {
 
-                        disponivel--;
+                        window.mostrarErroAR(
+
+                            "Frame não preparado: " +
+
+                            seguinte
+
+                        );
+
+                        return;
 
                     }
 
-                    if (
-                        disponivel > this.frameAtual
-                    ) {
 
-                        this.framesOmitidos +=
+                    this.tempoCiclo =
 
-                            Math.max(
+                        (this.frameAtual - 1) / FPS;
 
-                                0,
 
-                                disponivel -
-                                this.frameAtual -
-                                1
+                } else {
 
-                            );
+                    /*
+                       O ciclo so reinicia depois
+                       do ultimo frame e do fim do som.
+                    */
 
-                        this.desenhar(disponivel);
+                    const somTerminado =
+
+                        !audio ||
+
+                        audio.ended ||
+
+                        audio.paused;
+
+
+                    if (somTerminado) {
+
+                        this.iniciar();
 
                     }
 
@@ -1386,23 +1689,11 @@
 
                 this.ativo = false;
 
-                for (
-                    const imagem of this.frames.values()
-                ) {
-
-                    if (imagem.close) {
-
-                        imagem.close();
-
-                    }
-
-                }
-
-                this.frames.clear();
 
                 this.textura.dispose();
 
                 this.material.dispose();
+
 
                 this.el.removeEventListener(
 
@@ -1427,6 +1718,7 @@
 
         clearTimeout(temporizadorInicio);
 
+
         if (
 
             falha ||
@@ -1439,10 +1731,10 @@
 
         ) return;
 
+
         $("estado").textContent =
             "Selo reconhecido.";
 
-        componente.prepararBuffer(1);
 
         temporizadorInicio = setTimeout(() => {
 
@@ -1456,11 +1748,16 @@
 
             ) return;
 
+
             document.body.classList.add(
+
                 "alvo-encontrado"
+
             );
 
+
             componente.iniciar();
+
 
         }, ATRASO_INICIO);
 
@@ -1469,7 +1766,8 @@
 
     /* ==================================================
        CAMARA
-       CONFIGURACAO MANTIDA DA V56
+
+       MANTER CONFIGURACAO DE ESTABILIDADE
     ================================================== */
 
     function configurarCamera() {
@@ -1480,15 +1778,18 @@
 
                 .bind(navigator.mediaDevices);
 
+
         navigator.mediaDevices.getUserMedia =
 
             async function (constraints) {
+
 
                 if (!constraints.video) {
 
                     return original(constraints);
 
                 }
+
 
                 const video =
 
@@ -1498,7 +1799,9 @@
 
                         : {};
 
+
                 let stream;
+
 
                 try {
 
@@ -1544,6 +1847,7 @@
 
                     });
 
+
                 } catch (erro) {
 
                     if (
@@ -1558,13 +1862,16 @@
 
                     }
 
+
                     stream =
                         await original(constraints);
 
                 }
 
+
                 const track =
                     stream.getVideoTracks()[0];
+
 
                 if (track) {
 
@@ -1578,7 +1885,9 @@
 
                                 : {};
 
+
                         const configuracoes = {};
+
 
                         if (
 
@@ -1595,6 +1904,7 @@
 
                         }
 
+
                         if (
 
                             capacidades.exposureMode?.includes(
@@ -1610,6 +1920,7 @@
 
                         }
 
+
                         if (
 
                             Object.keys(configuracoes).length
@@ -1624,6 +1935,7 @@
 
                         }
 
+
                         window.diagnosticoCamera = {
 
                             ...track.getSettings(),
@@ -1632,16 +1944,21 @@
 
                         };
 
+
                     } catch (erro) {
 
                         console.warn(
+
                             "Configuração da câmara:",
+
                             erro
+
                         );
 
                     }
 
                 }
+
 
                 return stream;
 
@@ -1660,17 +1977,28 @@
 
         () => {
 
-            console.log("AR DIGITAL V57");
+            console.log(
+
+                "AR DIGITAL V58",
+
+                MOBILE ? "MOBILE" : "DESKTOP"
+
+            );
+
 
             const cena =
                 document.querySelector("a-scene");
 
+
             const marcador = $("marcador");
+
 
             const botao =
                 $("iniciar-experiencia");
 
+
             prepararAudio();
+
 
             if (
 
@@ -1690,6 +2018,7 @@
 
             }
 
+
             configurarCamera();
 
 
@@ -1703,6 +2032,7 @@
                     "Iniciar experiência";
 
             }
+
 
             if (cena.hasLoaded) {
 
@@ -1733,24 +2063,27 @@
 
                     if (iniciado || falha) return;
 
+
                     iniciado = true;
 
 
-                    /* AUDIO SILENCIADO */
-
                     autorizarAudio();
+
 
                     $("inicio-ar").hidden = true;
 
+
                     $("carregamento-ar").hidden = false;
+
 
                     progresso(
 
                         1,
 
-                        "A descarregar a animação..."
+                        "A preparar a experiência..."
 
                     );
+
 
                     temporizadorCarregamento =
 
@@ -1760,13 +2093,14 @@
 
                                 window.mostrarErroAR(
 
-                                    "O carregamento demorou demasiado. Verifica a Internet."
+                                    "O carregamento demorou demasiado."
 
                                 );
 
                             }
 
                         }, LIMITE_CARREGAMENTO);
+
 
                     try {
 
@@ -1781,20 +2115,30 @@
                         }
 
 
-                        /* DESCARREGAR OS 220 PNG */
+                        /* DESCARREGAR TODOS OS PNG */
 
                         await descarregarAnimacao();
+
 
                         if (falha) return;
 
 
-                        /* INICIAR CAMERA */
+                        /* PREPARAR TODAS AS IMAGENS */
+
+                        await prepararAnimacao();
+
+
+                        if (falha) return;
+
+
+                        /* SO AGORA INICIAR A CAMARA */
 
                         await cena.systems[
 
                             "mindar-image-system"
 
                         ].start();
+
 
                     } catch (erro) {
 
@@ -1840,6 +2184,7 @@
 
                     marcadorEncontrado = true;
 
+
                     if (carregamentoPronto) {
 
                         prepararInicio();
@@ -1861,11 +2206,13 @@
 
                     marcadorEncontrado = false;
 
+
                     clearTimeout(
 
                         temporizadorInicio
 
                     );
+
 
                     document.body.classList.remove(
 
@@ -1873,20 +2220,25 @@
 
                     );
 
+
                     $("estado").textContent =
 
                         "Volta a apontar para o selo dourado.";
 
+
                     $("ativar-som").hidden = true;
+
 
                     $("diagnostico-animacao").hidden =
                         true;
+
 
                     if (componente) {
 
                         componente.parar();
 
                     }
+
 
                     pararSom();
 
@@ -1895,7 +2247,7 @@
             );
 
 
-            /* ATIVAR SOM MANUALMENTE */
+            /* ATIVAR SOM */
 
             $("ativar-som").addEventListener(
 
@@ -1913,11 +2265,13 @@
 
                     ) return;
 
+
                     if (audio.error) {
 
                         audio.load();
 
                     }
+
 
                     reproduzirSom(
 
@@ -1930,7 +2284,7 @@
             );
 
 
-            /* ERROS DA CAMERA */
+            /* ERROS MINDAR */
 
             cena.addEventListener(
 
@@ -1976,13 +2330,16 @@
 
                         );
 
+
                         if (componente) {
 
                             componente.parar();
 
                         }
 
+
                         pararSom();
+
 
                     } else if (
 
@@ -2017,21 +2374,26 @@
 
                     );
 
+
                     clearTimeout(
 
                         temporizadorCarregamento
 
                     );
 
+
                     controlador.abort();
 
+
                     pararSom();
+
 
                     if (componente) {
 
                         componente.ativo = false;
 
                     }
+
 
                     try {
 
@@ -2041,11 +2403,35 @@
 
                         ].stop();
 
+
                     } catch (erro) {
 
                         console.warn(erro);
 
                     }
+
+
+                    const imagensUnicas = new Set(
+
+                        imagensPreparadas.values()
+
+                    );
+
+
+                    for (
+                        const imagem of imagensUnicas
+                    ) {
+
+                        if (imagem?.close) {
+
+                            imagem.close();
+
+                        }
+
+                    }
+
+
+                    imagensPreparadas.clear();
 
                     ficheiros.clear();
 
