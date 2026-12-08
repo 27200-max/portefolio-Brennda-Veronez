@@ -3,1249 +3,1341 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description"
-          content="Experiência de realidade aumentada digital desenvolvida por Brennda Veronez.">
+          content="Envelope de Segredos — experiência de realidade aumentada digital desenvolvida por Brennda Veronez.">
 
-    <title>AR Digital | Brennda Veronez</title>
+    <title>Envelope de Segredos | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./projeto.css?v=11">
-
+    <link rel="stylesheet" href="./projeto.css?v=17">
 </head>
 
 <body>
 
-
-    <!-- ==================================================
-         MENU SUPERIOR
-    ================================================== -->
+    <!-- MENU FIXO -->
 
     <header class="menu-projeto">
 
         <a class="assinatura"
            href="../Base%20Portfolio/index.html"
            aria-label="Página inicial do portfólio">
-
             BV
-
         </a>
 
-        <nav aria-label="Navegação do projeto">
+        <button class="menu-hamburguer"
+                id="menu-hamburguer"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navegacao-projeto">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-            <a href="../Base%20Portfolio/index.html#realidade-aumentada">
+        <nav class="navegacao-projeto"
+             id="navegacao-projeto"
+             aria-label="Navegação do projeto">
 
+            <a class="menu-link"
+               href="../Base%20Portfolio/index.html">
                 Portfólio
-
             </a>
 
-            <a href="../Ar-fisica/projeto.html">
+            <div class="menu-grupo">
 
-                AR Física
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-experiencia">
+                    Experiência
+                    <span aria-hidden="true">⌄</span>
+                </button>
 
-            </a>
+                <div class="submenu" id="submenu-experiencia">
+                    <a href="#conceito">Conceito</a>
+                    <a href="#demonstracao">Demonstração</a>
+                    <a href="#instrucoes">Instruções</a>
+                    <a href="#marcador-digital">Marcador digital</a>
+                    <a href="#sem-camera">Experiência sem câmera</a>
+                </div>
+
+            </div>
+
+            <div class="menu-grupo">
+
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-desenvolvimento">
+                    Desenvolvimento
+                    <span aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="submenu" id="submenu-desenvolvimento">
+                    <a href="#processo-criativo">Processo criativo</a>
+                    <a href="#ficha-tecnica">Ficha técnica</a>
+                </div>
+
+            </div>
+
+            <div class="menu-grupo">
+
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-sobre">
+                    Sobre
+                    <span aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="submenu" id="submenu-sobre">
+                    <a href="#reflexao">Reflexão</a>
+                    <a href="#creditos">Créditos e referências</a>
+                    <a href="../Ar-fisica/projeto.html">
+                        Conhecer a AR Física
+                    </a>
+                </div>
+
+            </div>
 
         </nav>
 
     </header>
 
 
-    <main class="projeto-ar">
+    <main class="projeto-ar ar-digital">
 
 
         <!-- ==================================================
-             APRESENTAÇÃO DO PROJETO
+             EXPERIÊNCIA
         ================================================== -->
 
-        <header class="cabecalho-projeto">
+        <div class="grupo-pagina grupo-experiencia">
 
-            <span class="sobretitulo">
+            <div class="conteudo-grupo">
 
-                01 · Produção Multimédia
+                <!-- TÍTULO PRINCIPAL -->
 
-            </span>
+                <header class="cabecalho-projeto">
 
-            <h1>Experiência AR Digital</h1>
-
-            <div class="ornamento" aria-hidden="true">
-
-                <span></span>
-
-                ✦
-
-                <span></span>
-
-            </div>
-
-            <p>
-                Uma experiência que aproxima o universo
-                físico do digital, transformando um selo
-                em um convite à descoberta. Por meio da
-                realidade aumentada, uma narrativa visual
-                ganha vida, explorando o movimento, a música
-                e a curiosidade de quem interage.
-            </p>
-
-        </header>
-
-
-        <!-- ==================================================
-             01 - CONCEITO
-        ================================================== -->
-
-        <section class="secao-projeto apresentacao">
-
-            <div class="visual-marcador">
-
-                <img
-                    src="../Base%20Portfolio/imagens/target%20target%20digital.png"
-                    alt="Selo dourado utilizado como marcador da experiência de realidade aumentada digital">
-
-            </div>
-
-            <div class="texto-apresentacao">
-
-                <span class="numero-secao">
-
-                    01 · Conceito
-
-                </span>
-
-                <h2>Uma carta a ser descoberta</h2>
-
-                <p>
-                    Inspirado na estética vintage e na
-                    delicadeza das correspondências antigas,
-                    este projeto explora a relação entre
-                    memória, mistério e descoberta.
-                </p>
-
-                <p>
-                    O selo dourado funciona como a chave
-                    de acesso a uma narrativa visual.
-                    Ao ser reconhecido pela câmera,
-                    revela um envelope vermelho animado,
-                    acompanhado por uma composição sonora
-                    que complementa a experiência.
-                </p>
-
-                <p>
-                    A proposta é transformar um elemento
-                    gráfico aparentemente estático em uma
-                    experiência interativa e sensorial,
-                    convidando o usuário a descobrir
-                    o que existe além da imagem.
-                </p>
-
-                <a class="botao-principal"
-                   href="./ar.html?v=65">
-
-                    <span aria-hidden="true">✦</span>
-
-                    Iniciar experiência
-
-                    <span aria-hidden="true">→</span>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             02 - VÍDEO DE DEMONSTRAÇÃO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    02 · Demonstração
-
-                </span>
-
-                <h2>A experiência em ação</h2>
-
-                <p>
-                    Conheça a interação entre o marcador
-                    digital e a animação, acompanhando
-                    o reconhecimento do selo e a revelação
-                    dos elementos visuais por meio
-                    da realidade aumentada.
-                </p>
-
-            </div>
-
-
-            <!--
-                VÍDEO DE DEMONSTRAÇÃO A INSERIR
-
-                Nome sugerido:
-                demonstracao-digital.mp4
-
-                Pasta:
-                documentacao do processo/
-            -->
-
-            <div class="espaco-video">
-
-                <span class="simbolo-video"
-                      aria-hidden="true">
-
-                    ▷
-
-                </span>
-
-                <h3>Vídeo de demonstração</h3>
-
-                <p>Vídeo em preparação</p>
-
-                <small>
-
-                    Duração prevista: 20 a 50 segundos
-
-                </small>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             03 - INSTRUÇÕES DE USO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    03 · Instruções
-
-                </span>
-
-                <h2>Como vivenciar a experiência</h2>
-
-                <p>
-                    Em apenas três etapas, descubra
-                    como um elemento gráfico pode
-                    se transformar em uma experiência
-                    de realidade aumentada.
-                </p>
-
-            </div>
-
-
-            <ol class="passos-experiencia">
-
-
-                <!-- ETAPA 01 -->
-
-                <li>
-
-                    <span class="numero-passo">
-
-                        01
-
+                    <span class="sobretitulo">
+                        01 · Produção Multimédia
                     </span>
 
-                    <h3>Encontre o selo</h3>
+                    <h1 class="titulo-imagem-principal">
 
-                    <p>
-                        Acesse o portfólio pelo computador
-                        e localize o selo dourado na seção
-                        de experiências de realidade aumentada.
-                    </p>
+                        <img
+                            src="./documentacao%20do%20processo/Envelope%20de%20segredos.png"
+                            alt="Envelope de Segredos">
 
-                </li>
+                    </h1>
 
-
-                <!-- ETAPA 02 -->
-
-                <li>
-
-                    <span class="numero-passo">
-
-                        02
-
+                    <span class="tipo-experiencia">
+                        Experiência AR Digital
                     </span>
 
-                    <h3>Ative a câmera</h3>
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
 
-                    <p>
-                        Abra a experiência de AR Digital
-                        pelo celular e permita o acesso
-                        à câmera do dispositivo.
-                    </p>
-
-                </li>
+                </header>
 
 
-                <!-- ETAPA 03 -->
+                <!-- 01 - CONCEITO -->
 
-                <li>
+                <section class="secao-projeto apresentacao"
+                         id="conceito">
 
-                    <span class="numero-passo">
+                    <div class="visual-marcador">
 
-                        03
+                        <img
+                            src="../Base%20Portfolio/imagens/target%20target%20digital.png"
+                            alt="Selo dourado utilizado como marcador digital">
 
-                    </span>
+                    </div>
 
-                    <h3>Descubra o conteúdo</h3>
+                    <div class="texto-apresentacao">
 
-                    <p>
-                        Aponte a câmera para o selo
-                        exibido na tela do computador
-                        e descubra a animação.
-                        Ative o som, caso seja necessário.
-                    </p>
+                        <span class="numero-secao">
+                            01 · Conceito
+                        </span>
 
-                </li>
+                        <h2>Uma carta a ser descoberta</h2>
 
-            </ol>
+                        <p>
+                            Uma experiência que aproxima o universo
+                            físico do digital, transformando um selo
+                            em um convite à descoberta.
+                        </p>
 
+                        <p>
+                            Inspirado na estética vintage e na
+                            delicadeza das correspondências antigas,
+                            este projeto explora a relação entre
+                            memória, mistério e descoberta.
+                        </p>
 
-            <div class="nota-projeto">
+                        <p>
+                            O selo dourado funciona como a chave
+                            de acesso a uma narrativa visual.
+                            Ao ser reconhecido pela câmera,
+                            revela um envelope vermelho animado,
+                            acompanhado por uma composição sonora.
+                        </p>
 
-                <strong>Dica para uma melhor experiência:</strong>
-
-                mantenha o marcador completamente visível,
-                evite reflexos na tela e procure posicionar
-                a câmera de forma estável para favorecer
-                o reconhecimento da imagem.
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             04 - MARCADOR DIGITAL
-             RECONHECIMENTO DIRETO NA TELA
-        ================================================== -->
-
-        <section class="secao-projeto"
-                 id="marcador-digital">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    04 · Marcador digital
-
-                </span>
-
-                <h2>A chave para a descoberta</h2>
-
-                <p>
-                    O selo dourado é o ponto de partida
-                    desta experiência. Ao ser reconhecido
-                    pela câmera do celular, transforma-se
-                    em uma porta de entrada para uma
-                    narrativa visual interativa.
-                </p>
-
-                <p>
-                    Desenvolvida especialmente para
-                    o ambiente digital, a experiência
-                    acontece diretamente na tela do
-                    computador, sem a necessidade
-                    de imprimir ou baixar o marcador.
-                </p>
-
-            </div>
-
-
-            <!-- MARCADOR ORIGINAL -->
-
-            <div class="cartao-marcador"
-                 style="
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    text-align: center;
-                    gap: 25px;
-                 ">
-
-
-                <img
-                    id="target-digital"
-                    src="../Base%20Portfolio/imagens/target%20target%20digital.png"
-                    alt="Selo dourado original. Aponte a câmera do celular para esta imagem para ativar a experiência."
-                    draggable="false"
-                    style="
-                        width: min(100%, 440px);
-                        max-width: 100%;
-                        height: auto;
-                        object-fit: contain;
-                        background: transparent;
-                        filter: none;
-                    ">
-
-
-                <!-- INSTRUÇÕES PRINCIPAIS -->
-
-                <div style="width: 100%; max-width: 700px;">
-
-                    <h3>
-
-                        Aponte, explore e descubra
-
-                    </h3>
-
-                    <p>
-                        Mantenha esta página aberta
-                        no computador e inicie a
-                        experiência de AR Digital
-                        pelo seu celular.
-                    </p>
-
-                    <p>
-                        Autorize o acesso à câmera
-                        e aponte-a diretamente para
-                        o selo dourado exibido acima.
-                        Aguarde o reconhecimento da
-                        imagem e descubra o conteúdo
-                        escondido por trás do selo.
-                    </p>
-
-
-                    <!-- ACESSO À EXPERIÊNCIA EM NOVA ABA -->
-
-                    <div class="acoes-marcador"
-                         style="
-                            align-items: center;
-                            margin-top: 25px;
-                         ">
+                        <p>
+                            A proposta é transformar um elemento
+                            gráfico aparentemente estático em uma
+                            experiência interativa e sensorial,
+                            convidando o usuário a descobrir
+                            o que existe além da imagem.
+                        </p>
 
                         <a class="botao-principal"
-                           href="./ar.html?v=65"
-                           target="_blank"
-                           rel="noopener noreferrer">
+                           href="./ar.html?v=65">
 
-                            ✦ Iniciar experiência AR →
+                            ✦ Iniciar experiência →
 
                         </a>
 
                     </div>
 
-
-                    <!-- AVISO SOBRE O MARCADOR DIGITAL -->
-
-                    <p style="
-                        margin-top: 20px;
-                        font-size: .9rem;
-                        font-weight: 700;
-                        color: var(--vinho);
-                    ">
-
-                        Não é necessário baixar ou
-                        imprimir o marcador.
-
-                    </p>
+                </section>
 
 
-                    <!-- RECURSOS COMPLEMENTARES -->
+                <!-- 02 - DEMONSTRAÇÃO -->
 
-                    <div style="
-                        margin-top: 30px;
-                        padding-top: 25px;
-                        border-top: 1px solid #ad875766;
-                    ">
+                <section class="secao-projeto composicao-lateral"
+                         id="demonstracao">
 
-                        <p style="
-                            font-weight: 700;
-                            margin-bottom: 8px;
-                        ">
+                    <div class="titulo-secao">
 
-                            Arquivos complementares
+                        <span class="numero-secao">
+                            02 · Demonstração
+                        </span>
 
+                        <h2>A experiência em ação</h2>
+
+                        <p>
+                            Conheça a interação entre o marcador
+                            digital e a animação, acompanhando
+                            o reconhecimento do selo e a revelação
+                            dos elementos visuais por meio
+                            da realidade aumentada.
                         </p>
 
-                        <p style="
-                            font-size: .85rem;
-                            margin-bottom: 15px;
-                        ">
+                    </div>
 
-                            O marcador original também
-                            está disponível para download,
-                            caso deseje utilizá-lo em outra
-                            tela ou consultar os materiais
-                            do projeto.
+                    <div class="espaco-video">
 
+                        <span class="simbolo-video"
+                              aria-hidden="true">▷</span>
+
+                        <h3>Vídeo de demonstração</h3>
+
+                        <p>Vídeo em preparação</p>
+
+                        <small>Duração prevista: 20 a 50 segundos</small>
+
+                    </div>
+
+                    <!--
+                        Inserir posteriormente:
+                        documentacao do processo/
+                        demonstracao-digital.mp4
+                    -->
+
+                </section>
+
+
+                <!-- 03 - INSTRUÇÕES -->
+
+                <section class="secao-projeto" id="instrucoes">
+
+                    <div class="titulo-secao">
+
+                        <span class="numero-secao">
+                            03 · Instruções
+                        </span>
+
+                        <h2>Como vivenciar a experiência</h2>
+
+                        <p>
+                            Em apenas três etapas, descubra como
+                            um elemento gráfico pode se transformar
+                            em uma experiência de realidade aumentada.
                         </p>
 
+                    </div>
 
-                        <div style="
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            flex-wrap: wrap;
-                            gap: 12px 25px;
-                        ">
+                    <ol class="passos-experiencia">
 
-                            <a
-                                href="./documentacao%20do%20processo/imagem%20target.pdf"
-                                download
-                                style="
-                                    color: var(--vinho);
-                                    font-size: .85rem;
-                                    text-decoration: underline;
-                                    text-underline-offset: 4px;
-                                ">
+                        <li>
 
-                                Baixar PDF ↓
+                            <span class="numero-passo">01</span>
 
-                            </a>
+                            <h3>Encontre o selo</h3>
+
+                            <p>
+                                Acesse o portfólio pelo computador
+                                e localize o selo dourado na seção
+                                de experiências de realidade aumentada.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <span class="numero-passo">02</span>
+
+                            <h3>Ative a câmera</h3>
+
+                            <p>
+                                Abra a experiência de AR Digital
+                                pelo celular e permita o acesso
+                                à câmera do dispositivo.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <span class="numero-passo">03</span>
+
+                            <h3>Descubra o conteúdo</h3>
+
+                            <p>
+                                Aponte a câmera para o selo
+                                exibido na tela do computador
+                                e descubra a animação.
+                                Ative o som, caso seja necessário.
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                    <div class="nota-projeto">
+
+                        <strong>Dica para uma melhor experiência:</strong>
+
+                        mantenha o marcador completamente visível,
+                        evite reflexos na tela e procure posicionar
+                        a câmera de forma estável.
+
+                    </div>
+
+                </section>
 
 
-                            <a
-                                href="../Base%20Portfolio/imagens/target%20target%20digital.png"
-                                download="marcador-digital.png"
-                                style="
-                                    color: var(--vinho);
-                                    font-size: .85rem;
-                                    text-decoration: underline;
-                                    text-underline-offset: 4px;
-                                ">
+                <!-- 04 - MARCADOR DIGITAL -->
 
-                                Baixar PNG ↓
+                <section class="secao-projeto"
+                         id="marcador-digital">
 
-                            </a>
+                    <div class="cartao-marcador">
+
+                        <div class="visual-target">
+
+                            <img
+                                id="target-digital"
+                                src="../Base%20Portfolio/imagens/target%20target%20digital.png"
+                                alt="Selo dourado original para reconhecimento pela câmera"
+                                draggable="false">
+
+                        </div>
+
+                        <div class="texto-marcador">
+
+                            <span class="numero-secao">
+                                04 · Marcador digital
+                            </span>
+
+                            <h2>A chave para a descoberta</h2>
+
+                            <p>
+                                O selo dourado é o ponto de partida
+                                desta experiência. Ao ser reconhecido
+                                pela câmera do celular, transforma-se
+                                em uma porta de entrada para uma
+                                narrativa visual interativa.
+                            </p>
+
+                            <p>
+                                Mantenha esta página aberta
+                                no computador e inicie a
+                                experiência de AR Digital
+                                pelo seu celular.
+                            </p>
+
+                            <p>
+                                Autorize o acesso à câmera
+                                e aponte-a diretamente para
+                                o selo dourado exibido ao lado.
+                                Aguarde o reconhecimento da imagem
+                                e descubra o conteúdo escondido
+                                por trás do selo.
+                            </p>
+
+                            <div class="acoes-marcador">
+
+                                <a class="botao-principal"
+                                   href="./ar.html?v=65"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    ✦ Iniciar experiência AR →
+
+                                </a>
+
+                            </div>
+
+                            <p class="aviso-marcador">
+
+                                Não é necessário baixar ou imprimir
+                                o marcador.
+
+                            </p>
+
+                            <div class="arquivos-complementares">
+
+                                <h4>Arquivos complementares</h4>
+
+                                <p>
+                                    O marcador original também está
+                                    disponível para download, caso
+                                    deseje utilizá-lo em outra tela.
+                                </p>
+
+                                <div class="links-download">
+
+                                    <a
+                                        href="./documentacao%20do%20processo/imagem%20target.pdf"
+                                        download>
+
+                                        Baixar PDF ↓
+
+                                    </a>
+
+                                    <a
+                                        href="../Base%20Portfolio/imagens/target%20target%20digital.png"
+                                        download="marcador-digital.png">
+
+                                        Baixar PNG ↓
+
+                                    </a>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
-
-            </div>
-
-        </section>
+                </section>
 
 
-        <!-- ==================================================
-             05 - EXPERIÊNCIA SEM CÂMERA
-        ================================================== -->
+                <!-- 05 - EXPERIÊNCIA SEM CÂMERA -->
 
-        <section class="secao-projeto">
+                <section class="secao-projeto composicao-lateral video-alternativo"
+                         id="sem-camera">
 
-            <div class="titulo-secao">
+                    <div class="titulo-secao">
 
-                <span class="numero-secao">
-
-                    05 · Versão alternativa
-
-                </span>
-
-                <h2>Experiência sem câmera</h2>
-
-                <p>
-                    A animação também pode ser apreciada
-                    em seu formato audiovisual,
-                    preservando a composição visual,
-                    o movimento e a trilha sonora,
-                    sem a necessidade de utilizar
-                    a câmera ou o marcador.
-                </p>
-
-                <p>
-                    Uma forma alternativa de conhecer
-                    o universo visual do projeto
-                    e os detalhes da animação.
-                </p>
-
-            </div>
-
-
-            <!-- VÍDEO ORIGINAL COM TRILHA SONORA -->
-
-            <div class="moldura-video">
-
-                <video
-                    class="video-projeto video-envelope"
-                    controls
-                    playsinline
-                    preload="metadata"
-                    aria-label="Animação do envelope vermelho com trilha sonora">
-
-                    <source
-                        src="./documentacao%20do%20processo/sem-camara-digital.mp4"
-                        type="video/mp4">
-
-                    Seu navegador não oferece suporte
-                    à reprodução deste vídeo.
-
-                </video>
-
-            </div>
-
-
-            <p class="legenda-video">
-
-                Animação original do envelope vermelho
-                desenvolvida para a experiência de AR Digital.
-
-            </p>
-
-        </section>
-
-
-        <!-- ==================================================
-             06 - PROCESSO CRIATIVO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    06 · Desenvolvimento
-
-                </span>
-
-                <h2>Da ideia à experiência</h2>
-
-                <p>
-                    O desenvolvimento deste projeto reúne
-                    diferentes etapas de criação, desde
-                    a construção do conceito visual até
-                    a produção da animação e sua integração
-                    com a realidade aumentada.
-                </p>
-
-                <p>
-                    Esta seção apresenta o percurso criativo
-                    e técnico que permite transformar
-                    uma ideia em uma experiência interativa.
-                </p>
-
-            </div>
-
-
-            <div class="grade-processo">
-
-
-                <!-- ETAPA 01 - CONCEITO E REFERÊNCIAS -->
-
-                <article class="etapa-processo">
-
-                    <div class="espaco-imagem">
-
-                        <span aria-hidden="true">
-
-                            ✧
-
+                        <span class="numero-secao">
+                            05 · Versão alternativa
                         </span>
 
-                        <p>Imagem do processo criativo</p>
-
-                    </div>
-
-
-                    <div class="texto-etapa">
-
-                        <span>01</span>
-
-                        <h3>Conceito e referências visuais</h3>
+                        <h2>Experiência sem câmera</h2>
 
                         <p>
-                            Etapa dedicada à construção
-                            da identidade visual,
-                            à exploração de referências
-                            e à definição da proposta
-                            artística do projeto.
+                            A animação também pode ser apreciada
+                            em seu formato audiovisual,
+                            preservando a composição visual,
+                            o movimento e a trilha sonora,
+                            sem a necessidade de utilizar
+                            a câmera ou o marcador.
                         </p>
 
-                        <br>
-
-                        <p class="texto-pendente">
-
-                            Registro visual e descrição
-                            em desenvolvimento.
-
+                        <p>
+                            Uma forma alternativa de conhecer
+                            o universo visual do projeto
+                            e os detalhes da animação.
                         </p>
 
                     </div>
 
-                </article>
+                    <figure class="moldura-video">
+
+                        <video class="video-projeto video-envelope"
+                               controls
+                               playsinline
+                               preload="metadata"
+                               aria-label="Animação do envelope vermelho">
+
+                            <source
+                                src="./documentacao%20do%20processo/sem-camara-digital.mp4"
+                                type="video/mp4">
+
+                            Seu navegador não oferece suporte
+                            à reprodução deste vídeo.
+
+                        </video>
+
+                        <figcaption class="legenda-video">
+
+                            Animação original do envelope vermelho.
+
+                        </figcaption>
+
+                    </figure>
+
+                </section>
+
+            </div>
+
+        </div>
 
 
-                <!-- ETAPA 02 - CRIAÇÃO E ANIMAÇÃO -->
+        <!-- ==================================================
+             DESENVOLVIMENTO
+        ================================================== -->
 
-                <article class="etapa-processo">
+        <div class="grupo-pagina grupo-desenvolvimento">
 
-                    <div class="espaco-imagem">
+            <div class="conteudo-grupo">
 
-                        <span aria-hidden="true">
+                <header class="abertura-grupo">
 
-                            ✧
+                    <span class="sobretitulo">
+                        O percurso criativo
+                    </span>
 
+                    <h2 class="titulo-imagem-secao titulo-desenvolvimento">
+
+                        <img
+                            src="./documentacao%20do%20processo/Desenvolvimento.png"
+                            alt="Desenvolvimento"
+                            loading="lazy">
+
+                    </h2>
+
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
+
+                </header>
+
+
+                <!-- 06 - PROCESSO CRIATIVO -->
+
+                <section class="secao-projeto"
+                         id="processo-criativo">
+
+                    <div class="titulo-secao titulo-processo">
+
+                        <span class="numero-secao">
+                            06 · Desenvolvimento
                         </span>
 
-                        <p>Imagem do processo criativo</p>
-
-                    </div>
-
-
-                    <div class="texto-etapa">
-
-                        <span>02</span>
-
-                        <h3>Desenvolvimento gráfico e animação</h3>
+                        <h2>Da ideia à experiência</h2>
 
                         <p>
-                            Etapa voltada à criação
-                            dos elementos gráficos,
-                            ao desenvolvimento do movimento
-                            e à construção da composição
-                            audiovisual da experiência.
+                            O desenvolvimento deste projeto reúne
+                            diferentes etapas de criação, desde
+                            a construção do conceito visual até
+                            a produção da animação e sua integração
+                            com a realidade aumentada.
                         </p>
 
-                        <br>
-
-                        <p class="texto-pendente">
-
-                            Registro visual e descrição
-                            em desenvolvimento.
-
+                        <p>
+                            Os registros apresentados a seguir
+                            permitem acompanhar o percurso
+                            criativo e técnico do projeto.
                         </p>
 
                     </div>
 
-                </article>
+                    <div class="linha-processo">
 
 
-                <!-- ETAPA 03 - INTEGRAÇÃO E TESTES -->
+                        <!-- ETAPA 01 -->
 
-                <article class="etapa-processo">
+                        <article class="etapa-processo"
+                                 id="processo-storyboard">
 
-                    <div class="espaco-imagem">
+                            <div class="corpo-etapa">
 
-                        <span aria-hidden="true">
+                                <div class="texto-etapa">
 
-                            ✧
+                                    <span class="numero-etapa">01</span>
 
+                                    <span class="categoria-etapa">
+                                        Planejamento
+                                    </span>
+
+                                    <h3>
+                                        Conceito e narrativa visual
+                                    </h3>
+
+                                    <p>
+                                        O storyboard apresenta o
+                                        planejamento da narrativa
+                                        visual da experiência,
+                                        permitindo compreender a
+                                        organização das cenas,
+                                        a sequência de movimentos
+                                        e a construção da revelação
+                                        do envelope.
+                                    </p>
+
+                                    <p>
+                                        Essa etapa estabelece a base
+                                        para o desenvolvimento
+                                        da composição gráfica e
+                                        da animação.
+                                    </p>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <figure class="registro-processo">
+
+                                        <a
+                                            class="imagem-ampliavel"
+                                            href="./documentacao%20do%20processo/AR%20Digital%20storyboard.jpeg"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+
+                                            <img
+                                                src="./documentacao%20do%20processo/AR%20Digital%20storyboard.jpeg"
+                                                alt="Storyboard original da AR Digital"
+                                                loading="lazy">
+
+                                            <span class="ampliar-imagem">
+                                                Ampliar imagem ↗
+                                            </span>
+
+                                        </a>
+
+                                        <figcaption>
+
+                                            <strong>
+                                                Storyboard da AR Digital
+                                            </strong>
+
+                                            <span>
+                                                Planejamento da narrativa visual
+                                                e da sequência de animação.
+                                            </span>
+
+                                        </figcaption>
+
+                                    </figure>
+
+                                    <!-- Futuras referências e esboços. -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ETAPA 02 -->
+
+                        <article class="etapa-processo etapa-invertida"
+                                 id="processo-grafico">
+
+                            <div class="corpo-etapa">
+
+                                <div class="texto-etapa">
+
+                                    <span class="numero-etapa">02</span>
+
+                                    <span class="categoria-etapa">
+                                        Criação
+                                    </span>
+
+                                    <h3>
+                                        Desenvolvimento gráfico e animação
+                                    </h3>
+
+                                    <p>
+                                        Esta etapa apresenta a construção
+                                        dos elementos gráficos utilizados
+                                        na experiência, desde a composição
+                                        visual até a preparação dos
+                                        recursos para animação.
+                                    </p>
+
+                                    <p>
+                                        O desenvolvimento gráfico
+                                        estabelece a identidade visual
+                                        do envelope e sua relação com
+                                        a estética do portfólio.
+                                    </p>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <figure class="registro-processo">
+
+                                        <a
+                                            class="imagem-ampliavel"
+                                            href="./documentacao%20do%20processo/processo%20no%20ai.jpeg"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+
+                                            <img
+                                                src="./documentacao%20do%20processo/processo%20no%20ai.jpeg"
+                                                alt="Processo gráfico no Adobe Illustrator"
+                                                loading="lazy">
+
+                                            <span class="ampliar-imagem">
+                                                Ampliar imagem ↗
+                                            </span>
+
+                                        </a>
+
+                                        <figcaption>
+
+                                            <strong>
+                                                Desenvolvimento no Adobe Illustrator
+                                            </strong>
+
+                                            <span>
+                                                Registro da construção gráfica.
+                                            </span>
+
+                                        </figcaption>
+
+                                    </figure>
+
+                                    <!-- Futuras imagens do processo gráfico. -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ETAPA 03 -->
+
+                        <article class="etapa-processo"
+                                 id="processo-integracao">
+
+                            <div class="corpo-etapa">
+
+                                <div class="texto-etapa">
+
+                                    <span class="numero-etapa">03</span>
+
+                                    <span class="categoria-etapa">
+                                        Experimentação
+                                    </span>
+
+                                    <h3>Integração e testes de AR</h3>
+
+                                    <p>
+                                        Após o desenvolvimento dos
+                                        elementos gráficos e da animação,
+                                        o conteúdo audiovisual é integrado
+                                        à experiência de realidade aumentada
+                                        por meio das tecnologias MindAR
+                                        e A-Frame.
+                                    </p>
+
+                                    <p>
+                                        Essa integração permite associar
+                                        a animação ao selo dourado,
+                                        estabelecendo uma relação entre
+                                        o reconhecimento do marcador e
+                                        a revelação do conteúdo digital.
+                                    </p>
+
+                                    <p>
+                                        O vídeo permite observar o resultado
+                                        audiovisual da animação utilizada
+                                        na experiência, independentemente
+                                        do reconhecimento do selo.
+                                    </p>
+
+                                    <div class="nota-processo">
+
+                                        <strong>
+                                            Registros de integração e testes
+                                        </strong>
+
+                                        <p>
+                                            Os registros dos testes de
+                                            reconhecimento e dos ajustes
+                                            técnicos serão complementados
+                                            nesta etapa.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <figure class="registro-processo registro-video">
+
+                                        <video class="video-processo video-envelope"
+                                               controls
+                                               playsinline
+                                               preload="none"
+                                               aria-label="Resultado audiovisual da AR Digital">
+
+                                            <source
+                                                src="./documentacao%20do%20processo/sem-camara-digital.mp4"
+                                                type="video/mp4">
+
+                                            Seu navegador não oferece suporte
+                                            à reprodução deste vídeo.
+
+                                        </video>
+
+                                        <figcaption>
+
+                                            <strong>
+                                                Resultado audiovisual da animação
+                                            </strong>
+
+                                            <span>
+                                                Conteúdo preparado para integração
+                                                na realidade aumentada.
+                                            </span>
+
+                                        </figcaption>
+
+                                    </figure>
+
+                                    <!-- Futuras imagens dos testes. -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 07 - FICHA TÉCNICA -->
+
+                <section class="secao-projeto" id="ficha-tecnica">
+
+                    <div class="titulo-secao titulo-processo">
+
+                        <span class="numero-secao">
+                            07 · Informações técnicas
                         </span>
 
-                        <p>Imagem do processo criativo</p>
-
-                    </div>
-
-
-                    <div class="texto-etapa">
-
-                        <span>03</span>
-
-                        <h3>Integração e testes de AR</h3>
+                        <h2>Por trás da experiência</h2>
 
                         <p>
-                            Etapa dedicada à integração
-                            da animação com o marcador,
-                            aos testes de reconhecimento
-                            e aos ajustes necessários
-                            para o funcionamento
-                            da realidade aumentada.
-                        </p>
-
-                        <br>
-
-                        <p class="texto-pendente">
-
-                            Registro visual e resultados
-                            dos testes em desenvolvimento.
-
+                            Conheça as tecnologias e os recursos
+                            que possibilitam a transformação
+                            de uma imagem estática em uma
+                            experiência interativa.
                         </p>
 
                     </div>
 
-                </article>
+                    <div class="ficha-tecnica">
+
+                        <dl>
+
+                            <div>
+                                <dt>Projeto</dt>
+                                <dd>Envelope de Segredos — AR Digital</dd>
+                            </div>
+
+                            <div>
+                                <dt>Autora</dt>
+                                <dd>Brennda Veronez</dd>
+                            </div>
+
+                            <div>
+                                <dt>Disciplina</dt>
+                                <dd>Produção Multimédia</dd>
+                            </div>
+
+                            <div>
+                                <dt>Ano letivo</dt>
+                                <dd>2026 / 2027</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tecnologias de AR</dt>
+                                <dd>MindAR e A-Frame</dd>
+                            </div>
+
+                            <div>
+                                <dt>Desenvolvimento web</dt>
+                                <dd>HTML, CSS e JavaScript</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tipo de reconhecimento</dt>
+                                <dd>Image tracking — reconhecimento de imagens</dd>
+                            </div>
+
+                            <div>
+                                <dt>Marcador</dt>
+                                <dd>Selo dourado digital</dd>
+                            </div>
+
+                            <div>
+                                <dt>Dispositivo principal</dt>
+                                <dd>Celular com câmera</dd>
+                            </div>
+
+                            <div>
+                                <dt>Formato da animação AR</dt>
+                                <dd>MP4 com máscara de transparência</dd>
+                            </div>
+
+                            <div>
+                                <dt>Versão sem câmera</dt>
+                                <dd>MP4 com trilha sonora</dd>
+                            </div>
+
+                            <div>
+                                <dt>Resolução da versão sem câmera</dt>
+                                <dd>880 × 1000 pixels — a confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Taxa nominal de quadros</dt>
+                                <dd>20 FPS — a confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Duração da versão sem câmera</dt>
+                                <dd>13,25 segundos — a confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tamanho do arquivo de vídeo</dt>
+                                <dd>A confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Taxa efetiva de quadros</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tempo até o primeiro quadro</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tamanho total da página</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Dispositivos testados</dt>
+                                <dd>A completar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Navegadores testados</dt>
+                                <dd>A completar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Softwares utilizados</dt>
+                                <dd>Adobe Illustrator. Demais softwares a completar.</dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                </section>
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- ==================================================
-             07 - FICHA TÉCNICA
+             SOBRE
         ================================================== -->
 
-        <section class="secao-projeto">
+        <div class="grupo-pagina grupo-sobre">
 
-            <div class="titulo-secao">
+            <div class="conteudo-grupo">
 
-                <span class="numero-secao">
+                <header class="abertura-grupo">
 
-                    07 · Informações técnicas
-
-                </span>
-
-                <h2>Por trás da experiência</h2>
-
-                <p>
-                    Conheça os recursos, as tecnologias
-                    e as características técnicas
-                    que possibilitam a transformação
-                    de uma imagem estática em uma
-                    experiência interativa.
-                </p>
-
-            </div>
-
-
-            <div class="ficha-tecnica">
-
-                <dl>
-
-
-                    <!-- IDENTIFICAÇÃO -->
-
-                    <div>
-
-                        <dt>Projeto</dt>
-
-                        <dd>Experiência AR Digital</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Autora</dt>
-
-                        <dd>Brennda Veronez</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Disciplina</dt>
-
-                        <dd>Produção Multimédia</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Ano letivo</dt>
-
-                        <dd>2026 / 2027</dd>
-
-                    </div>
-
-
-                    <!-- TECNOLOGIAS -->
-
-                    <div>
-
-                        <dt>Tecnologias utilizadas</dt>
-
-                        <dd>MindAR e A-Frame</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Linguagens de programação e desenvolvimento</dt>
-
-                        <dd>HTML, CSS e JavaScript</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tipo de reconhecimento</dt>
-
-                        <dd>Image tracking — reconhecimento de imagens</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Marcador utilizado</dt>
-
-                        <dd>Selo dourado digital</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Dispositivo principal</dt>
-
-                        <dd>Celular com câmera</dd>
-
-                    </div>
-
-
-                    <!-- RECURSOS AUDIOVISUAIS -->
-
-                    <div>
-
-                        <dt>Formato da animação AR</dt>
-
-                        <dd>MP4 com máscara de transparência</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Formato da versão sem câmera</dt>
-
-                        <dd>MP4 com trilha sonora</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Resolução da versão sem câmera</dt>
-
-                        <dd>880 × 1000 pixels — a confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Taxa nominal de quadros do vídeo</dt>
-
-                        <dd>20 FPS — a confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Duração da versão sem câmera</dt>
-
-                        <dd>13,25 segundos — a confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tamanho do arquivo de vídeo</dt>
-
-                        <dd>A confirmar</dd>
-
-                    </div>
-
-
-                    <!-- DESEMPENHO -->
-
-                    <div>
-
-                        <dt>Taxa efetiva de quadros durante a experiência</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tempo até o primeiro quadro da animação</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tamanho total da página</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-
-                    <!-- TESTES E PRODUÇÃO -->
-
-                    <div>
-
-                        <dt>Dispositivos testados</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Navegadores testados</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Softwares utilizados na produção</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                </dl>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             08 - REFLEXÃO CONCEITUAL
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    08 · Reflexão
-
-                </span>
-
-                <h2>Além daquilo que se vê</h2>
-
-                <p>
-                    Uma reflexão sobre o papel da
-                    realidade aumentada na construção
-                    da narrativa visual e na relação
-                    entre o usuário e a obra.
-                </p>
-
-            </div>
-
-
-            <div class="cartao-reflexao">
-
-                <h3>
-
-                    O que essa experiência ganha ao estar
-                    ancorada neste objeto que não ganharia
-                    em um vídeo convencional?
-
-                </h3>
-
-                <p>
-                    A realidade aumentada permite que
-                    o selo deixe de ser apenas um elemento
-                    decorativo e se transforme em uma
-                    porta de entrada para a narrativa.
-                    Diferentemente de um vídeo convencional,
-                    a experiência depende da participação
-                    do usuário, que precisa explorar
-                    e interagir com o marcador para
-                    revelar seu conteúdo.
-                </p>
-
-                <p>
-                    Essa interação reforça a sensação
-                    de surpresa e descoberta, criando
-                    uma conexão entre a identidade visual
-                    do portfólio e a animação.
-                    Mais do que assistir a uma história,
-                    o usuário participa do momento
-                    em que ela ganha vida.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             09 - CRÉDITOS E REFERÊNCIAS
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    09 · Recursos
-
-                </span>
-
-                <h2>Créditos e referências</h2>
-
-                <p>
-                    Esta seção reúne as tecnologias,
-                    as referências visuais e os recursos
-                    gráficos e sonoros utilizados
-                    no desenvolvimento da experiência,
-                    reconhecendo suas respectivas fontes
-                    e autorias.
-                </p>
-
-            </div>
-
-
-            <div class="cartao-reflexao">
-
-
-                <!-- AUTORIA -->
-
-                <p>
-
-                    <strong>Autora do projeto:</strong>
-
-                    Brennda Veronez.
-
-                </p>
-
-
-                <!-- BIBLIOTECAS -->
-
-                <p>
-
-                    <strong>Tecnologias de realidade aumentada:</strong>
-
-                    <a href="https://hiukim.github.io/mind-ar-js-doc/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        MindAR
-
-                    </a>
-
-                    e
-
-                    <a href="https://aframe.io/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        A-Frame
-
-                    </a>.
-
-                </p>
-
-
-                <!-- IMAGENS E RECURSOS GRÁFICOS -->
-
-                <p>
-
-                    <strong>Imagens, ilustrações e recursos gráficos:</strong>
-
-                    <span class="texto-pendente">
-
-                        Referências a completar.
-
+                    <span class="sobretitulo">
+                        Uma perspectiva sobre o projeto
                     </span>
 
-                </p>
+                    <h2 class="titulo-imagem-secao titulo-sobre">
+
+                        <img
+                            src="./documentacao%20do%20processo/sobre.png"
+                            alt="Sobre"
+                            loading="lazy">
+
+                    </h2>
+
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
+
+                </header>
 
 
-                <!-- TRILHA SONORA -->
+                <!-- 08 - REFLEXÃO -->
 
-                <p>
+                <section class="secao-projeto" id="reflexao">
 
-                    <strong>Trilha sonora e efeitos sonoros:</strong>
+                    <div class="titulo-secao">
 
-                    <span class="texto-pendente">
+                        <span class="numero-secao">
+                            08 · Reflexão
+                        </span>
 
-                        Informações sobre as músicas,
-                        suas autorias e respectivas
-                        fontes a completar.
+                        <h2>Além daquilo que se vê</h2>
 
-                    </span>
+                        <p>
+                            Uma reflexão sobre a realidade aumentada
+                            e sua contribuição para a narrativa visual.
+                        </p>
 
-                </p>
+                    </div>
+
+                    <div class="cartao-reflexao">
+
+                        <h3>
+                            O que essa experiência ganha ao estar
+                            ancorada neste objeto que não ganharia
+                            em um vídeo convencional?
+                        </h3>
+
+                        <p>
+                            A realidade aumentada permite que
+                            o selo deixe de ser apenas um elemento
+                            decorativo e se transforme em uma
+                            porta de entrada para a narrativa.
+                            Diferentemente de um vídeo convencional,
+                            a experiência depende da participação
+                            do usuário, que precisa explorar
+                            e interagir com o marcador para
+                            revelar seu conteúdo.
+                        </p>
+
+                        <p>
+                            Essa interação reforça a sensação
+                            de surpresa e descoberta, criando
+                            uma conexão entre a identidade visual
+                            do portfólio e a animação.
+                            Mais do que assistir a uma história,
+                            o usuário participa do momento
+                            em que ela ganha vida.
+                        </p>
+
+                    </div>
+
+                </section>
 
 
-                <!-- TIPOGRAFIAS -->
+                <!-- 09 - CRÉDITOS -->
 
-                <p>
+                <section class="secao-projeto" id="creditos">
 
-                    <strong>Tipografias:</strong>
+                    <div class="titulo-secao">
 
-                    Chomsky e Máquina Elegante.
+                        <span class="numero-secao">
+                            09 · Recursos
+                        </span>
 
-                    <span class="texto-pendente">
+                        <h2>Créditos e referências</h2>
 
-                        Fontes e informações de licenciamento
-                        a completar.
+                        <p>
+                            Tecnologias, referências visuais e
+                            recursos utilizados no desenvolvimento
+                            da experiência.
+                        </p>
 
-                    </span>
+                    </div>
 
-                </p>
+                    <div class="cartao-reflexao">
+
+                        <p>
+                            <strong>Autora do projeto:</strong>
+                            Brennda Veronez.
+                        </p>
+
+                        <p>
+
+                            <strong>Tecnologias de AR:</strong>
+
+                            <a href="https://hiukim.github.io/mind-ar-js-doc/"
+                               target="_blank"
+                               rel="noopener noreferrer">MindAR</a>
+
+                            e
+
+                            <a href="https://aframe.io/"
+                               target="_blank"
+                               rel="noopener noreferrer">A-Frame</a>.
+
+                        </p>
+
+                        <p>
+                            <strong>Imagens e ilustrações:</strong>
+                            Referências a completar.
+                        </p>
+
+                        <p>
+                            <strong>Títulos gráficos:</strong>
+                            Colagens tipográficas geradas com inteligência
+                            artificial a partir das referências visuais
+                            do portfólio.
+                        </p>
+
+                        <p>
+                            <strong>Trilha sonora e efeitos sonoros:</strong>
+                            Autorias, fontes e licenças a completar.
+                        </p>
+
+                        <p>
+                            <strong>Tipografias:</strong>
+                            Chomsky e Máquina Elegante.
+                            Licenças a completar.
+                        </p>
+
+                        <p>
+                            <strong>Referências visuais:</strong>
+                            Referências a completar.
+                        </p>
+
+                    </div>
+
+                </section>
 
 
-                <!-- REFERÊNCIAS VISUAIS -->
+                <!-- RODAPÉ -->
 
-                <p>
+                <footer class="rodape-projeto">
 
-                    <strong>Referências visuais:</strong>
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
 
-                    <span class="texto-pendente">
+                    <h2>A descoberta continua</h2>
 
-                        Referências utilizadas durante
-                        o desenvolvimento do conceito
-                        e da identidade visual a completar.
+                    <p class="texto-rodape">
+                        Explore a outra experiência de realidade
+                        aumentada.
+                    </p>
 
-                    </span>
+                    <div class="navegacao-final">
 
-                </p>
+                        <a class="botao-secundario"
+                           href="../Base%20Portfolio/index.html#realidade-aumentada">
+
+                            ← Voltar ao portfólio
+
+                        </a>
+
+                        <a class="botao-principal"
+                           href="../Ar-fisica/projeto.html">
+
+                            Conhecer Postal Encantado →
+
+                        </a>
+
+                    </div>
+
+                    <p class="assinatura-final">
+                        Brennda Veronez · Produção Multimédia · 2026
+                    </p>
+
+                </footer>
 
             </div>
 
-        </section>
-
-
-        <!-- ==================================================
-             RODAPÉ E NAVEGAÇÃO FINAL
-        ================================================== -->
-
-        <footer class="rodape-projeto">
-
-            <div class="ornamento" aria-hidden="true">
-
-                <span></span>
-
-                ✦
-
-                <span></span>
-
-            </div>
-
-
-            <div class="navegacao-final">
-
-                <a class="botao-secundario"
-                   href="../Base%20Portfolio/index.html#realidade-aumentada">
-
-                    ← Voltar ao portfólio
-
-                </a>
-
-                <a class="botao-secundario"
-                   href="../Ar-fisica/projeto.html">
-
-                    Conhecer a AR Física →
-
-                </a>
-
-            </div>
-
-
-            <p>
-
-                Brennda Veronez · Produção Multimédia · 2026
-
-            </p>
-
-        </footer>
+        </div>
 
     </main>
 
+
+    <!-- FUNCIONAMENTO DO MENU -->
+
+    <script>
+
+        "use strict";
+
+        (() => {
+
+            const menu = document.getElementById("navegacao-projeto");
+            const hamburguer = document.getElementById("menu-hamburguer");
+            const grupos = [...document.querySelectorAll(".menu-grupo")];
+            const mobile = window.matchMedia("(max-width: 760px)");
+
+            function definirGrupo(grupo, aberto) {
+
+                grupo.classList.toggle("aberto", aberto);
+
+                grupo.querySelector(".menu-categoria")
+                    .setAttribute("aria-expanded", String(aberto));
+
+            }
+
+            function fecharGrupos(exceto = null) {
+
+                grupos.forEach(grupo => {
+
+                    if (grupo !== exceto) {
+                        definirGrupo(grupo, false);
+                    }
+
+                });
+
+            }
+
+            function fecharMenu() {
+
+                menu.classList.remove("menu-aberto");
+                hamburguer.classList.remove("ativo");
+
+                hamburguer.setAttribute("aria-expanded", "false");
+                hamburguer.setAttribute("aria-label", "Abrir menu");
+
+                fecharGrupos();
+
+            }
+
+            hamburguer.addEventListener("click", () => {
+
+                const abrir = !menu.classList.contains("menu-aberto");
+
+                if (!abrir) {
+
+                    fecharMenu();
+                    return;
+
+                }
+
+                menu.classList.add("menu-aberto");
+                hamburguer.classList.add("ativo");
+
+                hamburguer.setAttribute("aria-expanded", "true");
+                hamburguer.setAttribute("aria-label", "Fechar menu");
+
+            });
+
+            grupos.forEach(grupo => {
+
+                const botao = grupo.querySelector(".menu-categoria");
+
+                botao.addEventListener("click", evento => {
+
+                    evento.stopPropagation();
+
+                    const abrir = !grupo.classList.contains("aberto");
+
+                    fecharGrupos(grupo);
+                    definirGrupo(grupo, abrir);
+
+                });
+
+                grupo.addEventListener("pointerenter", evento => {
+
+                    if (mobile.matches || evento.pointerType !== "mouse")
+                        return;
+
+                    fecharGrupos(grupo);
+                    definirGrupo(grupo, true);
+
+                });
+
+                grupo.addEventListener("pointerleave", evento => {
+
+                    if (mobile.matches || evento.pointerType !== "mouse")
+                        return;
+
+                    if (grupo.querySelector(".submenu")
+                        .contains(document.activeElement))
+                        return;
+
+                    definirGrupo(grupo, false);
+
+                });
+
+                grupo.addEventListener("focusout", evento => {
+
+                    if (!grupo.contains(evento.relatedTarget)) {
+                        definirGrupo(grupo, false);
+                    }
+
+                });
+
+            });
+
+            menu.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", fecharMenu);
+
+            });
+
+            document.addEventListener("click", evento => {
+
+                if (!evento.target.closest(".menu-projeto")) {
+                    fecharMenu();
+                }
+
+            });
+
+            document.addEventListener("keydown", evento => {
+
+                if (evento.key === "Escape") {
+
+                    const ativo = grupos.find(grupo =>
+                        grupo.classList.contains("aberto")
+                    );
+
+                    if (mobile.matches &&
+                        menu.classList.contains("menu-aberto")) {
+
+                        hamburguer.focus();
+
+                    } else if (ativo) {
+
+                        ativo.querySelector(".menu-categoria").focus();
+
+                    }
+
+                    fecharMenu();
+
+                }
+
+            });
+
+            mobile.addEventListener("change", fecharMenu);
+
+        })();
+
+    </script>
+
 </body>
-
 </html>
-

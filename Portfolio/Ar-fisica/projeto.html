@@ -3,1280 +3,1382 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description"
-          content="Experiência de realidade aumentada física desenvolvida por Brennda Veronez.">
+          content="Postal Encantado — experiência de realidade aumentada física desenvolvida por Brennda Veronez.">
 
-    <title>AR Física | Brennda Veronez</title>
+    <title>Postal Encantado | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./projeto.css?v=6">
-
+    <link rel="stylesheet" href="./projeto.css?v=17">
 </head>
 
 <body>
 
-
-    <!-- ==================================================
-         MENU SUPERIOR
-    ================================================== -->
+    <!-- MENU FIXO -->
 
     <header class="menu-projeto">
 
         <a class="assinatura"
            href="../Base%20Portfolio/index.html"
            aria-label="Página inicial do portfólio">
-
             BV
-
         </a>
 
-        <nav aria-label="Navegação do projeto">
+        <button class="menu-hamburguer"
+                id="menu-hamburguer"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navegacao-projeto">
 
-            <a href="../Base%20Portfolio/index.html#realidade-aumentada">
+            <span></span>
+            <span></span>
+            <span></span>
 
+        </button>
+
+        <nav class="navegacao-projeto"
+             id="navegacao-projeto"
+             aria-label="Navegação do projeto">
+
+            <a class="menu-link"
+               href="../Base%20Portfolio/index.html">
                 Portfólio
-
             </a>
 
-            <a href="../Ar-%20digital/projeto.html">
+            <div class="menu-grupo">
 
-                AR Digital
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-experiencia">
 
-            </a>
+                    Experiência
+                    <span aria-hidden="true">⌄</span>
+
+                </button>
+
+                <div class="submenu" id="submenu-experiencia">
+
+                    <a href="#conceito">Conceito</a>
+                    <a href="#demonstracao">Demonstração</a>
+                    <a href="#instrucoes">Instruções</a>
+                    <a href="#marcador-fisico">Cartão físico</a>
+                    <a href="#sem-camera">Experiência sem câmera</a>
+
+                </div>
+
+            </div>
+
+            <div class="menu-grupo">
+
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-desenvolvimento">
+
+                    Desenvolvimento
+                    <span aria-hidden="true">⌄</span>
+
+                </button>
+
+                <div class="submenu" id="submenu-desenvolvimento">
+
+                    <a href="#processo-criativo">Processo criativo</a>
+                    <a href="#ficha-tecnica">Ficha técnica</a>
+
+                </div>
+
+            </div>
+
+            <div class="menu-grupo">
+
+                <button class="menu-categoria"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="submenu-sobre">
+
+                    Sobre
+                    <span aria-hidden="true">⌄</span>
+
+                </button>
+
+                <div class="submenu" id="submenu-sobre">
+
+                    <a href="#reflexao">Reflexão</a>
+                    <a href="#creditos">Créditos e referências</a>
+
+                    <a href="../Ar-%20digital/projeto.html">
+                        Conhecer a AR Digital
+                    </a>
+
+                </div>
+
+            </div>
 
         </nav>
 
     </header>
 
 
-    <main class="projeto-ar">
+    <main class="projeto-ar ar-fisica">
 
 
         <!-- ==================================================
-             APRESENTAÇÃO DO PROJETO
+             EXPERIÊNCIA
         ================================================== -->
 
-        <header class="cabecalho-projeto">
+        <div class="grupo-pagina grupo-experiencia">
 
-            <span class="sobretitulo">
+            <div class="conteudo-grupo">
 
-                02 · Produção Multimédia
 
-            </span>
+                <!-- TÍTULO PRINCIPAL -->
 
-            <h1>Experiência AR Física</h1>
+                <header class="cabecalho-projeto">
 
-            <div class="ornamento" aria-hidden="true">
-
-                <span></span>
-
-                ✦
-
-                <span></span>
-
-            </div>
-
-            <p>
-                Uma experiência que ultrapassa os limites
-                do papel, transformando um cartão impresso
-                em um suporte para a descoberta de um
-                universo visual animado. Por meio da
-                realidade aumentada, o movimento e a música
-                estabelecem uma conexão entre o objeto
-                físico e o ambiente digital.
-            </p>
-
-        </header>
-
-
-        <!-- ==================================================
-             01 - CONCEITO
-        ================================================== -->
-
-        <section class="secao-projeto apresentacao">
-
-            <div class="visual-marcador">
-
-                <img
-                    src="../Base%20Portfolio/imagens/Selo%20Vintage%20Floral%20de%20Quatro%20C%C3%AAntimos.png"
-                    alt="Selo floral vintage utilizado como marcador da experiência de AR Física">
-
-            </div>
-
-            <div class="texto-apresentacao">
-
-                <span class="numero-secao">
-
-                    01 · Conceito
-
-                </span>
-
-                <h2>Um cartão que ganha vida</h2>
-
-                <p>
-                    Inspirado na estética vintage e nos
-                    detalhes das correspondências antigas,
-                    este projeto explora as possibilidades
-                    de interação entre um objeto impresso
-                    e a realidade aumentada.
-                </p>
-
-                <p>
-                    O selo floral funciona como um elo
-                    entre esses dois universos. Ao ser
-                    reconhecido pela webcam do computador,
-                    revela um cartão animado, acompanhado
-                    por elementos gráficos e uma composição
-                    sonora que complementa a experiência.
-                </p>
-
-                <p>
-                    A proposta é atribuir uma nova dimensão
-                    ao papel, permitindo que um objeto
-                    aparentemente estático revele detalhes
-                    que só podem ser descobertos por meio
-                    da interação.
-                </p>
-
-                <a class="botao-principal"
-                   href="./ar.html?v=74">
-
-                    <span aria-hidden="true">✦</span>
-
-                    Iniciar experiência
-
-                    <span aria-hidden="true">→</span>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             02 - VÍDEO DE DEMONSTRAÇÃO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    02 · Demonstração
-
-                </span>
-
-                <h2>A experiência em ação</h2>
-
-                <p>
-                    Conheça a interação entre o cartão
-                    impresso e a realidade aumentada,
-                    acompanhando o reconhecimento do
-                    selo floral pela webcam e a revelação
-                    dos elementos animados.
-                </p>
-
-            </div>
-
-
-            <!--
-                VÍDEO DE DEMONSTRAÇÃO A INSERIR
-
-                Nome sugerido:
-                demonstracao-fisica.mp4
-
-                Pasta:
-                documentação do processo/
-            -->
-
-            <div class="espaco-video">
-
-                <span class="simbolo-video"
-                      aria-hidden="true">
-
-                    ▷
-
-                </span>
-
-                <h3>Vídeo de demonstração</h3>
-
-                <p>Vídeo em preparação</p>
-
-                <small>
-
-                    Duração prevista: 20 a 50 segundos
-
-                </small>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             03 - INSTRUÇÕES DE USO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    03 · Instruções
-
-                </span>
-
-                <h2>Como vivenciar a experiência</h2>
-
-                <p>
-                    Em apenas três etapas, descubra
-                    como um cartão impresso pode se
-                    transformar em uma experiência
-                    interativa de realidade aumentada.
-                </p>
-
-            </div>
-
-
-            <ol class="passos-experiencia">
-
-
-                <!-- ETAPA 01 -->
-
-                <li>
-
-                    <span class="numero-passo">
-
-                        01
-
+                    <span class="sobretitulo">
+                        02 · Produção Multimédia
                     </span>
 
-                    <h3>Prepare o cartão</h3>
+                    <h1 class="titulo-imagem-principal">
 
-                    <p>
-                        Baixe o arquivo PDF disponível
-                        nesta página e imprima o cartão,
-                        preservando suas proporções e
-                        características originais.
-                    </p>
+                        <img
+                            src="./documentacao%20do%20processo/Postal%20Encantado.png"
+                            alt="Postal Encantado">
 
-                </li>
+                    </h1>
 
-
-                <!-- ETAPA 02 -->
-
-                <li>
-
-                    <span class="numero-passo">
-
-                        02
-
+                    <span class="tipo-experiencia">
+                        Experiência AR Física
                     </span>
 
-                    <h3>Ative a câmera</h3>
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
 
-                    <p>
-                        Abra a experiência de AR Física
-                        pelo computador e permita o
-                        acesso à webcam do dispositivo.
-                    </p>
-
-                </li>
+                </header>
 
 
-                <!-- ETAPA 03 -->
+                <!-- 01 - CONCEITO -->
 
-                <li>
+                <section class="secao-projeto apresentacao"
+                         id="conceito">
 
-                    <span class="numero-passo">
+                    <div class="visual-marcador visual-cartao">
 
-                        03
-
-                    </span>
-
-                    <h3>Dê vida ao cartão</h3>
-
-                    <p>
-                        Posicione o cartão impresso
-                        diante da webcam, mantendo
-                        o selo floral visível.
-                        Aguarde o reconhecimento da
-                        imagem e descubra a animação.
-                        Ative o som, caso seja necessário.
-                    </p>
-
-                </li>
-
-            </ol>
-
-
-            <div class="nota-projeto">
-
-                <strong>Dica para uma melhor experiência:</strong>
-
-                utilize papel fosco para reduzir reflexos,
-                mantenha o marcador completamente visível
-                e procure realizar a experiência em um
-                ambiente bem iluminado.
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             04 - MARCADOR FÍSICO
-        ================================================== -->
-
-        <section class="secao-projeto"
-                 id="marcador-fisico">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    04 · Marcador físico
-
-                </span>
-
-                <h2>Do papel à realidade aumentada</h2>
-
-                <p>
-                    O selo floral de inspiração vintage
-                    é o elemento responsável por conectar
-                    o cartão impresso à experiência digital.
-                    Seu reconhecimento permite que a
-                    animação seja revelada diretamente
-                    sobre o marcador.
-                </p>
-
-                <p>
-                    Diferentemente da experiência de
-                    AR Digital, esta proposta foi
-                    desenvolvida para a interação com
-                    um objeto físico, utilizando um
-                    cartão impresso e a webcam do
-                    computador.
-                </p>
-
-            </div>
-
-
-            <!-- APRESENTAÇÃO DO SELO ORIGINAL -->
-
-            <div class="cartao-marcador">
-
-                <img
-                    src="../Base%20Portfolio/imagens/Selo%20Vintage%20Floral%20de%20Quatro%20C%C3%AAntimos.png"
-                    alt="Selo floral vintage utilizado como marcador físico"
-                    loading="lazy"
-                    draggable="false">
-
-                <div>
-
-                    <h3>O selo floral</h3>
-
-                    <p>
-                        O selo integra a identidade visual
-                        do cartão e funciona como ponto
-                        de reconhecimento da realidade
-                        aumentada.
-                    </p>
-
-                    <p>
-                        A imagem original também está
-                        disponível para download como
-                        recurso complementar do projeto.
-                    </p>
-
-                    <a class="botao-secundario"
-                       href="../Base%20Portfolio/imagens/Selo%20Vintage%20Floral%20de%20Quatro%20C%C3%AAntimos.png"
-                       download="marcador-fisico.png">
-
-                        Baixar marcador em PNG ↓
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- ==================================================
-                 CARTÃO PARA IMPRESSÃO
-            ================================================== -->
-
-            <div class="bloco-impressao">
-
-                <div class="titulo-secao">
-
-                    <h2>Seu cartão, sua experiência</h2>
-
-                    <p>
-                        Para vivenciar a proposta original
-                        da AR Física, baixe e imprima
-                        o cartão desenvolvido para
-                        esta experiência.
-                    </p>
-
-                    <p>
-                        O arquivo está disponível em
-                        formato PDF e deve ser impresso
-                        sem distorcer a imagem ou modificar
-                        as proporções do marcador.
-                    </p>
-
-                </div>
-
-
-                <div class="cartao-impressao">
-
-
-                    <!--
-                        ESPAÇO RESERVADO PARA A IMAGEM
-                        DE APRESENTAÇÃO DO CARTÃO FÍSICO
-                    -->
-
-                    <div class="espaco-imagem">
-
-                        <span aria-hidden="true">
-
-                            ✉
-
-                        </span>
-
-                        <h3>Cartão físico</h3>
-
-                        <p>
-                            Material preparado para impressão
-                        </p>
+                        <img
+                            src="./documentacao%20do%20processo/Cart%C3%A3o%20Vintage%20Brennda%20Veronez.png"
+                            alt="Apresentação visual do cartão de Brennda Veronez">
 
                     </div>
 
+                    <div class="texto-apresentacao">
 
-                    <!-- DOWNLOAD PRINCIPAL -->
+                        <span class="numero-secao">
+                            01 · Conceito
+                        </span>
 
-                    <div class="acoes-impressao">
+                        <h2>Um cartão que ganha vida</h2>
+
+                        <p>
+                            Uma experiência que ultrapassa os limites
+                            do papel, transformando um cartão impresso
+                            em um suporte para a descoberta de um
+                            universo visual animado.
+                        </p>
+
+                        <p>
+                            Inspirado na estética vintage e nos
+                            detalhes das correspondências antigas,
+                            este projeto explora as possibilidades
+                            de interação entre um objeto impresso
+                            e a realidade aumentada.
+                        </p>
+
+                        <p>
+                            O selo floral funciona como um elo
+                            entre esses dois universos. Ao ser
+                            reconhecido pela webcam do computador,
+                            revela um cartão animado, acompanhado
+                            por elementos gráficos e uma composição
+                            sonora.
+                        </p>
+
+                        <p>
+                            A proposta é atribuir uma nova dimensão
+                            ao papel, permitindo que um objeto
+                            aparentemente estático revele detalhes
+                            que só podem ser descobertos por meio
+                            da interação.
+                        </p>
 
                         <a class="botao-principal"
-                           href="./documenta%C3%A7%C3%A3o%20do%20processo/cartao%20ar%20fisica.pdf"
-                           download>
-
-                            ✦ Baixar cartão em PDF ↓
-
-                        </a>
-
-                        <p>
-
-                            Arquivo para impressão · Formato PDF
-
-                        </p>
-
-                        <p>
-
-                            Preserve as proporções originais
-                            e mantenha o selo completamente
-                            visível após a impressão.
-
-                        </p>
-
-                    </div>
-
-
-                    <!-- INÍCIO DA EXPERIÊNCIA -->
-
-                    <div class="acoes-impressao">
-
-                        <a class="botao-secundario"
                            href="./ar.html?v=74">
 
-                            Iniciar experiência AR Física →
+                            ✦ Iniciar experiência →
 
                         </a>
 
                     </div>
 
-                </div>
-
-            </div>
-
-        </section>
+                </section>
 
 
-        <!-- ==================================================
-             05 - EXPERIÊNCIA SEM CÂMERA
-        ================================================== -->
+                <!-- 02 - DEMONSTRAÇÃO -->
 
-        <section class="secao-projeto">
+                <section class="secao-projeto composicao-lateral"
+                         id="demonstracao">
 
-            <div class="titulo-secao">
+                    <div class="titulo-secao">
 
-                <span class="numero-secao">
-
-                    05 · Versão alternativa
-
-                </span>
-
-                <h2>Experiência sem câmera</h2>
-
-                <p>
-                    A animação também pode ser apreciada
-                    em seu formato audiovisual,
-                    permitindo conhecer a composição
-                    gráfica, o movimento dos elementos
-                    e a trilha sonora sem a necessidade
-                    de utilizar a webcam ou imprimir
-                    o cartão.
-                </p>
-
-                <p>
-                    Uma forma alternativa de explorar
-                    o universo visual do projeto
-                    e os detalhes da animação.
-                </p>
-
-            </div>
-
-
-            <!-- VÍDEO DA ANIMAÇÃO SEM CÂMERA -->
-
-            <div class="moldura-video">
-
-                <video
-                    class="video-projeto video-cartao"
-                    controls
-                    playsinline
-                    preload="metadata"
-                    aria-label="Animação do cartão físico com trilha sonora">
-
-                    <source
-                        src="./documenta%C3%A7%C3%A3o%20do%20processo/sem-camara-fisica.mp4"
-                        type="video/mp4">
-
-                    Seu navegador não oferece suporte
-                    à reprodução deste vídeo.
-
-                </video>
-
-            </div>
-
-
-            <p class="legenda-video">
-
-                Animação original do cartão desenvolvido
-                para a experiência de AR Física.
-
-            </p>
-
-        </section>
-
-
-        <!-- ==================================================
-             06 - PROCESSO CRIATIVO
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    06 · Desenvolvimento
-
-                </span>
-
-                <h2>Da ideia à experiência</h2>
-
-                <p>
-                    O desenvolvimento deste projeto
-                    reúne diferentes etapas de criação,
-                    desde a concepção do cartão e de
-                    sua identidade visual até a produção
-                    da animação e sua integração com
-                    a realidade aumentada.
-                </p>
-
-                <p>
-                    Esta seção apresenta o percurso
-                    criativo e técnico que permite
-                    estabelecer uma conexão entre
-                    o suporte impresso e a experiência
-                    digital.
-                </p>
-
-            </div>
-
-
-            <div class="grade-processo">
-
-
-                <!-- ==================================================
-                     ETAPA 01 - CONCEITO E REFERÊNCIAS
-
-                     Inserir posteriormente:
-                     - Moodboards
-                     - Referências visuais
-                     - Esboços
-                     - Estudos do cartão
-                     - Estudos do selo floral
-                ================================================== -->
-
-                <article class="etapa-processo">
-
-                    <div class="espaco-imagem">
-
-                        <span aria-hidden="true">
-
-                            ✧
-
+                        <span class="numero-secao">
+                            02 · Demonstração
                         </span>
 
-                        <p>Imagem do processo criativo</p>
-
-                    </div>
-
-
-                    <div class="texto-etapa">
-
-                        <span>01</span>
-
-                        <h3>Conceito e referências visuais</h3>
+                        <h2>A experiência em ação</h2>
 
                         <p>
-                            Etapa dedicada à exploração
-                            de referências, à definição
-                            da linguagem estética e à
-                            concepção visual do cartão
-                            e do marcador físico.
-                        </p>
-
-                        <br>
-
-                        <p class="texto-pendente">
-
-                            Registro visual e descrição
-                            em desenvolvimento.
-
+                            Conheça a interação entre o cartão
+                            impresso e a realidade aumentada,
+                            acompanhando o reconhecimento do
+                            selo floral pela webcam e a revelação
+                            dos elementos animados.
                         </p>
 
                     </div>
 
-                </article>
+                    <div class="espaco-video">
 
+                        <span class="simbolo-video"
+                              aria-hidden="true">▷</span>
 
-                <!-- ==================================================
-                     ETAPA 02 - CRIAÇÃO E ANIMAÇÃO
+                        <h3>Vídeo de demonstração</h3>
 
-                     Inserir posteriormente:
-                     - Capturas dos softwares utilizados
-                     - Criação dos elementos gráficos
-                     - Desenvolvimento da animação
-                     - Composição audiovisual
-                ================================================== -->
+                        <p>Vídeo em preparação</p>
 
-                <article class="etapa-processo">
-
-                    <div class="espaco-imagem">
-
-                        <span aria-hidden="true">
-
-                            ✧
-
-                        </span>
-
-                        <p>Imagem do processo criativo</p>
+                        <small>Duração prevista: 20 a 50 segundos</small>
 
                     </div>
 
+                    <!--
+                        Inserir posteriormente:
+                        documentacao do processo/
+                        demonstracao-fisica.mp4
+                    -->
 
-                    <div class="texto-etapa">
+                </section>
 
-                        <span>02</span>
 
-                        <h3>Desenvolvimento gráfico e animação</h3>
+                <!-- 03 - INSTRUÇÕES -->
+
+                <section class="secao-projeto" id="instrucoes">
+
+                    <div class="titulo-secao">
+
+                        <span class="numero-secao">
+                            03 · Instruções
+                        </span>
+
+                        <h2>Como vivenciar a experiência</h2>
 
                         <p>
-                            Etapa voltada à criação
-                            dos elementos visuais,
-                            ao desenvolvimento do movimento
-                            do cartão e à integração dos
-                            componentes gráficos e sonoros
+                            Em apenas três etapas, descubra
+                            como um cartão impresso pode se
+                            transformar em uma experiência
+                            interativa de realidade aumentada.
+                        </p>
+
+                    </div>
+
+                    <ol class="passos-experiencia">
+
+                        <li>
+
+                            <span class="numero-passo">01</span>
+
+                            <h3>Prepare o cartão</h3>
+
+                            <p>
+                                Baixe o arquivo PDF disponível
+                                nesta página e imprima o cartão,
+                                preservando suas proporções e
+                                características originais.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <span class="numero-passo">02</span>
+
+                            <h3>Ative a câmera</h3>
+
+                            <p>
+                                Abra a experiência de AR Física
+                                pelo computador e permita o
+                                acesso à webcam do dispositivo.
+                            </p>
+
+                        </li>
+
+                        <li>
+
+                            <span class="numero-passo">03</span>
+
+                            <h3>Dê vida ao cartão</h3>
+
+                            <p>
+                                Posicione o cartão impresso
+                                diante da webcam, mantendo
+                                o selo floral visível.
+                                Aguarde o reconhecimento da
+                                imagem e descubra a animação.
+                                Ative o som, caso seja necessário.
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                    <div class="nota-projeto">
+
+                        <strong>Dica para uma melhor experiência:</strong>
+
+                        utilize papel fosco para reduzir reflexos,
+                        mantenha o marcador completamente visível
+                        e procure realizar a experiência em um
+                        ambiente bem iluminado.
+
+                    </div>
+
+                </section>
+
+
+                <!-- 04 - CARTÃO FÍSICO -->
+
+                <section class="secao-projeto"
+                         id="marcador-fisico">
+
+                    <div class="cartao-marcador cartao-fisico">
+
+                        <div class="visual-target visual-cartao">
+
+                            <img
+                                class="imagem-cartao-fisico"
+                                src="./documentacao%20do%20processo/Cart%C3%A3o%20Vintage%20Brennda%20Veronez.png"
+                                alt="Apresentação visual do cartão"
+                                draggable="false">
+
+                        </div>
+
+                        <div class="texto-marcador">
+
+                            <span class="numero-secao">
+                                04 · Cartão físico
+                            </span>
+
+                            <h2>Seu cartão, sua experiência</h2>
+
+                            <p>
+                                O cartão impresso estabelece
+                                a ligação entre o universo
+                                físico e a realidade aumentada.
+                                Por meio do reconhecimento do
+                                selo floral, uma composição
+                                visual animada ganha vida.
+                            </p>
+
+                            <p>
+                                Baixe o cartão original em formato
+                                PDF e imprima-o, preservando
+                                suas proporções.
+                            </p>
+
+                            <p>
+                                Utilize o selo floral presente
+                                no material de impressão como
+                                marcador de reconhecimento
+                                da experiência.
+                            </p>
+
+                            <p class="aviso-marcador">
+
+                                A imagem apresentada ao lado
+                                representa a identidade visual
+                                do cartão. Para realizar a experiência,
+                                utilize o material disponível no PDF.
+
+                            </p>
+
+                            <div class="acoes-marcador acoes-cartao">
+
+                                <a
+                                    class="botao-principal"
+                                    href="./documentacao%20do%20processo/cartao%20ar%20fisica.pdf"
+                                    download>
+
+                                    ✦ Baixar cartão em PDF ↓
+
+                                </a>
+
+                                <small>
+                                    Arquivo original para impressão
+                                </small>
+
+                                <a
+                                    class="botao-secundario"
+                                    href="./ar.html?v=74">
+
+                                    Iniciar experiência AR Física →
+
+                                </a>
+
+                            </div>
+
+                            <div class="arquivos-complementares">
+
+                                <h4>Marcador complementar</h4>
+
+                                <p>
+                                    A imagem original do selo floral
+                                    também está disponível para download
+                                    e testes de reconhecimento.
+                                </p>
+
+                                <div class="links-download">
+
+                                    <a
+                                        href="../Base%20Portfolio/imagens/Selo%20Vintage%20Floral%20de%20Quatro%20C%C3%AAntimos.png"
+                                        download="marcador-fisico.png">
+
+                                        Baixar marcador em PNG ↓
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 05 - EXPERIÊNCIA SEM CÂMERA -->
+
+                <section class="secao-projeto composicao-lateral video-alternativo"
+                         id="sem-camera">
+
+                    <div class="titulo-secao">
+
+                        <span class="numero-secao">
+                            05 · Versão alternativa
+                        </span>
+
+                        <h2>Experiência sem câmera</h2>
+
+                        <p>
+                            A animação também pode ser apreciada
+                            em seu formato audiovisual,
+                            permitindo conhecer a composição
+                            gráfica, o movimento dos elementos
+                            e a trilha sonora sem a necessidade
+                            de utilizar a webcam ou imprimir
+                            o cartão.
+                        </p>
+
+                        <p>
+                            Uma forma alternativa de explorar
+                            o universo visual do projeto
+                            e os detalhes da animação.
+                        </p>
+
+                    </div>
+
+                    <figure class="moldura-video moldura-cartao">
+
+                        <video class="video-projeto video-cartao"
+                               controls
+                               playsinline
+                               preload="metadata"
+                               aria-label="Animação original do cartão físico">
+
+                            <source
+                                src="./documentacao%20do%20processo/sem-camara-fisica.mp4"
+                                type="video/mp4">
+
+                            Seu navegador não oferece suporte
+                            à reprodução deste vídeo.
+
+                        </video>
+
+                        <figcaption class="legenda-video">
+
+                            Animação original do cartão físico.
+
+                        </figcaption>
+
+                    </figure>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             DESENVOLVIMENTO
+        ================================================== -->
+
+        <div class="grupo-pagina grupo-desenvolvimento">
+
+            <div class="conteudo-grupo">
+
+                <header class="abertura-grupo">
+
+                    <span class="sobretitulo">
+                        O percurso criativo
+                    </span>
+
+                    <h2 class="titulo-imagem-secao titulo-desenvolvimento">
+
+                        <img
+                            src="./documentacao%20do%20processo/Desenvolvimento.png"
+                            alt="Desenvolvimento"
+                            loading="lazy">
+
+                    </h2>
+
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
+
+                </header>
+
+
+                <!-- 06 - PROCESSO CRIATIVO -->
+
+                <section class="secao-projeto"
+                         id="processo-criativo">
+
+                    <div class="titulo-secao titulo-processo">
+
+                        <span class="numero-secao">
+                            06 · Desenvolvimento
+                        </span>
+
+                        <h2>Da ideia à experiência</h2>
+
+                        <p>
+                            O desenvolvimento deste projeto reúne
+                            diferentes etapas de criação, desde
+                            a concepção do cartão e de sua identidade
+                            visual até a produção da animação e
+                            sua integração com a realidade aumentada.
+                        </p>
+
+                        <p>
+                            Os registros apresentados a seguir
+                            permitem acompanhar o percurso
+                            criativo e técnico do projeto.
+                        </p>
+
+                    </div>
+
+                    <div class="linha-processo">
+
+
+                        <!-- ETAPA 01 -->
+
+                        <article class="etapa-processo"
+                                 id="processo-storyboard">
+
+                            <div class="corpo-etapa">
+
+                                <div class="texto-etapa">
+
+                                    <span class="numero-etapa">01</span>
+
+                                    <span class="categoria-etapa">
+                                        Planejamento
+                                    </span>
+
+                                    <h3>
+                                        Conceito e narrativa visual
+                                    </h3>
+
+                                    <p>
+                                        O storyboard apresenta
+                                        o planejamento visual
+                                        da experiência, permitindo
+                                        compreender a organização
+                                        da animação e a relação
+                                        entre o cartão físico
+                                        e os elementos digitais.
+                                    </p>
+
+                                    <p>
+                                        Essa etapa funciona como
+                                        referência para o desenvolvimento
+                                        da composição gráfica e
+                                        da sequência de movimentos.
+                                    </p>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <figure class="registro-processo">
+
+                                        <a
+                                            class="imagem-ampliavel"
+                                            href="./documentacao%20do%20processo/AR%20F%C3%ADsicostoryboard.jpeg"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+
+                                            <img
+                                                src="./documentacao%20do%20processo/AR%20F%C3%ADsicostoryboard.jpeg"
+                                                alt="Storyboard original da AR Física"
+                                                loading="lazy">
+
+                                            <span class="ampliar-imagem">
+                                                Ampliar imagem ↗
+                                            </span>
+
+                                        </a>
+
+                                        <figcaption>
+
+                                            <strong>
+                                                Storyboard da AR Física
+                                            </strong>
+
+                                            <span>
+                                                Planejamento da experiência
+                                                e da sequência de animação.
+                                            </span>
+
+                                        </figcaption>
+
+                                    </figure>
+
+                                    <!-- Futuras referências e esboços. -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ETAPA 02 -->
+
+                        <article class="etapa-processo etapa-invertida"
+                                 id="processo-grafico">
+
+                            <div class="corpo-etapa">
+
+                                <div class="texto-etapa">
+
+                                    <span class="numero-etapa">02</span>
+
+                                    <span class="categoria-etapa">
+                                        Criação
+                                    </span>
+
+                                    <h3>
+                                        Desenvolvimento gráfico e animação
+                                    </h3>
+
+                                    <p>
+                                        Esta etapa apresenta
+                                        o desenvolvimento da identidade
+                                        visual do cartão, a construção
+                                        dos elementos gráficos e sua
+                                        preparação para a animação.
+                                    </p>
+
+                                    <p>
+                                        A composição explora
+                                        os detalhes ornamentais,
+                                        as formas, as cores e
+                                        os elementos visuais que
+                                        estabelecem uma relação
+                                        com a estética do portfólio.
+                                    </p>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <div class="registro-processo registro-pendente">
+
+                                        <div class="espaco-registro">
+
+                                            <span aria-hidden="true">✧</span>
+
+                                            <h4>Processo gráfico</h4>
+
+                                            <p>
+                                                Registros visuais em preparação.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!--
+                                        Futuras imagens do processo gráfico.
+
+                                        Inserir elementos figure
+                                        com a classe registro-processo.
+                                    -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ETAPA 03 -->
+
+                        <article class="etapa-processo"
+                                 id="processo-integracao">
+
+                            <div class="corpo-etapa">
+
+                                <div class="texto-etapa">
+
+                                    <span class="numero-etapa">03</span>
+
+                                    <span class="categoria-etapa">
+                                        Experimentação
+                                    </span>
+
+                                    <h3>Integração e testes de AR</h3>
+
+                                    <p>
+                                        Após a criação dos elementos
+                                        gráficos e da animação,
+                                        o conteúdo audiovisual é
+                                        integrado à experiência
+                                        de realidade aumentada
+                                        por meio das tecnologias
+                                        MindAR e A-Frame.
+                                    </p>
+
+                                    <p>
+                                        O reconhecimento do selo
+                                        floral impresso permite
+                                        associar o objeto físico
+                                        à animação digital.
+                                        A webcam funciona como
+                                        meio de interação entre
+                                        o cartão e o conteúdo
+                                        apresentado na tela.
+                                    </p>
+
+                                    <p>
+                                        O vídeo apresenta o resultado
+                                        audiovisual da animação,
+                                        sem depender do reconhecimento
+                                        do marcador.
+                                    </p>
+
+                                    <div class="nota-processo">
+
+                                        <strong>
+                                            Registros de integração e testes
+                                        </strong>
+
+                                        <p>
+                                            Os registros dos testes
+                                            de impressão, reconhecimento
+                                            do marcador e funcionamento
+                                            da webcam serão complementados
+                                            nesta etapa.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="galeria-processo">
+
+                                    <figure class="registro-processo registro-video">
+
+                                        <video class="video-processo video-cartao"
+                                               controls
+                                               playsinline
+                                               preload="none"
+                                               aria-label="Resultado audiovisual da AR Física">
+
+                                            <source
+                                                src="./documentacao%20do%20processo/sem-camara-fisica.mp4"
+                                                type="video/mp4">
+
+                                            Seu navegador não oferece suporte
+                                            à reprodução deste vídeo.
+
+                                        </video>
+
+                                        <figcaption>
+
+                                            <strong>
+                                                Resultado audiovisual da animação
+                                            </strong>
+
+                                            <span>
+                                                Conteúdo preparado para integração
+                                                na realidade aumentada.
+                                            </span>
+
+                                        </figcaption>
+
+                                    </figure>
+
+                                    <!-- Futuras imagens dos testes. -->
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 07 - FICHA TÉCNICA -->
+
+                <section class="secao-projeto" id="ficha-tecnica">
+
+                    <div class="titulo-secao titulo-processo">
+
+                        <span class="numero-secao">
+                            07 · Informações técnicas
+                        </span>
+
+                        <h2>Por trás da experiência</h2>
+
+                        <p>
+                            Conheça as tecnologias e os recursos
+                            que possibilitam a transformação
+                            de um objeto impresso em uma
+                            experiência interativa.
+                        </p>
+
+                    </div>
+
+                    <div class="ficha-tecnica">
+
+                        <dl>
+
+                            <div>
+                                <dt>Projeto</dt>
+                                <dd>Postal Encantado — AR Física</dd>
+                            </div>
+
+                            <div>
+                                <dt>Autora</dt>
+                                <dd>Brennda Veronez</dd>
+                            </div>
+
+                            <div>
+                                <dt>Disciplina</dt>
+                                <dd>Produção Multimédia</dd>
+                            </div>
+
+                            <div>
+                                <dt>Ano letivo</dt>
+                                <dd>2026 / 2027</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tecnologias de AR</dt>
+                                <dd>MindAR e A-Frame</dd>
+                            </div>
+
+                            <div>
+                                <dt>Desenvolvimento web</dt>
+                                <dd>HTML, CSS e JavaScript</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tipo de reconhecimento</dt>
+                                <dd>Image tracking — reconhecimento de imagens</dd>
+                            </div>
+
+                            <div>
+                                <dt>Marcador</dt>
+                                <dd>Selo floral vintage impresso</dd>
+                            </div>
+
+                            <div>
+                                <dt>Suporte físico</dt>
+                                <dd>Cartão impresso</dd>
+                            </div>
+
+                            <div>
+                                <dt>Dispositivo principal</dt>
+                                <dd>Computador com webcam</dd>
+                            </div>
+
+                            <div>
+                                <dt>Formato da animação AR</dt>
+                                <dd>MP4 com máscara de transparência</dd>
+                            </div>
+
+                            <div>
+                                <dt>Versão sem câmera</dt>
+                                <dd>MP4 com trilha sonora</dd>
+                            </div>
+
+                            <div>
+                                <dt>Resolução da versão sem câmera</dt>
+                                <dd>A confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Taxa nominal de quadros</dt>
+                                <dd>25 FPS — a confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Duração da animação AR</dt>
+                                <dd>4 segundos — a confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Duração da versão sem câmera</dt>
+                                <dd>A confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tamanho do arquivo de vídeo</dt>
+                                <dd>A confirmar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Taxa efetiva de quadros</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tempo até o primeiro quadro</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Tamanho total da página</dt>
+                                <dd>A medir</dd>
+                            </div>
+
+                            <div>
+                                <dt>Dispositivos testados</dt>
+                                <dd>A completar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Navegadores testados</dt>
+                                <dd>A completar</dd>
+                            </div>
+
+                            <div>
+                                <dt>Softwares utilizados</dt>
+                                <dd>A completar</dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             SOBRE
+        ================================================== -->
+
+        <div class="grupo-pagina grupo-sobre">
+
+            <div class="conteudo-grupo">
+
+                <header class="abertura-grupo">
+
+                    <span class="sobretitulo">
+                        Uma perspectiva sobre o projeto
+                    </span>
+
+                    <h2 class="titulo-imagem-secao titulo-sobre">
+
+                        <img
+                            src="./documentacao%20do%20processo/sobre.png"
+                            alt="Sobre"
+                            loading="lazy">
+
+                    </h2>
+
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
+
+                </header>
+
+
+                <!-- 08 - REFLEXÃO -->
+
+                <section class="secao-projeto" id="reflexao">
+
+                    <div class="titulo-secao">
+
+                        <span class="numero-secao">
+                            08 · Reflexão
+                        </span>
+
+                        <h2>Além do papel</h2>
+
+                        <p>
+                            Uma reflexão sobre a relação entre
+                            o objeto físico, a narrativa visual
+                            e a realidade aumentada.
+                        </p>
+
+                    </div>
+
+                    <div class="cartao-reflexao">
+
+                        <h3>
+                            O que essa experiência ganha ao estar
+                            ancorada neste objeto que não ganharia
+                            em um vídeo convencional?
+                        </h3>
+
+                        <p>
+                            A realidade aumentada atribui uma nova
+                            dimensão ao cartão impresso, permitindo
+                            que um objeto que pode ser tocado,
+                            guardado e compartilhado também seja
+                            capaz de revelar uma composição animada.
+                            O papel deixa de ser apenas um suporte
+                            gráfico e passa a integrar ativamente
+                            a experiência.
+                        </p>
+
+                        <p>
+                            Diferentemente de um vídeo convencional,
+                            a animação está vinculada à presença
+                            do objeto físico e à interação do
+                            usuário com ele. Essa conexão cria uma
+                            sensação de surpresa e proximidade,
+                            tornando a descoberta mais pessoal
+                            e significativa.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 09 - CRÉDITOS -->
+
+                <section class="secao-projeto" id="creditos">
+
+                    <div class="titulo-secao">
+
+                        <span class="numero-secao">
+                            09 · Recursos
+                        </span>
+
+                        <h2>Créditos e referências</h2>
+
+                        <p>
+                            Tecnologias, referências visuais e
+                            recursos utilizados no desenvolvimento
                             da experiência.
                         </p>
 
-                        <br>
-
-                        <p class="texto-pendente">
-
-                            Registro visual e descrição
-                            em desenvolvimento.
-
-                        </p>
-
                     </div>
 
-                </article>
-
-
-                <!-- ==================================================
-                     ETAPA 03 - INTEGRAÇÃO E TESTES
-
-                     Inserir posteriormente:
-                     - Compilação do marcador
-                     - Testes de impressão
-                     - Integração com MindAR
-                     - Testes com webcam
-                     - Ajustes técnicos
-                     - Resultados obtidos
-                ================================================== -->
-
-                <article class="etapa-processo">
-
-                    <div class="espaco-imagem">
-
-                        <span aria-hidden="true">
-
-                            ✧
-
-                        </span>
-
-                        <p>Imagem do processo criativo</p>
-
-                    </div>
-
-
-                    <div class="texto-etapa">
-
-                        <span>03</span>
-
-                        <h3>Integração e testes de AR</h3>
+                    <div class="cartao-reflexao">
 
                         <p>
-                            Etapa dedicada à integração
-                            da animação com o selo floral,
-                            aos testes de reconhecimento
-                            do marcador impresso pela webcam
-                            e aos ajustes necessários para
-                            o funcionamento da realidade
-                            aumentada.
+                            <strong>Autora do projeto:</strong>
+                            Brennda Veronez.
                         </p>
 
-                        <br>
+                        <p>
 
-                        <p class="texto-pendente">
+                            <strong>Tecnologias de AR:</strong>
 
-                            Registro visual e resultados
-                            dos testes em desenvolvimento.
+                            <a href="https://hiukim.github.io/mind-ar-js-doc/"
+                               target="_blank"
+                               rel="noopener noreferrer">MindAR</a>
 
+                            e
+
+                            <a href="https://aframe.io/"
+                               target="_blank"
+                               rel="noopener noreferrer">A-Frame</a>.
+
+                        </p>
+
+                        <p>
+                            <strong>Imagens e ilustrações:</strong>
+                            Referências a completar.
+                        </p>
+
+                        <p>
+                            <strong>Títulos gráficos:</strong>
+                            Colagens tipográficas geradas com inteligência
+                            artificial a partir das referências visuais
+                            do portfólio.
+                        </p>
+
+                        <p>
+                            <strong>Imagem de apresentação do cartão:</strong>
+                            Imagem de apoio gerada com inteligência artificial
+                            a partir da referência visual fornecida.
+                        </p>
+
+                        <p>
+                            <strong>Trilha sonora e efeitos sonoros:</strong>
+                            Autorias, fontes e licenças a completar.
+                        </p>
+
+                        <p>
+                            <strong>Tipografias:</strong>
+                            Chomsky e Máquina Elegante.
+                            Licenças a completar.
+                        </p>
+
+                        <p>
+                            <strong>Referências visuais:</strong>
+                            Referências a completar.
                         </p>
 
                     </div>
 
-                </article>
+                </section>
+
+
+                <!-- RODAPÉ -->
+
+                <footer class="rodape-projeto">
+
+                    <div class="ornamento" aria-hidden="true">
+                        <span></span>✦<span></span>
+                    </div>
+
+                    <h2>A descoberta continua</h2>
+
+                    <p class="texto-rodape">
+                        Explore a outra experiência de realidade
+                        aumentada.
+                    </p>
+
+                    <div class="navegacao-final">
+
+                        <a
+                            class="botao-secundario"
+                            href="../Base%20Portfolio/index.html#realidade-aumentada">
+
+                            ← Voltar ao portfólio
+
+                        </a>
+
+                        <a
+                            class="botao-principal"
+                            href="../Ar-%20digital/projeto.html">
+
+                            Conhecer Envelope de Segredos →
+
+                        </a>
+
+                    </div>
+
+                    <p class="assinatura-final">
+                        Brennda Veronez · Produção Multimédia · 2026
+                    </p>
+
+                </footer>
 
             </div>
 
-        </section>
-
-
-        <!-- ==================================================
-             07 - FICHA TÉCNICA
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    07 · Informações técnicas
-
-                </span>
-
-                <h2>Por trás da experiência</h2>
-
-                <p>
-                    Conheça os recursos, as tecnologias
-                    e as características técnicas
-                    que possibilitam a transformação
-                    de um objeto impresso em uma
-                    experiência interativa de realidade
-                    aumentada.
-                </p>
-
-            </div>
-
-
-            <div class="ficha-tecnica">
-
-                <dl>
-
-
-                    <!-- IDENTIFICAÇÃO -->
-
-                    <div>
-
-                        <dt>Projeto</dt>
-
-                        <dd>Experiência AR Física</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Autora</dt>
-
-                        <dd>Brennda Veronez</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Disciplina</dt>
-
-                        <dd>Produção Multimédia</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Ano letivo</dt>
-
-                        <dd>2026 / 2027</dd>
-
-                    </div>
-
-
-                    <!-- TECNOLOGIAS -->
-
-                    <div>
-
-                        <dt>Tecnologias utilizadas</dt>
-
-                        <dd>MindAR e A-Frame</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tecnologias de desenvolvimento web</dt>
-
-                        <dd>HTML, CSS e JavaScript</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tipo de reconhecimento</dt>
-
-                        <dd>Image tracking — reconhecimento de imagens</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Marcador utilizado</dt>
-
-                        <dd>Selo floral vintage impresso</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Suporte físico</dt>
-
-                        <dd>Cartão impresso</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Dispositivo principal</dt>
-
-                        <dd>Computador com webcam</dd>
-
-                    </div>
-
-
-                    <!-- RECURSOS AUDIOVISUAIS -->
-
-                    <div>
-
-                        <dt>Formato da animação AR</dt>
-
-                        <dd>MP4 com máscara de transparência</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Formato da versão sem câmera</dt>
-
-                        <dd>MP4 com trilha sonora</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Resolução da versão sem câmera</dt>
-
-                        <dd>A confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Taxa nominal de quadros do vídeo</dt>
-
-                        <dd>25 FPS — a confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Duração da animação AR</dt>
-
-                        <dd>4 segundos — a confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Duração da versão sem câmera</dt>
-
-                        <dd>A confirmar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tamanho do arquivo de vídeo</dt>
-
-                        <dd>A confirmar</dd>
-
-                    </div>
-
-
-                    <!-- DESEMPENHO -->
-
-                    <div>
-
-                        <dt>Taxa efetiva de quadros durante a experiência</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tempo até o primeiro quadro da animação</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Tamanho total da página</dt>
-
-                        <dd>A medir</dd>
-
-                    </div>
-
-
-                    <!-- TESTES E PRODUÇÃO -->
-
-                    <div>
-
-                        <dt>Dispositivos testados</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Navegadores testados</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                    <div>
-
-                        <dt>Softwares utilizados na produção</dt>
-
-                        <dd>A completar</dd>
-
-                    </div>
-
-                </dl>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             08 - REFLEXÃO CONCEITUAL
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    08 · Reflexão
-
-                </span>
-
-                <h2>Além do papel</h2>
-
-                <p>
-                    Uma reflexão sobre a relação entre
-                    o objeto físico, a narrativa visual
-                    e as possibilidades de interação
-                    proporcionadas pela realidade aumentada.
-                </p>
-
-            </div>
-
-
-            <div class="cartao-reflexao">
-
-                <h3>
-
-                    O que essa experiência ganha ao estar
-                    ancorada neste objeto que não ganharia
-                    em um vídeo convencional?
-
-                </h3>
-
-                <p>
-                    A realidade aumentada atribui uma nova
-                    dimensão ao cartão impresso, permitindo
-                    que um objeto que pode ser tocado,
-                    guardado e compartilhado também seja
-                    capaz de revelar uma composição animada.
-                    O papel deixa de ser apenas um suporte
-                    gráfico e passa a integrar ativamente
-                    a experiência.
-                </p>
-
-                <p>
-                    Diferentemente de um vídeo convencional,
-                    a animação está vinculada à presença
-                    do objeto físico e à interação do
-                    usuário com ele. Essa conexão cria uma
-                    sensação de surpresa e proximidade,
-                    tornando a descoberta mais pessoal
-                    e significativa. O encanto da experiência
-                    está justamente na possibilidade de
-                    encontrar algo inesperado em um objeto
-                    aparentemente familiar.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             09 - CRÉDITOS E REFERÊNCIAS
-        ================================================== -->
-
-        <section class="secao-projeto">
-
-            <div class="titulo-secao">
-
-                <span class="numero-secao">
-
-                    09 · Recursos
-
-                </span>
-
-                <h2>Créditos e referências</h2>
-
-                <p>
-                    Esta seção reúne as tecnologias,
-                    as referências visuais e os recursos
-                    gráficos e sonoros utilizados
-                    no desenvolvimento da experiência,
-                    reconhecendo suas respectivas fontes
-                    e autorias.
-                </p>
-
-            </div>
-
-
-            <div class="cartao-reflexao">
-
-
-                <!-- AUTORIA -->
-
-                <p>
-
-                    <strong>Autora do projeto:</strong>
-
-                    Brennda Veronez.
-
-                </p>
-
-
-                <!-- BIBLIOTECAS -->
-
-                <p>
-
-                    <strong>Tecnologias de realidade aumentada:</strong>
-
-                    <a href="https://hiukim.github.io/mind-ar-js-doc/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        MindAR
-
-                    </a>
-
-                    e
-
-                    <a href="https://aframe.io/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        A-Frame
-
-                    </a>.
-
-                </p>
-
-
-                <!-- RECURSOS GRÁFICOS -->
-
-                <p>
-
-                    <strong>Imagens, ilustrações e recursos gráficos:</strong>
-
-                    <span class="texto-pendente">
-
-                        Referências a completar.
-
-                    </span>
-
-                </p>
-
-
-                <!-- TRILHA SONORA -->
-
-                <p>
-
-                    <strong>Trilha sonora e efeitos sonoros:</strong>
-
-                    <span class="texto-pendente">
-
-                        Informações sobre as músicas,
-                        suas autorias e respectivas
-                        fontes a completar.
-
-                    </span>
-
-                </p>
-
-
-                <!-- TIPOGRAFIAS -->
-
-                <p>
-
-                    <strong>Tipografias:</strong>
-
-                    Chomsky e Máquina Elegante.
-
-                    <span class="texto-pendente">
-
-                        Fontes e informações de licenciamento
-                        a completar.
-
-                    </span>
-
-                </p>
-
-
-                <!-- REFERÊNCIAS VISUAIS -->
-
-                <p>
-
-                    <strong>Referências visuais:</strong>
-
-                    <span class="texto-pendente">
-
-                        Referências utilizadas durante
-                        o desenvolvimento do cartão,
-                        do selo floral e da identidade
-                        visual a completar.
-
-                    </span>
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             RODAPÉ E NAVEGAÇÃO FINAL
-        ================================================== -->
-
-        <footer class="rodape-projeto">
-
-            <div class="ornamento" aria-hidden="true">
-
-                <span></span>
-
-                ✦
-
-                <span></span>
-
-            </div>
-
-
-            <div class="navegacao-final">
-
-                <a class="botao-secundario"
-                   href="../Base%20Portfolio/index.html#realidade-aumentada">
-
-                    ← Voltar ao portfólio
-
-                </a>
-
-                <a class="botao-secundario"
-                   href="../Ar-%20digital/projeto.html">
-
-                    Conhecer a AR Digital →
-
-                </a>
-
-            </div>
-
-
-            <p>
-
-                Brennda Veronez · Produção Multimédia · 2026
-
-            </p>
-
-        </footer>
+        </div>
 
     </main>
 
-</body>
 
+    <!-- FUNCIONAMENTO DO MENU -->
+
+    <script>
+
+        "use strict";
+
+        (() => {
+
+            const menu = document.getElementById("navegacao-projeto");
+            const hamburguer = document.getElementById("menu-hamburguer");
+            const grupos = [...document.querySelectorAll(".menu-grupo")];
+            const mobile = window.matchMedia("(max-width: 760px)");
+
+            function definirGrupo(grupo, aberto) {
+
+                grupo.classList.toggle("aberto", aberto);
+
+                grupo.querySelector(".menu-categoria")
+                    .setAttribute("aria-expanded", String(aberto));
+
+            }
+
+            function fecharGrupos(exceto = null) {
+
+                grupos.forEach(grupo => {
+
+                    if (grupo !== exceto) {
+                        definirGrupo(grupo, false);
+                    }
+
+                });
+
+            }
+
+            function fecharMenu() {
+
+                menu.classList.remove("menu-aberto");
+                hamburguer.classList.remove("ativo");
+
+                hamburguer.setAttribute("aria-expanded", "false");
+                hamburguer.setAttribute("aria-label", "Abrir menu");
+
+                fecharGrupos();
+
+            }
+
+            hamburguer.addEventListener("click", () => {
+
+                const abrir = !menu.classList.contains("menu-aberto");
+
+                if (!abrir) {
+
+                    fecharMenu();
+                    return;
+
+                }
+
+                menu.classList.add("menu-aberto");
+                hamburguer.classList.add("ativo");
+
+                hamburguer.setAttribute("aria-expanded", "true");
+                hamburguer.setAttribute("aria-label", "Fechar menu");
+
+            });
+
+            grupos.forEach(grupo => {
+
+                const botao = grupo.querySelector(".menu-categoria");
+
+                botao.addEventListener("click", evento => {
+
+                    evento.stopPropagation();
+
+                    const abrir = !grupo.classList.contains("aberto");
+
+                    fecharGrupos(grupo);
+                    definirGrupo(grupo, abrir);
+
+                });
+
+                grupo.addEventListener("pointerenter", evento => {
+
+                    if (mobile.matches || evento.pointerType !== "mouse")
+                        return;
+
+                    fecharGrupos(grupo);
+                    definirGrupo(grupo, true);
+
+                });
+
+                grupo.addEventListener("pointerleave", evento => {
+
+                    if (mobile.matches || evento.pointerType !== "mouse")
+                        return;
+
+                    if (grupo.querySelector(".submenu")
+                        .contains(document.activeElement))
+                        return;
+
+                    definirGrupo(grupo, false);
+
+                });
+
+                grupo.addEventListener("focusout", evento => {
+
+                    if (!grupo.contains(evento.relatedTarget)) {
+                        definirGrupo(grupo, false);
+                    }
+
+                });
+
+            });
+
+            menu.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", fecharMenu);
+
+            });
+
+            document.addEventListener("click", evento => {
+
+                if (!evento.target.closest(".menu-projeto")) {
+                    fecharMenu();
+                }
+
+            });
+
+            document.addEventListener("keydown", evento => {
+
+                if (evento.key === "Escape") {
+
+                    const ativo = grupos.find(grupo =>
+                        grupo.classList.contains("aberto")
+                    );
+
+                    if (mobile.matches &&
+                        menu.classList.contains("menu-aberto")) {
+
+                        hamburguer.focus();
+
+                    } else if (ativo) {
+
+                        ativo.querySelector(".menu-categoria").focus();
+
+                    }
+
+                    fecharMenu();
+
+                }
+
+            });
+
+            mobile.addEventListener("change", fecharMenu);
+
+        })();
+
+    </script>
+
+</body>
 </html>
