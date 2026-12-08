@@ -14,7 +14,7 @@
 
     <title>AR Digital | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./projeto.css?v=8">
+    <link rel="stylesheet" href="./projeto.css?v=11">
 
 </head>
 
@@ -185,12 +185,12 @@
 
 
             <!--
-                ESPAÇO RESERVADO PARA O VÍDEO DE DEMONSTRAÇÃO
+                VÍDEO DE DEMONSTRAÇÃO A INSERIR
 
-                Sugestão de nome do arquivo:
+                Nome sugerido:
                 demonstracao-digital.mp4
 
-                Localização:
+                Pasta:
                 documentacao do processo/
             -->
 
@@ -329,79 +329,199 @@
 
         <!-- ==================================================
              04 - MARCADOR DIGITAL
+             RECONHECIMENTO DIRETO NA TELA
         ================================================== -->
 
-        <section class="secao-projeto">
+        <section class="secao-projeto"
+                 id="marcador-digital">
 
             <div class="titulo-secao">
 
                 <span class="numero-secao">
 
-                    04 · Marcador
+                    04 · Marcador digital
 
                 </span>
 
                 <h2>A chave para a descoberta</h2>
 
                 <p>
-                    O selo dourado é o elemento que
-                    estabelece a conexão entre o portfólio
-                    e a realidade aumentada. Seu reconhecimento
-                    permite que a animação seja revelada,
-                    transformando a imagem em um ponto
-                    de interação.
+                    O selo dourado é o ponto de partida
+                    desta experiência. Ao ser reconhecido
+                    pela câmera do celular, transforma-se
+                    em uma porta de entrada para uma
+                    narrativa visual interativa.
+                </p>
+
+                <p>
+                    Desenvolvida especialmente para
+                    o ambiente digital, a experiência
+                    acontece diretamente na tela do
+                    computador, sem a necessidade
+                    de imprimir ou baixar o marcador.
                 </p>
 
             </div>
 
 
-            <div class="cartao-marcador">
+            <!-- MARCADOR ORIGINAL -->
+
+            <div class="cartao-marcador"
+                 style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    gap: 25px;
+                 ">
+
 
                 <img
+                    id="target-digital"
                     src="../Base%20Portfolio/imagens/target%20target%20digital.png"
-                    alt="Imagem original do selo dourado utilizado como marcador digital"
-                    loading="lazy">
+                    alt="Selo dourado original. Aponte a câmera do celular para esta imagem para ativar a experiência."
+                    draggable="false"
+                    style="
+                        width: min(100%, 440px);
+                        max-width: 100%;
+                        height: auto;
+                        object-fit: contain;
+                        background: transparent;
+                        filter: none;
+                    ">
 
-                <div>
 
-                    <h3>Marcador digital</h3>
+                <!-- INSTRUÇÕES PRINCIPAIS -->
+
+                <div style="width: 100%; max-width: 700px;">
+
+                    <h3>
+
+                        Aponte, explore e descubra
+
+                    </h3>
 
                     <p>
-                        Baixe o marcador original e utilize-o
-                        em outra tela para vivenciar
-                        a experiência de realidade aumentada.
+                        Mantenha esta página aberta
+                        no computador e inicie a
+                        experiência de AR Digital
+                        pelo seu celular.
                     </p>
 
                     <p>
-                        Para garantir o reconhecimento da
-                        imagem, preserve suas proporções,
-                        cores e características originais.
+                        Autorize o acesso à câmera
+                        e aponte-a diretamente para
+                        o selo dourado exibido acima.
+                        Aguarde o reconhecimento da
+                        imagem e descubra o conteúdo
+                        escondido por trás do selo.
                     </p>
 
 
-                    <div class="acoes-marcador">
+                    <!-- ACESSO À EXPERIÊNCIA EM NOVA ABA -->
 
-
-                        <!-- DOWNLOAD DO PDF -->
+                    <div class="acoes-marcador"
+                         style="
+                            align-items: center;
+                            margin-top: 25px;
+                         ">
 
                         <a class="botao-principal"
-                           href="./documentacao%20do%20processo/imagem%20target.pdf"
-                           download>
+                           href="./ar.html?v=65"
+                           target="_blank"
+                           rel="noopener noreferrer">
 
-                            Baixar marcador em PDF ↓
-
-                        </a>
-
-
-                        <!-- DOWNLOAD DA IMAGEM ORIGINAL -->
-
-                        <a class="botao-secundario"
-                           href="../Base%20Portfolio/imagens/target%20target%20digital.png"
-                           download="marcador-digital.png">
-
-                            Baixar imagem PNG ↓
+                            ✦ Iniciar experiência AR →
 
                         </a>
+
+                    </div>
+
+
+                    <!-- AVISO SOBRE O MARCADOR DIGITAL -->
+
+                    <p style="
+                        margin-top: 20px;
+                        font-size: .9rem;
+                        font-weight: 700;
+                        color: var(--vinho);
+                    ">
+
+                        Não é necessário baixar ou
+                        imprimir o marcador.
+
+                    </p>
+
+
+                    <!-- RECURSOS COMPLEMENTARES -->
+
+                    <div style="
+                        margin-top: 30px;
+                        padding-top: 25px;
+                        border-top: 1px solid #ad875766;
+                    ">
+
+                        <p style="
+                            font-weight: 700;
+                            margin-bottom: 8px;
+                        ">
+
+                            Arquivos complementares
+
+                        </p>
+
+                        <p style="
+                            font-size: .85rem;
+                            margin-bottom: 15px;
+                        ">
+
+                            O marcador original também
+                            está disponível para download,
+                            caso deseje utilizá-lo em outra
+                            tela ou consultar os materiais
+                            do projeto.
+
+                        </p>
+
+
+                        <div style="
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            flex-wrap: wrap;
+                            gap: 12px 25px;
+                        ">
+
+                            <a
+                                href="./documentacao%20do%20processo/imagem%20target.pdf"
+                                download
+                                style="
+                                    color: var(--vinho);
+                                    font-size: .85rem;
+                                    text-decoration: underline;
+                                    text-underline-offset: 4px;
+                                ">
+
+                                Baixar PDF ↓
+
+                            </a>
+
+
+                            <a
+                                href="../Base%20Portfolio/imagens/target%20target%20digital.png"
+                                download="marcador-digital.png"
+                                style="
+                                    color: var(--vinho);
+                                    font-size: .85rem;
+                                    text-decoration: underline;
+                                    text-underline-offset: 4px;
+                                ">
+
+                                Baixar PNG ↓
+
+                            </a>
+
+                        </div>
 
                     </div>
 
@@ -515,16 +635,7 @@
             <div class="grade-processo">
 
 
-                <!-- ==================================================
-                     ETAPA 01 - CONCEITO E REFERÊNCIAS
-
-                     Inserir posteriormente:
-                     - Moodboards
-                     - Referências visuais
-                     - Esboços
-                     - Storyboards
-                     - Estudos iniciais
-                ================================================== -->
+                <!-- ETAPA 01 - CONCEITO E REFERÊNCIAS -->
 
                 <article class="etapa-processo">
 
@@ -569,15 +680,7 @@
                 </article>
 
 
-                <!-- ==================================================
-                     ETAPA 02 - CRIAÇÃO E ANIMAÇÃO
-
-                     Inserir posteriormente:
-                     - Capturas dos programas utilizados
-                     - Desenvolvimento dos elementos
-                     - Etapas de animação
-                     - Composição visual e sonora
-                ================================================== -->
+                <!-- ETAPA 02 - CRIAÇÃO E ANIMAÇÃO -->
 
                 <article class="etapa-processo">
 
@@ -622,16 +725,7 @@
                 </article>
 
 
-                <!-- ==================================================
-                     ETAPA 03 - INTEGRAÇÃO E TESTES
-
-                     Inserir posteriormente:
-                     - Compilação do marcador
-                     - Integração com MindAR
-                     - Testes de reconhecimento
-                     - Ajustes técnicos
-                     - Resultados obtidos
-                ================================================== -->
+                <!-- ETAPA 03 - INTEGRAÇÃO E TESTES -->
 
                 <article class="etapa-processo">
 
@@ -996,7 +1090,7 @@
             <div class="cartao-reflexao">
 
 
-                <!-- DESENVOLVIMENTO DO PROJETO -->
+                <!-- AUTORIA -->
 
                 <p>
 
@@ -1084,7 +1178,7 @@
                 </p>
 
 
-                <!-- REFERÊNCIAS -->
+                <!-- REFERÊNCIAS VISUAIS -->
 
                 <p>
 
@@ -1154,3 +1248,4 @@
 </body>
 
 </html>
+
