@@ -31,7 +31,7 @@
     } catch (erro) {}
 
 
-    // Configuração da câmara
+    // Configuração da câmera
 
     function configurar() {
 
@@ -123,7 +123,9 @@
 
                 stream.getTracks().forEach(t => t.stop());
 
-                throw new Error("A experiência foi interrompida.");
+                throw new Error(
+                    "A experiência foi interrompida."
+                );
             }
 
             const camera = stream.getVideoTracks()[0];
@@ -174,7 +176,9 @@
 
                 stream.getTracks().forEach(t => t.stop());
 
-                throw new Error("A experiência foi interrompida.");
+                throw new Error(
+                    "A experiência foi interrompida."
+                );
             }
 
             window.ControloCamera.ultimoErro = "";
@@ -192,7 +196,7 @@
     }
 
 
-    // Diagnóstico da câmara
+    // Diagnóstico da câmera
 
     function atualizarDiagnostico() {
 
@@ -226,7 +230,7 @@
         $("diag-target").textContent =
             seloEncontrado
                 ? "Selo reconhecido"
-                : "A procurar selo";
+                : "Procurando o selo";
 
         $("diag-target").classList.toggle(
             "reconhecido",
@@ -303,7 +307,9 @@
 
         if (!capacidades[propriedade]?.includes("continuous")) {
 
-            mensagem(`${nome} contínuo não suportado.`);
+            mensagem(
+                `O modo contínuo de ${nome.toLowerCase()} não é suportado.`
+            );
 
             return;
         }
@@ -319,14 +325,14 @@
 
             track.getSettings()[propriedade] === "continuous"
 
-                ? `${nome} contínuo ativo.`
+                ? `Modo contínuo de ${nome.toLowerCase()} ativado.`
 
                 : "Ajuste solicitado, mas não confirmado."
         );
     }
 
 
-    // Controlos deslizantes
+    // Controles deslizantes
 
     function prepararSlider(id, valorId, propriedade) {
 
@@ -407,7 +413,7 @@
     }
 
 
-    // Seleção de câmaras
+    // Seleção de câmeras
 
     async function listarCamaras() {
 
@@ -434,7 +440,7 @@
                 opcao.value = camera.deviceId;
 
                 opcao.textContent =
-                    camera.label || `Câmara ${indice + 1}`;
+                    camera.label || `Câmera ${indice + 1}`;
 
                 lista.appendChild(opcao);
             });
@@ -447,7 +453,7 @@
         } catch (erro) {
 
             mensagem(
-                "Não foi possível listar as câmaras."
+                "Não foi possível listar as câmeras."
             );
         }
     }
@@ -467,13 +473,13 @@
         } catch (erro) {
 
             mensagem(
-                "Não foi possível guardar a câmara selecionada."
+                "Não foi possível salvar a câmera selecionada."
             );
         }
     }
 
 
-    // Focagem através do toque
+    // Ajuste de foco por toque na tela
 
     function suportaFocoToque() {
 
@@ -541,7 +547,7 @@
 
         if (!sucesso) return;
 
-        mensagem("Pedido de focagem enviado.");
+        mensagem("Solicitação de ajuste de foco enviada.");
 
         mostrarPonto(evento.clientX, evento.clientY);
     }
@@ -648,7 +654,7 @@
 
         atualizarDiagnostico();
 
-        mensagem("Configurações atuais da câmara.");
+        mensagem("Configurações atuais da câmera.");
 
         clearInterval(atualizacao);
 
@@ -678,7 +684,7 @@
     }
 
 
-    // Libertação dos recursos
+    // Liberação dos recursos
 
     function libertar() {
 
@@ -749,7 +755,7 @@
             iniciarPainel(cena).catch(erro => {
 
                 console.warn(
-                    "Diagnóstico da câmara indisponível.",
+                    "Diagnóstico da câmera indisponível.",
                     erro
                 );
             });

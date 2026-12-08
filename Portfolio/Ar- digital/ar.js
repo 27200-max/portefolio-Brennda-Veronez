@@ -50,7 +50,7 @@
     const controlador = new AbortController();
 
 
-    // Progresso de carregamento
+    // Progresso do carregamento
 
     function progresso(valor, mensagem) {
 
@@ -78,23 +78,23 @@
 
             clearTimeout(limiteCarregamento);
 
-            progresso(100, "Experiência preparada!");
+            progresso(100, "Experiência pronta!");
 
             $("carregamento-ar").hidden = true;
             $("interface-ar").hidden = false;
 
             $("estado").textContent =
-                "Aponta a câmara para o selo dourado.";
+                "Aponte a câmera para o selo dourado.";
 
             if (seloEncontrado) prepararAnimacao();
 
         } else if (videoPronto) {
 
-            progresso(70, "A preparar a câmara...");
+            progresso(70, "Preparando a câmera...");
 
         } else if (cameraPronta) {
 
-            progresso(40, "A preparar a animação...");
+            progresso(40, "Preparando a animação...");
         }
     }
 
@@ -188,7 +188,7 @@
                 limparEventos();
 
                 reject(new Error(
-                    "Não foi possível descodificar o vídeo."
+                    "Não foi possível decodificar o vídeo."
                 ));
             }
 
@@ -480,7 +480,7 @@
         pararAnimacao();
 
         $("estado").textContent =
-            "Selo perdido. Volta a apontar para o selo dourado.";
+            "Selo perdido. Aponte novamente a câmera para o selo dourado.";
     }
 
 
@@ -576,7 +576,7 @@
 
         window.diagnosticoAR = {
 
-            dispositivo: mobile ? "Telemóvel" : "Computador",
+            dispositivo: mobile ? "Celular" : "Computador",
 
             fpsVideo: fps === null
                 ? null
@@ -607,13 +607,13 @@
 
         $("diagnostico-animacao").textContent = [
 
-            `Frame: ${frameAtual}/${totalFrames}`,
+            `Quadro: ${frameAtual}/${totalFrames}`,
 
             `FPS: ${fps === null ? "N/D" : fps.toFixed(1)}`,
 
             `Tempo: ${video.currentTime.toFixed(2)} s`,
 
-            `Arranque: ${
+            `Inicialização: ${
                 primeiroFotograma === null
                     ? "N/D"
                     : primeiroFotograma.toFixed(2) + " s"
@@ -644,7 +644,7 @@
     }, 1000);
 
 
-    // Libertação dos recursos
+    // Liberação dos recursos
 
     function libertarCamera() {
 
@@ -654,7 +654,7 @@
 
         } catch (erro) {
 
-            console.warn("Câmara:", erro);
+            console.warn("Câmera:", erro);
         }
 
         document.querySelectorAll("video").forEach(elemento => {
@@ -727,7 +727,7 @@
         ) {
 
             mostrarErro(
-                "A experiência necessita de um navegador compatível e de uma ligação HTTPS."
+                "A experiência precisa de um navegador compatível e de uma conexão HTTPS."
             );
 
             return;
@@ -768,7 +768,7 @@
         }
 
 
-        // A câmara só é solicitada após clicar no botão.
+        // O acesso à câmera só é solicitado após o clique no botão.
 
         botao.addEventListener("click", async () => {
 
@@ -782,13 +782,13 @@
             $("inicio-ar").hidden = true;
             $("carregamento-ar").hidden = false;
 
-            progresso(5, "A preparar os recursos...");
+            progresso(5, "Preparando os recursos...");
 
             limiteCarregamento = setTimeout(() => {
 
                 mostrarErro(
                     !cameraPronta
-                        ? "A câmara não terminou a inicialização. Verifica as permissões."
+                        ? "A câmera não concluiu a inicialização. Verifique as permissões."
                         : "Não foi possível preparar o vídeo."
                 );
 
@@ -807,7 +807,7 @@
 
                 mostrarErro(
                     erro.name === "NotAllowedError"
-                        ? "O acesso à câmara foi recusado. Autoriza a câmara nas definições do navegador."
+                        ? "O acesso à câmera foi negado. Permita o acesso à câmera nas configurações do navegador."
                         : erro.message ||
                           "Não foi possível iniciar a experiência."
                 );
@@ -815,7 +815,7 @@
         });
 
 
-        // Câmara preparada
+        // Câmera pronta
 
         cena.addEventListener("arReady", () => {
 
@@ -832,14 +832,14 @@
         });
 
 
-        // Erros da câmara ou do marcador
+        // Erros da câmera ou do marcador
 
         cena.addEventListener("arError", () => {
 
             mostrarErro(
                 window.ControloCamera?.ultimoErro === "NotAllowedError"
-                    ? "O acesso à câmara foi recusado. Autoriza a câmara e tenta novamente."
-                    : "Não foi possível iniciar a câmara ou carregar o selo. Verifica as permissões e a ligação."
+                    ? "O acesso à câmera foi negado. Permita o acesso à câmera e tente novamente."
+                    : "Não foi possível iniciar a câmera ou carregar o selo. Verifique as permissões e a conexão."
             );
         });
 
@@ -858,7 +858,7 @@
         });
 
 
-        // Registar o tempo de carregamento
+        // Registrar o tempo de carregamento
 
         const observador = new MutationObserver(() => {
 
@@ -877,7 +877,7 @@
         });
 
 
-        // Suspender a animação quando a página é ocultada
+        // Suspender a animação quando a página estiver oculta
 
         document.addEventListener("visibilitychange", () => {
 

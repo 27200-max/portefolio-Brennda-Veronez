@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
           content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <meta name="description"
-          content="Experiência de realidade aumentada através do reconhecimento de um selo digital.">
+          content="Experiência de realidade aumentada por meio do reconhecimento de um selo digital.">
 
     <title>Experiência AR Digital</title>
 
@@ -26,7 +26,7 @@
 
 <body>
 
-    <!-- Ecrã de entrada -->
+    <!-- Tela inicial -->
 
     <main id="inicio-ar" class="ecra">
 
@@ -35,23 +35,23 @@
             <h1>Experiência AR<br>Digital</h1>
 
             <p>
-                Descobre o que se esconde dentro do envelope.
+                Descubra o que se esconde dentro do envelope.
             </p>
 
             <button id="iniciar-experiencia" type="button" disabled>
-                A preparar...
+                Preparando...
             </button>
 
             <p class="nota">
-                Abre o portefólio no computador e aponta
-                a câmara do telemóvel para o selo dourado.
-                Permite o acesso à câmara e ativa o som
+                Abra o portfólio no computador e aponte
+                a câmera do celular para o selo dourado.
+                Permita o acesso à câmera e ative o som
                 do dispositivo.
             </p>
 
             <a class="regresso"
                href="../Base%20Portfolio/index.html#carta">
-                Voltar ao portefólio
+                Voltar ao portfólio
             </a>
 
         </div>
@@ -59,7 +59,7 @@
     </main>
 
 
-    <!-- Ecrã de carregamento -->
+    <!-- Tela de carregamento -->
 
     <section id="carregamento-ar"
              class="ecra"
@@ -87,7 +87,7 @@
 
             </div>
 
-            <h2>A preparar a experiência</h2>
+            <h2>Preparando a experiência</h2>
 
             <div class="barra-carregamento"
                  role="progressbar"
@@ -101,7 +101,7 @@
             </div>
 
             <p id="texto-carregamento">
-                A carregar os recursos...
+                Carregando os recursos...
             </p>
 
         </div>
@@ -109,7 +109,7 @@
     </section>
 
 
-    <!-- Ecrã de erro -->
+    <!-- Tela de erro -->
 
     <section id="erro-ar" class="ecra" role="alert" hidden>
 
@@ -131,7 +131,7 @@
 
             <a class="regresso"
                href="../Base%20Portfolio/index.html#carta">
-                Voltar ao portefólio
+                Voltar ao portfólio
             </a>
 
         </div>
@@ -145,7 +145,7 @@
 
         <a class="voltar"
            href="../Base%20Portfolio/index.html#carta">
-            ← Voltar ao portefólio
+            ← Voltar ao portfólio
         </a>
 
         <div class="instrucoes">
@@ -153,7 +153,7 @@
             <h2>Experiência AR Digital</h2>
 
             <p id="estado" aria-live="polite">
-                Aponta a câmara para o selo dourado.
+                Aponte a câmera para o selo dourado.
             </p>
 
         </div>
@@ -169,11 +169,11 @@
                 aria-controls="camera-painel"
                 aria-expanded="false"
                 hidden>
-            Câmara
+            Câmera
         </button>
 
 
-        <!-- Configurações da câmara -->
+        <!-- Configurações da câmera -->
 
         <section id="camera-painel"
                  aria-labelledby="titulo-camera"
@@ -182,7 +182,7 @@
             <div class="camera-cabecalho">
 
                 <h2 id="titulo-camera">
-                    Configurações da câmara
+                    Configurações da câmera
                 </h2>
 
                 <button id="camera-fechar"
@@ -199,7 +199,7 @@
             <div class="camera-diagnostico">
 
                 <div>
-                    <span>Câmara</span>
+                    <span>Câmera</span>
                     <strong id="diag-camera">—</strong>
                 </div>
 
@@ -209,12 +209,12 @@
                 </div>
 
                 <div>
-                    <span>FPS da câmara</span>
+                    <span>FPS da câmera</span>
                     <strong id="diag-fps">—</strong>
                 </div>
 
                 <div>
-                    <span>Focagem</span>
+                    <span>Foco</span>
                     <strong id="diag-foco">—</strong>
                 </div>
 
@@ -236,20 +236,20 @@
             </div>
 
 
-            <!-- Seleção da câmara -->
+            <!-- Seleção da câmera -->
 
             <label for="camera-lista">
-                Selecionar câmara
+                Selecionar câmera
             </label>
 
             <select id="camera-lista"></select>
 
             <button id="camera-trocar" type="button">
-                Usar esta câmara
+                Usar esta câmera
             </button>
 
 
-            <!-- Focagem -->
+            <!-- Foco -->
 
             <button id="camera-foco" type="button">
                 Ativar foco contínuo
@@ -259,7 +259,7 @@
 
                 <input id="camera-toque" type="checkbox">
 
-                Focar ao tocar no ecrã
+                Ajustar o foco ao tocar na tela
 
             </label>
 
@@ -305,7 +305,7 @@
             </button>
 
             <p id="camera-mensagem" aria-live="polite">
-                A consultar as capacidades da câmara...
+                Verificando os recursos disponíveis na câmera...
             </p>
 
         </section>
@@ -346,7 +346,7 @@
         embedded>
 
 
-        <!-- Câmara -->
+        <!-- Câmera -->
 
         <a-camera
             position="0 0 0"
@@ -389,7 +389,7 @@
 
 
     <noscript>
-        Esta experiência necessita de JavaScript para funcionar.
+        Esta experiência precisa do JavaScript para funcionar.
     </noscript>
 
 </body>
