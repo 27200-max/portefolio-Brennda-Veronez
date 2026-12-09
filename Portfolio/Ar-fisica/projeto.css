@@ -1,9 +1,14 @@
 
 /* ==================================================
    BRENNDA VERONEZ
-   POSTAL ENCANTADO — AR FÍSICA
-   V19 — RESPONSIVIDADE FLUIDA
+   PORTFÓLIO DE REALIDADE AUMENTADA
+   V20 — RESPONSIVIDADE E LEGIBILIDADE
+
+   CSS AUTÔNOMO
+   Compatível com Postal Encantado
+   e Envelope de Segredos
 ================================================== */
+
 
 /* ==================================================
    TIPOGRAFIAS
@@ -11,7 +16,8 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-regular.ttf') format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-regular.ttf')
+         format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -19,7 +25,8 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-negrito.ttf') format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-negrito.ttf')
+         format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -27,7 +34,8 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-italico.ttf') format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-italico.ttf')
+         format('truetype');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
@@ -35,7 +43,8 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-leve.ttf') format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-leve.ttf')
+         format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
@@ -43,7 +52,8 @@
 
 @font-face {
     font-family: 'Chomsky';
-    src: url('../Base%20Portfolio/fontes/chomsky.otf') format('opentype');
+    src: url('../Base%20Portfolio/fontes/chomsky.otf')
+         format('opentype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -51,10 +61,11 @@
 
 
 /* ==================================================
-   VARIÁVEIS E DIMENSÕES FLUIDAS
+   VARIÁVEIS
 ================================================== */
 
 :root {
+
     --vinho: #510d17;
     --vinho-escuro: #350911;
     --vinho-claro: #752339;
@@ -86,6 +97,8 @@
     --espaco-interno: clamp(20px, 3vw, 48px);
     --espaco-colunas: clamp(20px, 3.5vw, 60px);
 
+    --tamanho-target: 440px;
+
     --sombra-papel: 0 7px 22px #24151540;
 
     --papel-borgonha:
@@ -102,6 +115,7 @@
 
     --fundo-trabalhos:
         url('../Base%20Portfolio/imagens/fundo-trabalhos.png');
+
 }
 
 
@@ -112,20 +126,29 @@
 *,
 *::before,
 *::after {
+
     box-sizing: border-box;
+
 }
 
 html {
+
     width: 100%;
+
     margin: 0;
     padding: 0;
 
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--altura-menu) + 18px);
+
+    scroll-padding-top:
+        calc(var(--altura-menu) + 18px);
+
 }
 
 body {
+
     width: 100%;
+
     min-height: 100vh;
 
     margin: 0;
@@ -138,7 +161,9 @@ body {
 
     font-family: var(--fonte-texto);
     font-size: clamp(.95rem, 1.05vw, 1.1rem);
+
     line-height: 1.75;
+
 }
 
 h1,
@@ -147,7 +172,9 @@ h3,
 h4,
 p,
 figure {
+
     margin: 0;
+
 }
 
 h1,
@@ -159,43 +186,60 @@ dd,
 dt,
 figcaption,
 a {
+
     overflow-wrap: anywhere;
+
 }
 
 p + p {
+
     margin-top: 14px;
+
 }
 
 img {
+
     display: block;
 
     max-width: 100%;
     height: auto;
+
 }
 
 video {
+
     display: block;
+
     max-width: 100%;
+
 }
 
 a {
+
     color: inherit;
+
 }
 
 button {
+
     font: inherit;
     cursor: pointer;
+
 }
 
 a:focus-visible,
 button:focus-visible {
+
     outline: 2px solid var(--dourado);
     outline-offset: 4px;
+
 }
 
 ::selection {
+
     background: var(--vinho);
     color: var(--papel);
+
 }
 
 
@@ -204,6 +248,7 @@ button:focus-visible {
 ================================================== */
 
 .menu-projeto {
+
     position: fixed;
 
     top: 0;
@@ -213,6 +258,7 @@ button:focus-visible {
     z-index: 1000;
 
     display: flex;
+
     align-items: center;
     justify-content: space-between;
 
@@ -227,39 +273,50 @@ button:focus-visible {
     color: var(--texto-claro);
 
     border-bottom: 1px solid #d6b47866;
+
     box-shadow: 0 4px 18px #00000055;
+
 }
 
 .assinatura {
+
     flex-shrink: 0;
 
     color: var(--texto-claro);
 
     font-family: var(--fonte-titulo);
     font-size: 2.2rem;
+
     line-height: 1;
 
     text-decoration: none;
+
 }
 
 .navegacao-projeto {
+
     display: flex;
+
     align-items: stretch;
 
     gap: clamp(15px, 3.5vw, 60px);
 
     height: 100%;
+
 }
 
 .menu-link,
 .menu-categoria {
+
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     gap: 9px;
 
     height: 100%;
+
     padding: 0;
 
     border: none;
@@ -268,6 +325,7 @@ button:focus-visible {
     color: var(--texto-claro);
 
     font-family: var(--fonte-texto);
+
     font-size: clamp(.85rem, 1.1vw, 1rem);
     font-weight: 400;
 
@@ -275,18 +333,30 @@ button:focus-visible {
     white-space: nowrap;
 
     transition: color .2s ease;
+
 }
 
 .menu-link:hover,
 .menu-categoria:hover,
 .menu-grupo.aberto > .menu-categoria {
+
     color: var(--dourado);
+
 }
 
 
-/* SETA DO MENU */
+/* SETA PADRONIZADA NAS DUAS EXPERIÊNCIAS */
 
 .menu-categoria > span {
+
+    display: none;
+
+}
+
+.menu-categoria::after {
+
+    content: "\2B9B";
+
     display: inline-flex;
 
     align-items: center;
@@ -306,23 +376,31 @@ button:focus-visible {
 
     font-size: 1.15rem;
     font-weight: 400;
+
     line-height: 1;
 
     transition:
         transform .25s ease,
         color .25s ease;
+
 }
 
-.menu-grupo.aberto > .menu-categoria > span {
+.menu-grupo.aberto > .menu-categoria::after {
+
     transform: rotate(180deg);
+
     color: var(--texto-claro);
+
 }
 
 .menu-grupo {
+
     position: relative;
 
     display: flex;
+
     align-items: stretch;
+
 }
 
 
@@ -331,12 +409,14 @@ button:focus-visible {
 ================================================== */
 
 .submenu {
+
     position: absolute;
 
     top: 100%;
     right: 0;
 
     display: none;
+
     flex-direction: column;
 
     width: max-content;
@@ -352,13 +432,17 @@ button:focus-visible {
     border-top: 2px solid var(--dourado);
 
     box-shadow: 0 10px 25px #00000055;
+
 }
 
 .menu-grupo.aberto > .submenu {
+
     display: flex;
+
 }
 
 .submenu a {
+
     display: block;
 
     padding: 13px 20px;
@@ -373,21 +457,28 @@ button:focus-visible {
     transition:
         background .2s ease,
         color .2s ease;
+
 }
 
 .submenu a + a {
+
     border-top: 1px solid #d6b47822;
+
 }
 
 .submenu a:hover,
 .submenu a:focus-visible {
+
     background: var(--papel);
     color: var(--vinho);
+
 }
 
 .menu-projeto a:focus-visible,
 .menu-projeto button:focus-visible {
+
     outline-offset: -3px;
+
 }
 
 
@@ -396,9 +487,11 @@ button:focus-visible {
 ================================================== */
 
 .menu-hamburguer {
+
     display: none;
 
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
@@ -411,9 +504,11 @@ button:focus-visible {
 
     background: transparent;
     border: none;
+
 }
 
 .menu-hamburguer > span {
+
     display: block;
 
     width: 25px;
@@ -424,18 +519,25 @@ button:focus-visible {
     transition:
         transform .25s ease,
         opacity .25s ease;
+
 }
 
 .menu-hamburguer.ativo > span:nth-child(1) {
+
     transform: translateY(8px) rotate(45deg);
+
 }
 
 .menu-hamburguer.ativo > span:nth-child(2) {
+
     opacity: 0;
+
 }
 
 .menu-hamburguer.ativo > span:nth-child(3) {
+
     transform: translateY(-8px) rotate(-45deg);
+
 }
 
 
@@ -444,6 +546,7 @@ button:focus-visible {
 ================================================== */
 
 .projeto-ar {
+
     position: relative;
 
     isolation: isolate;
@@ -453,9 +556,11 @@ button:focus-visible {
 
     margin: 0;
     padding: 0;
+
 }
 
 .grupo-pagina {
+
     position: relative;
 
     width: 100%;
@@ -467,14 +572,18 @@ button:focus-visible {
     background-position: center top;
     background-repeat: repeat-y;
     background-size: 100% auto;
+
 }
 
 .conteudo-grupo {
+
     width: 100%;
     min-width: 0;
+
     max-width: var(--largura-conteudo);
 
     margin: 0 auto;
+
 }
 
 
@@ -483,6 +592,7 @@ button:focus-visible {
 ================================================== */
 
 .grupo-experiencia {
+
     background-color: var(--preto);
 
     background-image:
@@ -491,9 +601,11 @@ button:focus-visible {
             #140d0d70
         ),
         var(--fundo-carta);
+
 }
 
 .grupo-desenvolvimento {
+
     background-color: var(--preto-profundo);
 
     background-image:
@@ -504,23 +616,29 @@ button:focus-visible {
         var(--fundo-trabalhos);
 
     color: var(--texto-claro);
+
 }
 
 .grupo-sobre {
+
     background-color: #e3d6b7;
+
     background-image: var(--fundo-galeria);
+
 }
 
 
 /* ==================================================
-   CABEÇALHOS E TÍTULOS GRÁFICOS
+   TÍTULOS GRÁFICOS
 ================================================== */
 
 .cabecalho-projeto,
 .abertura-grupo {
+
     position: relative;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -537,19 +655,24 @@ button:focus-visible {
     background: transparent;
 
     border: none;
+
     box-shadow: none;
 
     text-align: center;
+
 }
 
 .cabecalho-projeto::before,
 .cabecalho-projeto::after,
 .abertura-grupo::before,
 .abertura-grupo::after {
+
     content: none;
+
 }
 
 .titulo-imagem-principal {
+
     display: flex;
 
     align-items: center;
@@ -559,12 +682,15 @@ button:focus-visible {
 
     margin: 16px auto;
     padding: 0;
+
 }
 
 .titulo-imagem-principal img {
-    width: min(100%, 1050px);
 
-    max-height: 280px;
+    width: min(100%, 900px);
+
+    max-height: 320px;
+
     height: auto;
 
     margin: 0 auto;
@@ -572,46 +698,71 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
+
     border: none;
+
     filter: none;
+
+}
+
+
+/* TÍTULO DA AR FÍSICA */
+
+.ar-fisica .titulo-imagem-principal img {
+
+    width: min(100%, 1050px);
+
+    max-height: 280px;
+
 }
 
 .tipo-experiencia {
+
     display: block;
 
     color: var(--texto-claro);
 
     font-size: clamp(.8rem, 1.2vw, 1.1rem);
+
     font-weight: 700;
 
     letter-spacing: .16em;
     text-transform: uppercase;
 
     text-shadow: 0 2px 6px #000000;
+
 }
 
 .sobretitulo,
 .numero-secao {
+
     display: block;
 
     font-size: .8rem;
+
     font-weight: 700;
 
     letter-spacing: .13em;
     line-height: 1.5;
 
     text-transform: uppercase;
+
 }
 
 .sobretitulo {
+
     color: var(--dourado);
+
 }
 
 .numero-secao {
+
     color: var(--dourado-escuro);
+
 }
 
 .titulo-imagem-secao {
+
     display: flex;
 
     align-items: center;
@@ -620,9 +771,11 @@ button:focus-visible {
     width: 100%;
 
     margin: 15px auto;
+
 }
 
 .titulo-imagem-secao img {
+
     width: 100%;
 
     max-width: 1000px;
@@ -635,16 +788,22 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
+
     border: none;
+
 }
 
 .titulo-sobre img {
+
     max-width: 420px;
     max-height: 180px;
+
 }
 
 .grupo-sobre .sobretitulo {
+
     color: var(--vinho);
+
 }
 
 
@@ -653,6 +812,7 @@ button:focus-visible {
 ================================================== */
 
 .ornamento {
+
     display: flex;
 
     align-items: center;
@@ -666,10 +826,13 @@ button:focus-visible {
 
     color: var(--vinho);
     font-size: 1.25rem;
+
 }
 
 .ornamento span {
+
     flex: 1;
+
     height: 1px;
 
     background:
@@ -678,20 +841,25 @@ button:focus-visible {
             transparent,
             currentColor
         );
+
 }
 
 .ornamento span:last-child {
+
     background:
         linear-gradient(
             90deg,
             currentColor,
             transparent
         );
+
 }
 
 .cabecalho-projeto .ornamento,
 .grupo-desenvolvimento .ornamento {
+
     color: var(--dourado);
+
 }
 
 
@@ -700,6 +868,7 @@ button:focus-visible {
 ================================================== */
 
 .secao-projeto {
+
     position: relative;
 
     width: 100%;
@@ -708,12 +877,14 @@ button:focus-visible {
     margin: 0 auto var(--espaco-secao);
 
     padding: clamp(10px, 1.8vw, 26px) 0;
+
 }
 
 .titulo-secao,
 .apresentacao,
 .cartao-marcador,
 .rodape-projeto {
+
     position: relative;
 
     min-width: 0;
@@ -731,12 +902,14 @@ button:focus-visible {
     border: 1px solid var(--borda-papel);
 
     box-shadow: var(--sombra-papel);
+
 }
 
 .titulo-secao::before,
 .apresentacao::before,
 .cartao-marcador::before,
 .rodape-projeto::before {
+
     content: '';
 
     position: absolute;
@@ -745,35 +918,42 @@ button:focus-visible {
     border: 1px solid #ad875755;
 
     pointer-events: none;
+
 }
 
 .titulo-secao {
+
     width: 100%;
 
     padding: var(--espaco-interno);
 
     margin-bottom: 25px;
+
 }
 
 .titulo-secao h2,
 .texto-apresentacao h2,
 .texto-marcador h2 {
+
     margin: 10px 0 18px;
 
     color: var(--vinho);
 
     font-family: var(--fonte-texto);
+
     font-size: clamp(1.65rem, 2.8vw, 3rem);
 
     font-weight: 700;
     font-style: italic;
 
     line-height: 1.3;
+
 }
 
 .titulo-secao h2::after,
 .texto-apresentacao h2::after,
 .texto-marcador h2::after {
+
     content: '';
 
     display: block;
@@ -784,13 +964,17 @@ button:focus-visible {
     margin-top: 16px;
 
     background: var(--borda-papel);
+
 }
 
 .titulo-secao p,
 .texto-apresentacao p,
 .texto-marcador p {
+
     font-size: clamp(.95rem, 1.05vw, 1rem);
+
     line-height: 1.75;
+
 }
 
 
@@ -799,6 +983,7 @@ button:focus-visible {
 ================================================== */
 
 .apresentacao {
+
     display: grid;
 
     grid-template-columns:
@@ -810,9 +995,11 @@ button:focus-visible {
     gap: var(--espaco-colunas);
 
     padding: var(--espaco-interno);
+
 }
 
 .visual-marcador {
+
     display: flex;
 
     align-items: center;
@@ -820,10 +1007,13 @@ button:focus-visible {
 
     width: 100%;
     min-width: 0;
+
 }
 
 .visual-marcador img {
+
     width: min(100%, 370px);
+
     max-height: 420px;
 
     height: auto;
@@ -831,23 +1021,32 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
+
     border: none;
+
 }
 
 .visual-cartao img {
+
     width: min(100%, 650px);
 
     max-height: none;
+
     height: auto;
+
 }
 
 .texto-apresentacao {
+
     width: 100%;
     min-width: 0;
+
 }
 
 .texto-apresentacao p {
+
     margin-bottom: 14px;
+
 }
 
 
@@ -856,6 +1055,7 @@ button:focus-visible {
 ================================================== */
 
 .composicao-lateral {
+
     display: grid;
 
     grid-template-columns:
@@ -865,22 +1065,30 @@ button:focus-visible {
     align-items: center;
 
     gap: var(--espaco-colunas);
+
 }
 
 .composicao-lateral > .titulo-secao {
+
     display: flex;
+
     flex-direction: column;
+
     justify-content: center;
 
     align-self: stretch;
 
     min-width: 0;
+
     margin: 0;
+
 }
 
 .video-alternativo {
+
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
+
 }
 
 
@@ -890,6 +1098,7 @@ button:focus-visible {
 
 .botao-principal,
 .botao-secundario {
+
     display: inline-flex;
 
     align-items: center;
@@ -909,6 +1118,7 @@ button:focus-visible {
 
     font-family: var(--fonte-texto);
     font-size: .95rem;
+
     font-weight: 700;
 
     text-align: center;
@@ -918,9 +1128,11 @@ button:focus-visible {
         background .25s ease,
         color .25s ease,
         transform .25s ease;
+
 }
 
 .botao-principal {
+
     margin-top: 10px;
 
     background:
@@ -933,27 +1145,37 @@ button:focus-visible {
     color: var(--texto-claro);
 
     box-shadow: 0 6px 15px #23050c33;
+
 }
 
 .botao-principal:hover {
+
     background: var(--dourado);
+
     color: var(--vinho-escuro);
 
     transform: translateY(-2px);
+
 }
 
 .botao-secundario {
+
     background: var(--papel-claro);
 
     color: var(--vinho);
+
     border-color: var(--vinho);
+
 }
 
 .botao-secundario:hover {
+
     background: var(--vinho);
+
     color: var(--texto-claro);
 
     transform: translateY(-2px);
+
 }
 
 
@@ -962,9 +1184,11 @@ button:focus-visible {
 ================================================== */
 
 .espaco-video {
+
     position: relative;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -1001,9 +1225,11 @@ button:focus-visible {
     text-align: center;
 
     box-shadow: var(--sombra-papel);
+
 }
 
 .espaco-video::before {
+
     content: '';
 
     position: absolute;
@@ -1012,13 +1238,17 @@ button:focus-visible {
     border: 1px solid #d6b47855;
 
     pointer-events: none;
+
 }
 
 .simbolo-video {
+
     display: grid;
+
     place-items: center;
 
     width: clamp(48px, 5vw, 65px);
+
     aspect-ratio: 1;
 
     color: var(--dourado);
@@ -1028,23 +1258,33 @@ button:focus-visible {
 
     font-family: Georgia, serif;
     font-size: 2rem;
+
     line-height: 1;
+
 }
 
 .espaco-video h3 {
+
     font-size: clamp(1.3rem, 2.5vw, 2.1rem);
 
     font-style: italic;
+
     font-weight: 700;
+
 }
 
 .espaco-video p {
+
     font-size: .95rem;
+
 }
 
 .espaco-video small {
+
     color: var(--dourado);
+
     font-size: .8rem;
+
 }
 
 
@@ -1053,6 +1293,7 @@ button:focus-visible {
 ================================================== */
 
 .passos-experiencia {
+
     display: grid;
 
     grid-template-columns:
@@ -1066,17 +1307,22 @@ button:focus-visible {
     padding: 0;
 
     list-style: none;
+
 }
 
 .passos-experiencia li {
+
     display: flex;
+
     flex-direction: column;
 
     min-width: 0;
+
 }
 
 .numero-passo,
 .numero-etapa {
+
     position: relative;
 
     display: flex;
@@ -1099,29 +1345,36 @@ button:focus-visible {
     color: var(--vinho);
 
     font-family: var(--fonte-titulo);
+
     font-size: clamp(2.2rem, 4vw, 3.8rem);
 
     font-weight: 400;
     line-height: 1;
 
     text-align: center;
+
     text-indent: .6em;
 
     filter: drop-shadow(0 5px 5px #00000033);
+
 }
 
 .numero-passo {
+
     max-width: 240px;
 
     margin: 0 auto;
+
 }
 
 .passos-experiencia h3 {
+
     margin: 10px 0 0;
 
     padding: 22px 24px 12px;
 
     background: var(--papel-claro);
+
     color: var(--vinho);
 
     border: 1px solid var(--borda-papel);
@@ -1130,13 +1383,17 @@ button:focus-visible {
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 
     font-weight: 700;
+
     line-height: 1.4;
+
 }
 
 .passos-experiencia p {
+
     flex: 1;
 
     margin: 0;
+
     padding: 0 24px 24px;
 
     background: var(--papel-claro);
@@ -1145,42 +1402,43 @@ button:focus-visible {
     border-top: none;
 
     font-size: .95rem;
+
     line-height: 1.75;
+
 }
 
 .nota-projeto {
+
     margin-top: 22px;
 
     padding: 20px 25px;
 
     background: var(--vinho);
+
     color: var(--texto-claro);
 
     border: 1px solid var(--dourado);
     border-left: 4px solid var(--dourado);
 
     font-size: .95rem;
+
     line-height: 1.75;
+
 }
 
 .nota-projeto strong {
+
     color: var(--dourado);
+
 }
 
 
 /* ==================================================
-   04 — CARTÃO FÍSICO
-
-   NOVA ORGANIZAÇÃO RESPONSIVA V19
-
-   - Altura determinada pelo conteúdo
-   - Colunas proporcionais
-   - Margens reduzidas
-   - Imagens de dimensões fluidas
-   - Sem alturas mínimas artificiais
+   04 — MARCADORES DAS EXPERIÊNCIAS
 ================================================== */
 
 .cartao-marcador {
+
     display: grid;
 
     grid-template-columns:
@@ -1200,29 +1458,95 @@ button:focus-visible {
     margin: 0;
 
     padding: clamp(22px, 3vw, 48px);
+
 }
 
+
+/* ==================================================
+   MARCADOR DA AR DIGITAL
+================================================== */
+
+.ar-digital .cartao-marcador {
+
+    grid-template-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.2fr);
+
+}
+
+.visual-target {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+.visual-target img {
+
+    display: block;
+
+    height: auto;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    border: none;
+
+    filter: none;
+
+}
+
+#target-digital {
+
+    display: block;
+
+    width: min(100%, var(--tamanho-target));
+
+    max-width: var(--tamanho-target);
+
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    border: none;
+
+    filter: none;
+
+}
+
+
+/* ==================================================
+   CARTÃO DA AR FÍSICA
+================================================== */
+
 .cartao-fisico {
+
     grid-template-columns:
         minmax(0, 1fr)
         minmax(0, 1.08fr);
 
     align-items: center;
+
 }
 
-
-/* ==================================================
-   FRENTE E VERSO
-
-   As duas imagens acompanham a largura
-   disponível na coluna.
-================================================== */
-
 .dupla-cartao {
+
     display: flex;
+
     flex-direction: column;
 
     justify-content: center;
+
     align-self: center;
 
     gap: clamp(14px, 1.8vw, 28px);
@@ -1237,45 +1561,42 @@ button:focus-visible {
 
     margin: 0 auto;
     padding: 0;
+
 }
 
 .face-cartao {
+
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
 
     width: 88%;
+
     max-width: 560px;
 
     min-width: 0;
 
     margin: 0;
     padding: 0;
+
 }
-
-
-/* FRENTE — ESQUERDA */
 
 .frente-cartao {
+
     align-self: flex-start;
+
 }
-
-
-/* VERSO — DIREITA */
 
 .verso-cartao {
+
     align-self: flex-end;
+
 }
 
-
-/* ==================================================
-   IMAGENS DO CARTÃO
-
-   Sem deformação nem dimensões rígidas.
-================================================== */
-
 .face-cartao img {
+
     display: block;
 
     width: 100%;
@@ -1290,15 +1611,15 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
+
     border: none;
 
-    filter:
-        drop-shadow(
-            0 5px 6px #38241c26
-        );
+    filter: drop-shadow(0 5px 6px #38241c26);
+
 }
 
 .face-cartao figcaption {
+
     width: 100%;
 
     margin: 8px 0 0;
@@ -1313,19 +1634,20 @@ button:focus-visible {
     font-weight: 700;
 
     letter-spacing: .04em;
+
     line-height: 1.4;
 
     text-align: center;
+
 }
 
 
 /* ==================================================
-   TEXTO DO CARTÃO
-
-   Espaçamentos verticais mais compactos.
+   TEXTO DOS MARCADORES
 ================================================== */
 
 .texto-marcador {
+
     width: 100%;
     min-width: 0;
 
@@ -1333,24 +1655,34 @@ button:focus-visible {
 
     margin: 0;
     padding: 0;
+
 }
 
 .texto-marcador h2 {
+
     margin-top: 9px;
     margin-bottom: 16px;
+
 }
 
 .texto-marcador p + p {
+
     margin-top: 12px;
+
 }
 
 .texto-marcador h4 {
+
     color: var(--vinho);
+
     font-size: 1rem;
+
 }
 
 .acoes-marcador {
+
     display: flex;
+
     flex-direction: column;
 
     align-items: flex-start;
@@ -1360,33 +1692,42 @@ button:focus-visible {
     width: 100%;
 
     margin-top: 18px;
+
 }
 
 .acoes-marcador .botao-principal,
 .acoes-marcador .botao-secundario {
+
     width: min(100%, 420px);
 
     min-height: 48px;
 
     margin: 0;
+
 }
 
 .acoes-cartao small {
+
     color: var(--dourado-escuro);
 
     font-size: .8rem;
+
     line-height: 1.5;
+
 }
 
 .texto-marcador .aviso-marcador {
+
     margin-top: 16px;
 
     color: var(--vinho);
 
     font-weight: 700;
+
     font-size: .9rem;
 
     line-height: 1.7;
+
 }
 
 
@@ -1395,36 +1736,47 @@ button:focus-visible {
 ================================================== */
 
 .arquivos-complementares {
+
     margin-top: 20px;
     padding-top: 16px;
 
     border-top: 1px solid #ad875766;
+
 }
 
 .arquivos-complementares h4 {
+
     margin-bottom: 7px;
+
 }
 
 .arquivos-complementares p {
+
     font-size: .9rem;
+
 }
 
 .links-download {
+
     display: flex;
+
     flex-wrap: wrap;
 
     gap: 10px 20px;
 
     margin-top: 12px;
+
 }
 
 .links-download a {
+
     color: var(--vinho);
 
     font-size: .9rem;
 
     text-decoration: underline;
     text-underline-offset: 4px;
+
 }
 
 
@@ -1433,7 +1785,9 @@ button:focus-visible {
 ================================================== */
 
 .moldura-video {
+
     display: flex;
+
     flex-direction: column;
 
     width: 100%;
@@ -1442,6 +1796,7 @@ button:focus-visible {
     height: auto;
 
     margin: 0;
+
     padding: clamp(6px, 1vw, 12px);
 
     background: var(--preto);
@@ -1449,10 +1804,12 @@ button:focus-visible {
     border: 1px solid var(--borda-papel);
 
     box-shadow: var(--sombra-papel);
+
 }
 
 .video-projeto,
 .video-processo {
+
     display: block;
 
     width: 100%;
@@ -1465,27 +1822,49 @@ button:focus-visible {
     object-fit: contain;
 
     background: #080606;
+
     border: none;
+
 }
 
 .video-cartao {
+
     width: 100%;
+
     height: auto;
 
     max-height: 600px;
 
     object-fit: contain;
+
+}
+
+.video-envelope {
+
+    width: auto;
+
+    max-width: 100%;
+
+    max-height: 530px;
+
+    height: auto;
+
+    object-fit: contain;
+
 }
 
 .legenda-video {
+
     padding: 14px 10px 7px;
 
     color: var(--texto-claro);
 
     font-size: .85rem;
+
     line-height: 1.5;
 
     text-align: center;
+
 }
 
 
@@ -1494,54 +1873,73 @@ button:focus-visible {
 ================================================== */
 
 .grupo-desenvolvimento .titulo-processo {
+
     margin-bottom: 28px;
 
     padding: 18px 0;
 
     background: transparent;
+
     color: var(--texto-claro);
 
     border: none;
+
     box-shadow: none;
+
 }
 
 .grupo-desenvolvimento .titulo-processo::before {
+
     content: none;
+
 }
 
 .grupo-desenvolvimento .titulo-processo h2 {
+
     color: var(--texto-claro);
+
 }
 
 .grupo-desenvolvimento .numero-secao {
+
     color: var(--dourado);
+
 }
 
 .grupo-desenvolvimento .titulo-processo p {
+
     max-width: 110ch;
+
     color: var(--texto-claro);
+
 }
 
 .linha-processo {
+
     display: flex;
+
     flex-direction: column;
 
     gap: clamp(25px, 3.5vw, 55px);
 
     width: 100%;
+
 }
 
 .etapa-processo {
+
     width: 100%;
     min-width: 0;
+
 }
 
 
 /* ==================================================
-   PROCESSO CRIATIVO — COMPOSIÇÃO HORIZONTAL
+   PROCESSO CRIATIVO
 ================================================== */
 
 .corpo-etapa {
+
     display: grid;
 
     grid-template-columns:
@@ -1564,26 +1962,35 @@ button:focus-visible {
     border: 1px solid #ad875744;
 
     box-shadow: 0 8px 25px #00000033;
+
 }
 
 .etapa-invertida .corpo-etapa {
+
     grid-template-columns:
         minmax(0, 1.1fr)
         minmax(0, .9fr);
+
 }
 
 .etapa-invertida .texto-etapa {
+
     grid-column: 2;
     grid-row: 1;
+
 }
 
 .etapa-invertida .galeria-processo {
+
     grid-column: 1;
     grid-row: 1;
+
 }
 
 .texto-etapa {
+
     display: flex;
+
     flex-direction: column;
 
     align-items: flex-start;
@@ -1592,9 +1999,11 @@ button:focus-visible {
     min-width: 0;
 
     color: var(--texto-claro);
+
 }
 
 .numero-etapa {
+
     width: min(100%, 170px);
 
     flex-shrink: 0;
@@ -1602,9 +2011,11 @@ button:focus-visible {
     margin: 0 0 12px;
 
     font-size: 2.6rem;
+
 }
 
 .categoria-etapa {
+
     display: block;
 
     margin-bottom: 8px;
@@ -1612,31 +2023,40 @@ button:focus-visible {
     color: var(--dourado);
 
     font-size: .8rem;
+
     font-weight: 700;
 
     text-transform: uppercase;
+
     letter-spacing: .14em;
+
 }
 
 .texto-etapa h3 {
+
     margin-bottom: 17px;
 
     color: var(--texto-claro);
 
     font-family: var(--fonte-texto);
+
     font-size: clamp(1.5rem, 2.6vw, 2.7rem);
 
     font-style: italic;
     font-weight: 700;
 
     line-height: 1.3;
+
 }
 
 .texto-etapa p {
+
     color: var(--texto-claro);
 
     font-size: clamp(.95rem, 1.05vw, 1rem);
+
     line-height: 1.75;
+
 }
 
 
@@ -1645,6 +2065,7 @@ button:focus-visible {
 ================================================== */
 
 .galeria-processo {
+
     display: grid;
 
     grid-template-columns: minmax(0, 1fr);
@@ -1653,9 +2074,11 @@ button:focus-visible {
 
     width: 100%;
     min-width: 0;
+
 }
 
 .registro-processo {
+
     position: relative;
 
     width: 100%;
@@ -1669,9 +2092,11 @@ button:focus-visible {
     border: 1px solid #ad875766;
 
     box-shadow: 0 8px 20px #00000044;
+
 }
 
 .imagem-ampliavel {
+
     position: relative;
 
     display: block;
@@ -1683,24 +2108,31 @@ button:focus-visible {
     background: #100d0d;
 
     text-decoration: none;
+
 }
 
 .imagem-ampliavel img {
+
     display: block;
 
     width: 100%;
+
     height: auto;
 
     object-fit: contain;
 
     transition: transform .3s ease;
+
 }
 
 .imagem-ampliavel:hover img {
+
     transform: scale(1.015);
+
 }
 
 .ampliar-imagem {
+
     position: absolute;
 
     right: 10px;
@@ -1709,17 +2141,22 @@ button:focus-visible {
     padding: 8px 14px;
 
     background: #350911ed;
+
     color: var(--texto-claro);
 
     border: 1px solid var(--dourado);
     border-radius: 30px;
 
     font-size: .75rem;
+
     line-height: 1.5;
+
 }
 
 .registro-processo figcaption {
+
     display: flex;
+
     flex-direction: column;
 
     gap: 5px;
@@ -1729,18 +2166,25 @@ button:focus-visible {
     color: var(--texto-claro);
 
     text-align: center;
+
 }
 
 .registro-processo figcaption strong {
+
     color: var(--dourado);
+
     font-size: 1rem;
+
 }
 
 .registro-processo figcaption span {
+
     color: var(--texto-claro);
 
     font-size: .85rem;
+
     line-height: 1.6;
+
 }
 
 
@@ -1749,7 +2193,9 @@ button:focus-visible {
 ================================================== */
 
 .espaco-registro {
+
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -1766,34 +2212,47 @@ button:focus-visible {
     padding: 22px;
 
     background: var(--preto-claro);
+
     color: var(--texto-claro);
 
     border: 1px dashed #ad875788;
 
     text-align: center;
+
 }
 
 .espaco-registro > span {
+
     color: var(--dourado);
 
     font-family: Georgia, serif;
+
     font-size: 3rem;
+
     line-height: 1;
+
 }
 
 .espaco-registro h4 {
+
     color: var(--texto-claro);
 
     font-size: 1.2rem;
+
     font-style: italic;
+
 }
 
 .espaco-registro p {
+
     color: var(--texto-claro);
+
     font-size: .9rem;
+
 }
 
 .nota-processo {
+
     width: 100%;
 
     margin-top: 20px;
@@ -1803,22 +2262,29 @@ button:focus-visible {
     background: #302525;
 
     border-left: 3px solid var(--dourado);
+
 }
 
 .nota-processo strong {
+
     display: block;
 
     margin-bottom: 7px;
 
     color: var(--dourado);
+
 }
 
 .nota-processo p {
+
     font-size: .9rem;
+
 }
 
 .texto-pendente {
+
     font-style: italic;
+
 }
 
 
@@ -1827,19 +2293,23 @@ button:focus-visible {
 ================================================== */
 
 .ficha-tecnica {
+
     width: 100%;
 
     padding: var(--espaco-interno);
 
     background: #1d1818ed;
+
     color: var(--texto-claro);
 
     border: 1px solid #ad875766;
 
     box-shadow: 0 8px 25px #00000033;
+
 }
 
 .ficha-tecnica dl {
+
     display: grid;
 
     grid-template-columns:
@@ -1848,10 +2318,13 @@ button:focus-visible {
     column-gap: var(--espaco-colunas);
 
     margin: 0;
+
 }
 
 .ficha-tecnica dl > div {
+
     display: flex;
+
     flex-direction: column;
 
     justify-content: flex-start;
@@ -1863,18 +2336,23 @@ button:focus-visible {
     padding: 17px 0;
 
     border-bottom: 1px solid #ad875733;
+
 }
 
 .ficha-tecnica dt {
+
     color: var(--dourado);
 
     font-weight: 700;
+
     font-size: 1rem;
 
     line-height: 1.5;
+
 }
 
 .ficha-tecnica dd {
+
     min-width: 0;
 
     margin: 0;
@@ -1882,40 +2360,76 @@ button:focus-visible {
     color: var(--texto-claro);
 
     font-size: .95rem;
+
     line-height: 1.7;
 
     overflow-wrap: anywhere;
+
 }
 
 
 /* ==================================================
    08 — REFLEXÃO
-   09 — CRÉDITOS
+   09 — CRÉDITOS E REFERÊNCIAS
+
+   NOVA ZONA DE SEGURANÇA DO PAPEL — V20
+
+   O conteúdo determina a altura da caixa.
+
+   As margens percentuais mantêm o texto
+   afastado das extremidades laterais.
+
+   As margens verticais são proporcionais
+   ao tamanho da caixa de papel.
+
+   O texto nunca utiliza altura fixa,
+   corte ou redução automática de fonte.
 ================================================== */
 
 .cartao-reflexao {
+
     position: relative;
 
     isolation: isolate;
 
+    container-type: inline-size;
+
     width: 100%;
     min-width: 0;
 
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    margin: 0;
+
+    /* ZONA INTERIOR DE SEGURANÇA */
+
     padding:
-        clamp(42px, 5vw, 90px)
-        clamp(32px, 6vw, 110px);
+        max(100px, 10%)
+        12%
+        max(110px, 11%);
 
     background: transparent;
-    color: var(--texto-claro);
+
+    color: #fff4df;
+
+    overflow: visible;
+
 }
 
+
+/* IMAGEM ORIGINAL DO PAPEL */
+
 .cartao-reflexao::before {
+
     content: '';
 
     position: absolute;
+
     inset: 0;
 
-    z-index: -1;
+    z-index: -2;
 
     background-image: var(--papel-borgonha);
 
@@ -1923,74 +2437,210 @@ button:focus-visible {
     background-repeat: no-repeat;
     background-size: 100% 100%;
 
-    filter: drop-shadow(0 8px 10px #38241c33);
+    filter:
+        drop-shadow(
+            0 8px 10px #38241c33
+        );
 
     pointer-events: none;
+
+}
+
+
+/* PROTEÇÃO DE CONTRASTE NA ZONA INTERIOR */
+
+.cartao-reflexao::after {
+
+    content: '';
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 9% 9%;
+
+    background: #510d17;
+
+    opacity: .14;
+
+    pointer-events: none;
+
+}
+
+
+/* TODO O CONTEÚDO PERMANECE ACIMA DO PAPEL */
+
+.cartao-reflexao > * {
+
+    position: relative;
+
+    z-index: 1;
+
+    min-width: 0;
+
+    max-width: 100%;
+
 }
 
 .cartao-reflexao h3 {
-    margin-bottom: 20px;
 
-    color: var(--dourado);
+    margin-bottom: 22px;
 
-    font-size: clamp(1.35rem, 2.4vw, 2.2rem);
+    color: #e8c789;
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(1.3rem, 2vw, 2rem);
 
     font-style: italic;
     font-weight: 700;
 
     line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 1px 3px #23050c66;
+
 }
 
 .cartao-reflexao p {
-    color: var(--texto-claro);
+
+    color: #fff4df;
 
     font-size: 1rem;
-    line-height: 1.8;
+
+    font-weight: 400;
+
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+
+    word-break: normal;
+
+    text-shadow: 0 1px 3px #23050c66;
+
+}
+
+.cartao-reflexao p + p {
+
+    margin-top: 18px;
+
 }
 
 .cartao-reflexao strong,
 .cartao-reflexao a {
-    color: var(--dourado);
+
+    color: #e8c789;
+
 }
 
 .cartao-reflexao a {
-    text-underline-offset: 4px;
+
+    text-decoration: underline;
+
+    text-underline-offset: 5px;
+
     overflow-wrap: anywhere;
+
 }
 
+.cartao-reflexao a:focus-visible {
+
+    outline-color: #fff4df;
+
+}
+
+
+/* ==================================================
+   REFLEXÃO
+
+   O papel ocupa toda a largura.
+   Evita uma coluna demasiado estreita.
+================================================== */
+
 #reflexao {
+
     display: grid;
 
-    grid-template-columns:
-        minmax(0, .65fr)
-        minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1fr);
 
-    align-items: center;
+    align-items: start;
 
-    gap: var(--espaco-colunas);
+    gap: 24px;
+
 }
 
 #reflexao > .titulo-secao {
+
     margin: 0;
+
 }
 
+#reflexao .cartao-reflexao {
+
+    padding:
+        max(95px, 9%)
+        12%
+        max(105px, 10%);
+
+}
+
+
+/* ==================================================
+   CRÉDITOS — DUAS COLUNAS
+
+   Espaçamento amplo entre os conteúdos.
+   Margens seguras em torno de todo o papel.
+================================================== */
+
 #creditos .cartao-reflexao {
+
     display: grid;
 
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
-    gap: 22px 40px;
+    align-items: start;
+
+    align-content: start;
+
+    gap:
+        clamp(24px, 3vw, 44px)
+        clamp(25px, 4vw, 65px);
+
+    padding:
+        max(105px, 10%)
+        12%
+        max(115px, 11%);
+
 }
 
 #creditos .cartao-reflexao p {
+
+    width: 100%;
+
+    min-width: 0;
+
     margin: 0;
+
+    padding: 0;
+
 }
 
 #creditos .cartao-reflexao strong {
+
     display: block;
 
-    margin-bottom: 6px;
+    margin-bottom: 9px;
+
+    color: #e8c789;
+
+    font-size: 1.05em;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
 }
 
 
@@ -1999,6 +2649,7 @@ button:focus-visible {
 ================================================== */
 
 .rodape-projeto {
+
     width: 100%;
 
     margin: 0 auto;
@@ -2006,28 +2657,35 @@ button:focus-visible {
     padding: var(--espaco-interno);
 
     text-align: center;
+
 }
 
 .rodape-projeto h2 {
+
     color: var(--vinho);
 
     font-family: var(--fonte-titulo);
+
     font-size: clamp(1.8rem, 3.5vw, 3.5rem);
 
     font-weight: 400;
 
     line-height: 1.3;
+
 }
 
 .texto-rodape {
+
     max-width: 80ch;
 
     margin: 15px auto 22px;
 
     font-size: 1rem;
+
 }
 
 .navegacao-final {
+
     display: flex;
 
     align-items: center;
@@ -2036,42 +2694,54 @@ button:focus-visible {
     flex-wrap: wrap;
 
     gap: 14px;
+
 }
 
 .navegacao-final .botao-principal {
+
     margin: 0;
+
 }
 
 .assinatura-final {
+
     margin-top: 25px;
 
     color: var(--vinho);
 
     font-size: .85rem;
+
     letter-spacing: .04em;
+
 }
 
 
 /* ==================================================
-   RESPONSIVIDADE
-
-   COMPUTADORES DE GRANDE DIMENSÃO
+   RESPONSIVIDADE — TELAS GRANDES
 ================================================== */
 
 @media (min-width: 1600px) {
 
     .dupla-cartao {
+
         max-width: 680px;
+
     }
 
     .face-cartao {
+
         width: 88%;
+
         max-width: 560px;
+
     }
 
     .cartao-marcador {
+
         gap: 55px;
+
     }
+
 }
 
 
@@ -2082,144 +2752,229 @@ button:focus-visible {
 @media (max-width: 1200px) {
 
     :root {
+
         --espaco-interno: clamp(22px, 3vw, 35px);
+
         --espaco-colunas: clamp(20px, 3vw, 35px);
+
     }
 
     .face-cartao {
+
         width: 90%;
+
     }
 
     .dupla-cartao {
+
         gap: 18px;
+
     }
 
     .cartao-marcador {
+
         padding: var(--espaco-interno);
+
     }
 
     .texto-marcador p {
+
         font-size: .95rem;
+
     }
 
     .texto-etapa h3 {
-        font-size: 1.8rem;
-    }
 
-    #reflexao {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
+        font-size: 1.8rem;
+
     }
 
     .passos-experiencia h3 {
+
         padding: 20px 18px 10px;
+
     }
 
     .passos-experiencia p {
+
         padding: 0 18px 22px;
+
     }
+
+    .cartao-reflexao,
+    #reflexao .cartao-reflexao,
+    #creditos .cartao-reflexao {
+
+        padding:
+            max(85px, 10%)
+            12%
+            max(95px, 11%);
+
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    :root {
+
+        --tamanho-target: 370px;
+
+    }
+
 }
 
 
 /* ==================================================
    TABLETS
-
-   A composição passa para uma coluna antes
-   de o conteúdo ficar demasiado apertado.
 ================================================== */
 
 @media (max-width: 900px) {
 
     .cartao-marcador,
-    .cartao-fisico {
+    .cartao-fisico,
+    .ar-digital .cartao-marcador {
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 24px;
 
         padding: clamp(20px, 4vw, 35px);
+
     }
 
     .dupla-cartao {
+
         width: 100%;
+
         max-width: 620px;
 
         gap: 18px;
 
         margin: 0 auto;
         padding: 0;
+
     }
 
     .face-cartao {
+
         width: 84%;
+
         max-width: 480px;
+
     }
 
     .texto-marcador {
+
         width: 100%;
+
         max-width: none;
 
         margin: 0;
         padding: 0;
+
     }
 
     .texto-marcador h2 {
+
         font-size: clamp(1.7rem, 4vw, 2.4rem);
+
     }
 
     .acoes-marcador {
+
         align-items: stretch;
+
     }
 
     .acoes-marcador .botao-principal,
     .acoes-marcador .botao-secundario {
+
         width: 100%;
+
         max-width: 100%;
+
     }
 
     .acoes-cartao small {
+
         text-align: center;
+
     }
 
     .corpo-etapa,
     .etapa-invertida .corpo-etapa {
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 25px;
+
     }
 
     .etapa-invertida .texto-etapa,
     .etapa-invertida .galeria-processo {
+
         grid-column: auto;
         grid-row: auto;
+
     }
+
+    /* PAPEL VERMELHO EM TABLETS */
+
+    .cartao-reflexao,
+    #reflexao .cartao-reflexao,
+    #creditos .cartao-reflexao {
+
+        padding:
+            max(80px, 11%)
+            12%
+            max(90px, 12%);
+
+    }
+
+    #creditos .cartao-reflexao {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 25px;
+
+    }
+
 }
 
 
 /* ==================================================
    MENU RESPONSIVO
-
-   Mantém o breakpoint do JavaScript V18.
 ================================================== */
 
 @media (max-width: 760px) {
 
     :root {
+
         --altura-menu: 58px;
+
     }
 
     .menu-projeto {
+
         padding: 0 18px;
+
     }
 
     .assinatura {
+
         font-size: 1.8rem;
+
     }
 
     .menu-hamburguer {
+
         display: flex;
+
     }
 
     .navegacao-projeto {
+
         position: absolute;
 
         top: 100%;
@@ -2229,6 +2984,7 @@ button:focus-visible {
         display: none;
 
         flex-direction: column;
+
         align-items: stretch;
 
         gap: 0;
@@ -2248,14 +3004,18 @@ button:focus-visible {
         border-bottom: 1px solid var(--dourado);
 
         box-shadow: 0 10px 20px #00000055;
+
     }
 
     .navegacao-projeto.menu-aberto {
+
         display: flex;
+
     }
 
     .menu-link,
     .menu-categoria {
+
         justify-content: space-between;
 
         width: 100%;
@@ -2266,21 +3026,29 @@ button:focus-visible {
         padding: 13px 10px;
 
         text-align: left;
+
         font-size: 1rem;
+
     }
 
-    .menu-categoria > span {
+    .menu-categoria::after {
+
         font-size: 1.2rem;
+
         margin-left: auto;
+
     }
 
     .menu-grupo {
+
         display: block;
 
         border-top: 1px solid #d6b47833;
+
     }
 
     .submenu {
+
         position: static;
 
         width: 100%;
@@ -2293,15 +3061,21 @@ button:focus-visible {
         background: transparent;
 
         border: none;
+
         border-left: 1px solid #d6b47866;
 
         box-shadow: none;
+
     }
 
     .submenu a {
+
         padding: 12px 16px;
+
         font-size: .9rem;
+
     }
+
 }
 
 
@@ -2312,25 +3086,39 @@ button:focus-visible {
 @media (max-width: 720px) {
 
     :root {
+
         --espaco-lateral: 12px;
+
         --espaco-interno: 22px;
+
         --espaco-secao: 18px;
+
         --espaco-colunas: 20px;
+
+        --tamanho-target: 320px;
+
     }
 
     body {
+
         font-size: .95rem;
+
         line-height: 1.7;
+
     }
 
     .grupo-pagina {
+
         padding: 20px var(--espaco-lateral) 25px;
+
     }
 
     .secao-projeto {
+
         margin-bottom: var(--espaco-secao);
 
         padding: 10px 0;
+
     }
 
 
@@ -2338,73 +3126,104 @@ button:focus-visible {
 
     .cabecalho-projeto,
     .abertura-grupo {
+
         margin-bottom: 15px;
 
         padding: 15px 3%;
+
     }
 
     .titulo-imagem-principal {
+
         margin: 12px auto;
+
     }
 
-    .titulo-imagem-principal img {
+    .titulo-imagem-principal img,
+    .ar-fisica .titulo-imagem-principal img {
+
         width: 100%;
+
         max-height: none;
+
     }
 
     .titulo-imagem-secao img {
+
         width: 100%;
+
         max-height: 150px;
+
     }
 
     .titulo-sobre img {
+
         width: min(75%, 300px);
+
     }
 
     .tipo-experiencia {
+
         font-size: .75rem;
+
         letter-spacing: .09em;
+
     }
 
     .ornamento {
+
         width: 80%;
+
         margin: 14px auto;
+
     }
 
 
     /* CAIXAS E TEXTOS */
 
     .titulo-secao {
+
         padding: 22px 20px;
+
         margin-bottom: 18px;
+
     }
 
     .titulo-secao::before,
     .apresentacao::before,
     .cartao-marcador::before,
     .rodape-projeto::before {
+
         inset: 5px;
+
     }
 
     .titulo-secao h2,
     .texto-apresentacao h2,
     .texto-marcador h2 {
+
         font-size: clamp(1.5rem, 5.5vw, 2.2rem);
 
         margin: 9px 0 15px;
 
         line-height: 1.3;
+
     }
 
     .titulo-secao p,
     .texto-apresentacao p,
     .texto-marcador p {
+
         font-size: .95rem;
+
         line-height: 1.7;
+
     }
 
     p + p {
+
         margin-top: 12px;
+
     }
 
 
@@ -2413,35 +3232,41 @@ button:focus-visible {
     .apresentacao,
     .cartao-marcador,
     .cartao-fisico,
+    .ar-digital .cartao-marcador,
     .composicao-lateral,
     .video-alternativo,
     #reflexao {
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 20px;
+
     }
 
     .apresentacao {
+
         padding: 22px 20px;
+
     }
 
     .visual-marcador img {
+
         width: min(100%, 260px);
+
     }
 
     .visual-cartao img {
+
         width: min(100%, 480px);
+
     }
 
 
-    /* ==================================================
-       CARTÃO FÍSICO NO CELULAR
-
-       Sem espaços verticais artificiais.
-    ================================================== */
+    /* MARCADORES */
 
     .cartao-marcador,
     .cartao-fisico {
+
         align-items: start;
 
         height: auto;
@@ -2450,9 +3275,11 @@ button:focus-visible {
         padding: 20px 16px;
 
         gap: 22px;
+
     }
 
     .dupla-cartao {
+
         align-self: start;
 
         justify-content: flex-start;
@@ -2467,9 +3294,11 @@ button:focus-visible {
 
         margin: 0 auto;
         padding: 0;
+
     }
 
     .face-cartao {
+
         width: 88%;
 
         max-width: 420px;
@@ -2479,57 +3308,77 @@ button:focus-visible {
 
         margin: 0;
         padding: 0;
+
     }
 
     .frente-cartao {
+
         align-self: flex-start;
+
     }
 
     .verso-cartao {
+
         align-self: flex-end;
+
     }
 
     .face-cartao img {
-        width: 100%;
-        height: auto;
 
+        width: 100%;
+
+        height: auto;
         max-height: none;
 
         margin: 0;
         padding: 0;
 
         object-fit: contain;
+
     }
 
     .face-cartao figcaption {
+
         margin-top: 6px;
 
         font-size: .7rem;
+
         letter-spacing: .02em;
+
         line-height: 1.4;
+
     }
 
     .texto-marcador {
-        width: 100%;
 
+        width: 100%;
         min-width: 0;
 
         margin: 0;
         padding: 0 3px;
+
     }
 
     .texto-marcador p + p {
+
         margin-top: 12px;
+
     }
 
     .texto-marcador .aviso-marcador {
+
         margin-top: 14px;
+
         font-size: .85rem;
+
     }
 
     .arquivos-complementares {
+
         margin-top: 18px;
+
         padding-top: 14px;
+
     }
 
 
@@ -2537,6 +3386,7 @@ button:focus-visible {
 
     .botao-principal,
     .botao-secundario {
+
         width: 100%;
 
         min-height: 46px;
@@ -2544,271 +3394,456 @@ button:focus-visible {
         padding: 13px 15px;
 
         font-size: .88rem;
+
     }
 
     .acoes-marcador {
+
         align-items: stretch;
 
         gap: 10px;
 
         margin-top: 18px;
+
     }
 
     .acoes-marcador .botao-principal,
     .acoes-marcador .botao-secundario {
+
         width: 100%;
+
     }
 
 
     /* DEMONSTRAÇÃO */
 
     .espaco-video {
+
         min-height: 200px;
 
         padding: 22px 15px;
+
     }
 
     .simbolo-video {
+
         width: 48px;
+
         font-size: 1.6rem;
+
     }
 
 
     /* INSTRUÇÕES */
 
     .passos-experiencia {
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 20px;
+
     }
 
     .numero-passo {
+
         width: min(100%, 210px);
 
         font-size: 2.7rem;
+
     }
 
     .passos-experiencia h3 {
+
         padding: 20px 20px 10px;
 
         font-size: 1.2rem;
+
     }
 
     .passos-experiencia p {
+
         padding: 0 20px 22px;
 
         font-size: .95rem;
+
     }
 
     .nota-projeto {
+
         padding: 18px;
+
         font-size: .9rem;
+
     }
 
 
     /* VÍDEOS */
 
     .moldura-video {
+
         width: 100%;
+
         padding: 7px;
+
     }
 
     .video-cartao {
+
         width: 100%;
 
         height: auto;
+
         max-height: none;
+
+    }
+
+    .video-envelope {
+
+        max-width: 100%;
+
+        max-height: 480px;
+
     }
 
 
     /* DESENVOLVIMENTO */
 
     .grupo-desenvolvimento .titulo-processo {
+
         padding: 12px 5px;
 
         margin-bottom: 20px;
+
     }
 
     .linha-processo {
+
         gap: 25px;
+
     }
 
     .corpo-etapa,
     .etapa-invertida .corpo-etapa {
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 20px;
 
         padding: 20px 16px;
+
     }
 
     .etapa-invertida .texto-etapa,
     .etapa-invertida .galeria-processo {
+
         grid-column: auto;
         grid-row: auto;
+
     }
 
     .numero-etapa {
+
         width: min(100%, 145px);
 
         font-size: 2.4rem;
+
     }
 
     .texto-etapa h3 {
+
         font-size: 1.6rem;
+
     }
 
     .texto-etapa p {
+
         font-size: .95rem;
+
         line-height: 1.7;
+
     }
 
     .galeria-processo {
+
         gap: 16px;
+
     }
 
     .registro-processo {
+
         padding: 6px;
+
     }
 
     .registro-processo figcaption {
+
         padding: 12px 7px 8px;
+
     }
 
     .registro-processo figcaption strong {
+
         font-size: .95rem;
+
     }
 
     .registro-processo figcaption span {
+
         font-size: .8rem;
+
     }
 
     .ampliar-imagem {
+
         right: 6px;
         bottom: 6px;
 
         padding: 5px 9px;
 
         font-size: .65rem;
+
     }
 
     .espaco-registro {
+
         min-height: 170px;
+
         padding: 18px;
+
     }
 
     .nota-processo {
+
         padding: 16px;
+
     }
 
 
     /* FICHA TÉCNICA */
 
     .ficha-tecnica {
+
         padding: 22px 19px;
+
     }
 
     .ficha-tecnica dl {
+
         grid-template-columns: minmax(0, 1fr);
+
     }
 
     .ficha-tecnica dl > div {
+
         padding: 13px 0;
+
     }
 
 
-    /* REFLEXÃO E CRÉDITOS */
+    /* ==================================================
+       PAPEL VERMELHO NO CELULAR
 
-    .cartao-reflexao {
-        padding: 45px 11%;
+       A imagem pode ficar muito alta quando
+       o conteúdo passa para uma coluna.
+
+       A zona central recebe um fundo de apoio
+       para impedir texto sobre áreas transparentes.
+    ================================================== */
+
+    .cartao-reflexao,
+    #reflexao .cartao-reflexao,
+    #creditos .cartao-reflexao {
+
+        width: 100%;
+
+        height: auto;
+
+        max-height: none;
+
+        padding:
+            85px
+            12%
+            95px;
+
+        overflow: visible;
+
+    }
+
+    .cartao-reflexao::before {
+
+        background-size: 100% 100%;
+
+    }
+
+    .cartao-reflexao::after {
+
+        inset: 55px 9% 60px;
+
+        background: #510d17;
+
+        opacity: .95;
+
+        border-radius: 4px;
+
+    }
+
+    .cartao-reflexao h3 {
+
+        font-size: 1.3rem;
+
+        line-height: 1.5;
+
+        margin-bottom: 20px;
+
     }
 
     .cartao-reflexao p {
-        font-size: .95rem;
-        line-height: 1.7;
+
+        font-size: 1rem;
+
+        line-height: 1.8;
+
     }
 
     #creditos .cartao-reflexao {
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 18px;
+        gap: 25px;
+
+    }
+
+    #creditos .cartao-reflexao strong {
+
+        font-size: 1.05rem;
+
+        line-height: 1.5;
+
+        margin-bottom: 7px;
+
     }
 
 
     /* RODAPÉ */
 
     .rodape-projeto {
+
         padding: 25px 20px;
+
     }
 
     .navegacao-final {
+
         flex-direction: column;
 
         gap: 10px;
+
     }
+
 }
 
 
 /* ==================================================
-   CELULARES PEQUENOS — ATÉ 380 PX
+   CELULARES PEQUENOS
 ================================================== */
 
 @media (max-width: 380px) {
 
     :root {
+
         --espaco-lateral: 8px;
+
+        --tamanho-target: 280px;
+
     }
 
     .menu-projeto {
+
         padding: 0 12px;
+
     }
 
     .sobretitulo,
     .numero-secao {
+
         font-size: .7rem;
+
     }
 
     .titulo-secao,
     .apresentacao,
     .ficha-tecnica {
+
         padding: 20px 16px;
+
     }
 
     .cartao-marcador,
     .cartao-fisico {
+
         padding: 16px 12px;
 
         gap: 18px;
+
     }
 
     .dupla-cartao {
+
         gap: 12px;
+
     }
 
     .face-cartao {
+
         width: 90%;
+
     }
 
     .face-cartao figcaption {
+
         font-size: .65rem;
+
     }
 
     .texto-marcador {
+
         padding: 0 3px;
+
     }
 
     .corpo-etapa {
+
         padding: 18px 13px;
+
     }
 
-    .cartao-reflexao {
-        padding: 40px 10%;
+
+    /* MARGENS SEGURAS DO PAPEL VERMELHO */
+
+    .cartao-reflexao,
+    #reflexao .cartao-reflexao,
+    #creditos .cartao-reflexao {
+
+        padding:
+            75px
+            12%
+            85px;
+
+    }
+
+    .cartao-reflexao::after {
+
+        inset: 48px 9% 50px;
+
     }
 
     .botao-principal,
     .botao-secundario {
+
         font-size: .82rem;
+
     }
+
 }
 
 
@@ -2820,17 +3855,26 @@ button:focus-visible {
 
     .cabecalho-projeto,
     .abertura-grupo {
+
         padding-top: 12px;
         padding-bottom: 12px;
+
     }
 
-    .titulo-imagem-principal img {
+    .titulo-imagem-principal img,
+    .ar-fisica .titulo-imagem-principal img {
+
         max-height: 45vh;
+
     }
 
     .navegacao-projeto.menu-aberto {
-        max-height: calc(100dvh - var(--altura-menu));
+
+        max-height:
+            calc(100dvh - var(--altura-menu));
+
     }
+
 }
 
 
@@ -2841,25 +3885,32 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
 
     html {
+
         scroll-behavior: auto;
+
     }
 
     *,
     *::before,
     *::after {
+
         animation: none !important;
+
         transition: none !important;
+
     }
 
     .botao-principal:hover,
     .botao-secundario:hover,
     .imagem-ampliavel:hover img {
+
         transform: none;
+
     }
+
 }
 
 
 /* ==================================================
-   FIM DO CSS
-   POSTAL ENCANTADO — V19
+   FIM DO CSS — V20
 ================================================== */
