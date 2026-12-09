@@ -1,8 +1,8 @@
 
 /* ==================================================
    BRENNDA VERONEZ
-   PROJETO AR
-   V17 - DARK VINTAGE EDITORIAL
+   ENVELOPE DE SEGREDOS - AR DIGITAL
+   V18 - DARK VINTAGE EDITORIAL
 ================================================== */
 
 
@@ -92,6 +92,12 @@
 
     --sombra-papel: 0 7px 22px #24151540;
 
+    /* Dimensão do marcador digital */
+
+    --tamanho-target: 440px;
+
+    /* Elementos gráficos originais */
+
     --papel-borgonha:
         url('../Base%20Portfolio/imagens/Papel%20Borgonha%20Rasgado%20e%20Amarrotado.png');
 
@@ -115,9 +121,7 @@
 ================================================== */
 
 * {
-
     box-sizing: border-box;
-
 }
 
 html {
@@ -137,7 +141,6 @@ html {
 body {
 
     width: 100%;
-
     min-height: 100vh;
 
     margin: 0;
@@ -180,15 +183,12 @@ img {
     display: block;
 
     max-width: 100%;
-
     height: auto;
 
 }
 
 a {
-
     color: inherit;
-
 }
 
 button {
@@ -324,21 +324,58 @@ button:focus-visible {
 
 }
 
+
+/* ==================================================
+   NOVA SETA DO MENU - V18
+
+   Substitui visualmente a seta antiga pelo símbolo ⮛.
+   Não necessita de alterações no HTML.
+================================================== */
+
 .menu-categoria > span {
 
-    color: var(--dourado);
-
-    font-family: Arial, sans-serif;
-
-    font-size: 1.1rem;
-
-    transition: transform .2s ease;
+    display: none;
 
 }
 
-.menu-grupo.aberto > .menu-categoria > span {
+.menu-categoria::after {
+
+    content: "\2B9B";
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-left: 2px;
+
+    color: var(--dourado);
+
+    font-family:
+        'Segoe UI Symbol',
+        'Noto Sans Symbols 2',
+        Arial,
+        sans-serif;
+
+    font-size: 1.15rem;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    transition:
+        transform .25s ease,
+        color .25s ease;
+
+}
+
+.menu-grupo.aberto > .menu-categoria::after {
 
     transform: rotate(180deg);
+
+    color: var(--texto-claro);
 
 }
 
@@ -371,7 +408,6 @@ button:focus-visible {
     width: max-content;
 
     min-width: 250px;
-
     max-width: 330px;
 
     padding: 10px 0;
@@ -547,8 +583,6 @@ button:focus-visible {
    FUNDOS DAS CATEGORIAS
 ================================================== */
 
-/* EXPERIÊNCIA - textura original */
-
 .grupo-experiencia {
 
     background-color: var(--preto);
@@ -561,9 +595,6 @@ button:focus-visible {
         var(--fundo-carta);
 
 }
-
-
-/* DESENVOLVIMENTO - fundo escuro */
 
 .grupo-desenvolvimento {
 
@@ -580,9 +611,6 @@ button:focus-visible {
 
 }
 
-
-/* SOBRE - textura da galeria */
-
 .grupo-sobre {
 
     background-color: #e3d6b7;
@@ -596,7 +624,6 @@ button:focus-visible {
    TÍTULOS PRINCIPAIS
 
    Sem papel vermelho.
-   Imagens diretamente sobre o fundo.
 ================================================== */
 
 .cabecalho-projeto,
@@ -639,7 +666,7 @@ button:focus-visible {
 }
 
 
-/* TÍTULO DA EXPERIÊNCIA */
+/* TÍTULO ENVELOPE DE SEGREDOS */
 
 .titulo-imagem-principal {
 
@@ -675,14 +702,6 @@ button:focus-visible {
     border: none;
 
     filter: none;
-
-}
-
-.ar-fisica .titulo-imagem-principal img {
-
-    width: min(100%, 1050px);
-
-    max-height: 280px;
 
 }
 
@@ -734,7 +753,7 @@ button:focus-visible {
 }
 
 
-/* TÍTULOS DAS CATEGORIAS */
+/* TÍTULOS DESENVOLVIMENTO E SOBRE */
 
 .titulo-imagem-secao {
 
@@ -958,9 +977,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   CONCEITO
-
-   Imagem e texto lado a lado.
+   01 - CONCEITO
 ================================================== */
 
 .apresentacao {
@@ -1008,16 +1025,6 @@ button:focus-visible {
 
 }
 
-.visual-cartao img {
-
-    width: min(100%, 650px);
-
-    max-height: none;
-
-    height: auto;
-
-}
-
 .texto-apresentacao {
 
     min-width: 0;
@@ -1033,8 +1040,6 @@ button:focus-visible {
 
 /* ==================================================
    COMPOSIÇÕES HORIZONTAIS
-
-   Demonstração e versão sem câmera.
 ================================================== */
 
 .composicao-lateral {
@@ -1166,7 +1171,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   DEMONSTRAÇÃO
+   02 - DEMONSTRAÇÃO
 ================================================== */
 
 .espaco-video {
@@ -1278,7 +1283,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   INSTRUÇÕES
+   03 - INSTRUÇÕES
 ================================================== */
 
 .passos-experiencia {
@@ -1429,9 +1434,9 @@ button:focus-visible {
 
 
 /* ==================================================
-   MARCADOR E CARTÃO FÍSICO
+   04 - MARCADOR DIGITAL
 
-   Tamanho reduzido no tópico 04.
+   SELO AUMENTADO NA V18
 ================================================== */
 
 .cartao-marcador {
@@ -1449,6 +1454,9 @@ button:focus-visible {
     padding: clamp(30px, 4vw, 65px);
 
 }
+
+
+/* COLUNA VISUAL DO SELO */
 
 .visual-target {
 
@@ -1480,38 +1488,32 @@ button:focus-visible {
 }
 
 
-/* SELO DA AR DIGITAL */
+/* DIMENSÃO DO SELO */
 
 #target-digital {
 
-    width: min(100%, 290px);
+    display: block;
 
-    max-width: 290px;
+    width: min(100%, var(--tamanho-target));
 
-    height: auto;
-
-}
-
-
-/* CARTÃO DA AR FÍSICA */
-
-.cartao-fisico {
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1.1fr);
-
-}
-
-.cartao-fisico .imagem-cartao-fisico {
-
-    width: min(100%, 430px);
-
-    max-width: 430px;
+    max-width: var(--tamanho-target);
 
     height: auto;
 
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    border: none;
+
+    filter: none;
+
 }
+
+
+/* TEXTO DO MARCADOR */
 
 .texto-marcador {
 
@@ -1552,14 +1554,6 @@ button:focus-visible {
 
 }
 
-.acoes-cartao small {
-
-    color: var(--dourado-escuro);
-
-    font-size: .8rem;
-
-}
-
 .aviso-marcador {
 
     margin-top: 20px;
@@ -1571,6 +1565,9 @@ button:focus-visible {
     font-size: .9rem;
 
 }
+
+
+/* ARQUIVOS COMPLEMENTARES */
 
 .arquivos-complementares {
 
@@ -1620,7 +1617,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   VÍDEOS
+   05 - EXPERIÊNCIA SEM CÂMERA
 ================================================== */
 
 .moldura-video {
@@ -1676,16 +1673,6 @@ button:focus-visible {
 
 }
 
-.video-cartao {
-
-    width: 100%;
-
-    height: auto;
-
-    max-height: 600px;
-
-}
-
 .legenda-video {
 
     padding: 16px 10px 8px;
@@ -1700,9 +1687,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   DESENVOLVIMENTO
-
-   Textos e imagens sobre fundo escuro.
+   06 - DESENVOLVIMENTO
 ================================================== */
 
 .grupo-desenvolvimento .titulo-processo {
@@ -2132,9 +2117,7 @@ button:focus-visible {
 
 
 /* ==================================================
-   FICHA TÉCNICA
-
-   Fundo escuro e duas colunas.
+   07 - FICHA TÉCNICA
 ================================================== */
 
 .ficha-tecnica {
@@ -2212,9 +2195,8 @@ button:focus-visible {
 
 
 /* ==================================================
-   REFLEXÃO E CRÉDITOS
-
-   Papel borgonha apenas nas caixas de texto.
+   08 - REFLEXÃO
+   09 - CRÉDITOS E REFERÊNCIAS
 ================================================== */
 
 .cartao-reflexao {
@@ -2301,7 +2283,7 @@ button:focus-visible {
 }
 
 
-/* REFLEXÃO COM DESCRIÇÃO LATERAL */
+/* REFLEXÃO LATERAL */
 
 #reflexao {
 
@@ -2425,10 +2407,16 @@ button:focus-visible {
 
 
 /* ==================================================
-   TABLETS
+   TABLETS E COMPUTADORES MENORES
 ================================================== */
 
 @media (max-width: 1100px) {
+
+    :root {
+
+        --tamanho-target: 370px;
+
+    }
 
     .grupo-pagina {
 
@@ -2483,18 +2471,6 @@ button:focus-visible {
     .texto-etapa h3 {
 
         font-size: 1.8rem;
-
-    }
-
-    #target-digital {
-
-        width: min(100%, 260px);
-
-    }
-
-    .cartao-fisico .imagem-cartao-fisico {
-
-        width: min(100%, 380px);
 
     }
 
@@ -2600,6 +2576,14 @@ button:focus-visible {
 
     }
 
+    .menu-categoria::after {
+
+        font-size: 1.2rem;
+
+        margin-left: auto;
+
+    }
+
     .menu-grupo {
 
         display: block;
@@ -2643,11 +2627,15 @@ button:focus-visible {
 
 /* ==================================================
    CELULARES
-
-   Imagem e texto passam para uma coluna.
 ================================================== */
 
 @media (max-width: 720px) {
+
+    :root {
+
+        --tamanho-target: 320px;
+
+    }
 
     .grupo-pagina {
 
@@ -2668,14 +2656,6 @@ button:focus-visible {
     }
 
     .titulo-imagem-principal img {
-
-        width: 100%;
-
-        max-height: none;
-
-    }
-
-    .ar-fisica .titulo-imagem-principal img {
 
         width: 100%;
 
@@ -2762,7 +2742,6 @@ button:focus-visible {
 
     .apresentacao,
     .cartao-marcador,
-    .cartao-fisico,
     .composicao-lateral,
     .video-alternativo,
     #reflexao {
@@ -2781,7 +2760,7 @@ button:focus-visible {
     }
 
 
-    /* IMAGENS DO CONCEITO */
+    /* IMAGEM DO CONCEITO */
 
     .visual-marcador img {
 
@@ -2789,24 +2768,16 @@ button:focus-visible {
 
     }
 
-    .visual-cartao img {
 
-        width: min(100%, 500px);
-
-    }
-
-
-    /* MARCADORES */
+    /* MARCADOR DIGITAL */
 
     #target-digital {
 
-        width: min(100%, 240px);
+        width: min(100%, var(--tamanho-target));
 
-    }
+        max-width: var(--tamanho-target);
 
-    .cartao-fisico .imagem-cartao-fisico {
-
-        width: min(100%, 360px);
+        height: auto;
 
     }
 
@@ -2916,12 +2887,6 @@ button:focus-visible {
         max-width: 100%;
 
         max-height: 480px;
-
-    }
-
-    .video-cartao {
-
-        max-height: none;
 
     }
 
@@ -3112,6 +3077,12 @@ button:focus-visible {
 
 @media (max-width: 360px) {
 
+    :root {
+
+        --tamanho-target: 280px;
+
+    }
+
     .grupo-pagina {
 
         padding-left: 8px;
@@ -3185,5 +3156,6 @@ button:focus-visible {
 
 
 /* ==================================================
-   FIM DO CSS - V17
+   FIM DO CSS
+   ENVELOPE DE SEGREDOS - V18
 ================================================== */
