@@ -4,14 +4,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     <meta name="description"
           content="Postal Encantado — experiência de realidade aumentada física desenvolvida por Brennda Veronez.">
 
     <title>Postal Encantado | Brennda Veronez</title>
 
-    <link rel="stylesheet" href="./projeto.css?v=17">
+    <link rel="stylesheet" href="./projeto.css?v=18">
 </head>
 
 <body>
@@ -56,7 +58,7 @@
                         aria-controls="submenu-experiencia">
 
                     Experiência
-                    <span aria-hidden="true">⌄</span>
+                    <span aria-hidden="true">⮛</span>
 
                 </button>
 
@@ -80,7 +82,7 @@
                         aria-controls="submenu-desenvolvimento">
 
                     Desenvolvimento
-                    <span aria-hidden="true">⌄</span>
+                    <span aria-hidden="true">⮛</span>
 
                 </button>
 
@@ -101,7 +103,7 @@
                         aria-controls="submenu-sobre">
 
                     Sobre
-                    <span aria-hidden="true">⌄</span>
+                    <span aria-hidden="true">⮛</span>
 
                 </button>
 
@@ -125,7 +127,6 @@
 
     <main class="projeto-ar ar-fisica">
 
-
         <!-- ==================================================
              EXPERIÊNCIA
         ================================================== -->
@@ -133,7 +134,6 @@
         <div class="grupo-pagina grupo-experiencia">
 
             <div class="conteudo-grupo">
-
 
                 <!-- TÍTULO PRINCIPAL -->
 
@@ -259,12 +259,14 @@
 
                         <p>Vídeo em preparação</p>
 
-                        <small>Duração prevista: 20 a 50 segundos</small>
+                        <small>
+                            Duração prevista: 20 a 50 segundos
+                        </small>
 
                     </div>
 
                     <!--
-                        Inserir posteriormente:
+                        Futuro vídeo:
                         documentacao do processo/
                         demonstracao-fisica.mp4
                     -->
@@ -331,7 +333,7 @@
                             <h3>Dê vida ao cartão</h3>
 
                             <p>
-                                Posicione o cartão impresso
+                                Posicione o verso do cartão impresso
                                 diante da webcam, mantendo
                                 o selo floral visível.
                                 Aguarde o reconhecimento da
@@ -357,22 +359,53 @@
                 </section>
 
 
-                <!-- 04 - CARTÃO FÍSICO -->
+                <!-- ==================================================
+                     04 - CARTÃO FÍSICO
+                     FRENTE E VERSO
+                ================================================== -->
 
                 <section class="secao-projeto"
                          id="marcador-fisico">
 
                     <div class="cartao-marcador cartao-fisico">
 
-                        <div class="visual-target visual-cartao">
 
-                            <img
-                                class="imagem-cartao-fisico"
-                                src="./documentacao%20do%20processo/Cart%C3%A3o%20Vintage%20Brennda%20Veronez.png"
-                                alt="Apresentação visual do cartão"
-                                draggable="false">
+                        <!-- COMPOSIÇÃO VISUAL DAS DUAS FACES -->
+
+                        <div class="dupla-cartao">
+
+                            <figure class="face-cartao frente-cartao">
+
+                                <img
+                                    src="./documentacao%20do%20processo/Cartão Vintage Brennda Veronez.png"
+                                    alt="Frente do cartão de Brennda Veronez"
+                                    loading="lazy"
+                                    draggable="false">
+
+                                <figcaption>
+                                    Frente do cartão
+                                </figcaption>
+
+                            </figure>
+
+                            <figure class="face-cartao verso-cartao">
+
+                                <img
+                                    src="./documentacao%20do%20processo/cartao-verso.png"
+                                    alt="Verso do cartão com o selo floral que ativa a realidade aumentada"
+                                    loading="lazy"
+                                    draggable="false">
+
+                                <figcaption>
+                                    Verso do cartão · Marcador AR
+                                </figcaption>
+
+                            </figure>
 
                         </div>
+
+
+                        <!-- TEXTO E DOWNLOADS -->
 
                         <div class="texto-marcador">
 
@@ -392,24 +425,33 @@
                             </p>
 
                             <p>
+                                A frente do cartão apresenta
+                                a identidade visual do projeto,
+                                enquanto o verso contém o selo
+                                floral que funciona como marcador
+                                da experiência de realidade aumentada.
+                            </p>
+
+                            <p>
                                 Baixe o cartão original em formato
                                 PDF e imprima-o, preservando
                                 suas proporções.
                             </p>
 
                             <p>
-                                Utilize o selo floral presente
-                                no material de impressão como
-                                marcador de reconhecimento
-                                da experiência.
+                                Posicione o verso do cartão
+                                diante da webcam do computador,
+                                mantendo o selo floral completamente
+                                visível.
                             </p>
 
                             <p class="aviso-marcador">
 
-                                A imagem apresentada ao lado
-                                representa a identidade visual
-                                do cartão. Para realizar a experiência,
+                                Para realizar a experiência física,
                                 utilize o material disponível no PDF.
+                                O selo localizado no verso do cartão
+                                é o elemento responsável por ativar
+                                a animação.
 
                             </p>
 
@@ -518,9 +560,7 @@
                         </video>
 
                         <figcaption class="legenda-video">
-
                             Animação original do cartão físico.
-
                         </figcaption>
 
                     </figure>
@@ -594,7 +634,7 @@
                     <div class="linha-processo">
 
 
-                        <!-- ETAPA 01 -->
+                        <!-- ETAPA 01 - STORYBOARD -->
 
                         <article class="etapa-processo"
                                  id="processo-storyboard">
@@ -677,7 +717,7 @@
                         </article>
 
 
-                        <!-- ETAPA 02 -->
+                        <!-- ETAPA 02 - DESENVOLVIMENTO GRÁFICO -->
 
                         <article class="etapa-processo etapa-invertida"
                                  id="processo-grafico">
@@ -747,7 +787,7 @@
                         </article>
 
 
-                        <!-- ETAPA 03 -->
+                        <!-- ETAPA 03 - INTEGRAÇÃO E TESTES -->
 
                         <article class="etapa-processo"
                                  id="processo-integracao">
@@ -1154,6 +1194,12 @@
                         </p>
 
                         <p>
+                            <strong>Frente e verso do cartão:</strong>
+                            Imagens extraídas do arquivo PDF original
+                            do projeto, com remoção do fundo exterior.
+                        </p>
+
+                        <p>
                             <strong>Trilha sonora e efeitos sonoros:</strong>
                             Autorias, fontes e licenças a completar.
                         </p>
@@ -1176,7 +1222,8 @@
 
                 <!-- RODAPÉ -->
 
-                <footer class="rodape-projeto">
+                <footer class="rodape-projeto"
+                        id="outra-experiencia">
 
                     <div class="ornamento" aria-hidden="true">
                         <span></span>✦<span></span>
@@ -1191,17 +1238,15 @@
 
                     <div class="navegacao-final">
 
-                        <a
-                            class="botao-secundario"
-                            href="../Base%20Portfolio/index.html#realidade-aumentada">
+                        <a class="botao-secundario"
+                           href="../Base%20Portfolio/index.html#realidade-aumentada">
 
                             ← Voltar ao portfólio
 
                         </a>
 
-                        <a
-                            class="botao-principal"
-                            href="../Ar-%20digital/projeto.html">
+                        <a class="botao-principal"
+                           href="../Ar-%20digital/projeto.html">
 
                             Conhecer Envelope de Segredos →
 
@@ -1222,7 +1267,9 @@
     </main>
 
 
-    <!-- FUNCIONAMENTO DO MENU -->
+    <!-- ==================================================
+         FUNCIONAMENTO DO MENU
+    ================================================== -->
 
     <script>
 
@@ -1231,9 +1278,15 @@
         (() => {
 
             const menu = document.getElementById("navegacao-projeto");
+
             const hamburguer = document.getElementById("menu-hamburguer");
-            const grupos = [...document.querySelectorAll(".menu-grupo")];
+
+            const grupos = [
+                ...document.querySelectorAll(".menu-grupo")
+            ];
+
             const mobile = window.matchMedia("(max-width: 760px)");
+
 
             function definirGrupo(grupo, aberto) {
 
@@ -1244,96 +1297,123 @@
 
             }
 
+
             function fecharGrupos(exceto = null) {
 
                 grupos.forEach(grupo => {
 
                     if (grupo !== exceto) {
+
                         definirGrupo(grupo, false);
+
                     }
 
                 });
 
             }
 
+
             function fecharMenu() {
 
                 menu.classList.remove("menu-aberto");
+
                 hamburguer.classList.remove("ativo");
 
                 hamburguer.setAttribute("aria-expanded", "false");
+
                 hamburguer.setAttribute("aria-label", "Abrir menu");
 
                 fecharGrupos();
 
             }
 
+
             hamburguer.addEventListener("click", () => {
 
-                const abrir = !menu.classList.contains("menu-aberto");
+                const abrir =
+                    !menu.classList.contains("menu-aberto");
 
                 if (!abrir) {
 
                     fecharMenu();
+
                     return;
 
                 }
 
                 menu.classList.add("menu-aberto");
+
                 hamburguer.classList.add("ativo");
 
                 hamburguer.setAttribute("aria-expanded", "true");
+
                 hamburguer.setAttribute("aria-label", "Fechar menu");
 
             });
 
+
             grupos.forEach(grupo => {
 
-                const botao = grupo.querySelector(".menu-categoria");
+                const botao =
+                    grupo.querySelector(".menu-categoria");
 
                 botao.addEventListener("click", evento => {
 
                     evento.stopPropagation();
 
-                    const abrir = !grupo.classList.contains("aberto");
+                    const abrir =
+                        !grupo.classList.contains("aberto");
 
                     fecharGrupos(grupo);
+
                     definirGrupo(grupo, abrir);
 
                 });
 
+
                 grupo.addEventListener("pointerenter", evento => {
 
-                    if (mobile.matches || evento.pointerType !== "mouse")
-                        return;
+                    if (
+                        mobile.matches ||
+                        evento.pointerType !== "mouse"
+                    ) return;
 
                     fecharGrupos(grupo);
+
                     definirGrupo(grupo, true);
 
                 });
 
+
                 grupo.addEventListener("pointerleave", evento => {
 
-                    if (mobile.matches || evento.pointerType !== "mouse")
-                        return;
+                    if (
+                        mobile.matches ||
+                        evento.pointerType !== "mouse"
+                    ) return;
 
-                    if (grupo.querySelector(".submenu")
-                        .contains(document.activeElement))
-                        return;
+                    if (
+                        grupo.querySelector(".submenu")
+                            .contains(document.activeElement)
+                    ) return;
 
                     definirGrupo(grupo, false);
 
                 });
 
+
                 grupo.addEventListener("focusout", evento => {
 
                     if (!grupo.contains(evento.relatedTarget)) {
+
                         definirGrupo(grupo, false);
+
                     }
 
                 });
 
             });
+
 
             menu.querySelectorAll("a").forEach(link => {
 
@@ -1341,13 +1421,17 @@
 
             });
 
+
             document.addEventListener("click", evento => {
 
                 if (!evento.target.closest(".menu-projeto")) {
+
                     fecharMenu();
+
                 }
 
             });
+
 
             document.addEventListener("keydown", evento => {
 
@@ -1357,8 +1441,10 @@
                         grupo.classList.contains("aberto")
                     );
 
-                    if (mobile.matches &&
-                        menu.classList.contains("menu-aberto")) {
+                    if (
+                        mobile.matches &&
+                        menu.classList.contains("menu-aberto")
+                    ) {
 
                         hamburguer.focus();
 
@@ -1373,6 +1459,7 @@
                 }
 
             });
+
 
             mobile.addEventListener("change", fecharMenu);
 

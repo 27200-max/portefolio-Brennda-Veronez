@@ -1,10 +1,9 @@
 
 /* ==================================================
    BRENNDA VERONEZ
-   PROJETO AR
-   V17 - DARK VINTAGE EDITORIAL
+   POSTAL ENCANTADO — AR FÍSICA
+   V19 — RESPONSIVIDADE FLUIDA
 ================================================== */
-
 
 /* ==================================================
    TIPOGRAFIAS
@@ -12,8 +11,7 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-regular.ttf')
-         format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -21,8 +19,7 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-negrito.ttf')
-         format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-negrito.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -30,8 +27,7 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-italico.ttf')
-         format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-italico.ttf') format('truetype');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
@@ -39,8 +35,7 @@
 
 @font-face {
     font-family: 'Maquina Elegante';
-    src: url('../Base%20Portfolio/fontes/maquina-elegante-leve.ttf')
-         format('truetype');
+    src: url('../Base%20Portfolio/fontes/maquina-elegante-leve.ttf') format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
@@ -48,8 +43,7 @@
 
 @font-face {
     font-family: 'Chomsky';
-    src: url('../Base%20Portfolio/fontes/chomsky.otf')
-         format('opentype');
+    src: url('../Base%20Portfolio/fontes/chomsky.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -57,11 +51,10 @@
 
 
 /* ==================================================
-   VARIÁVEIS
+   VARIÁVEIS E DIMENSÕES FLUIDAS
 ================================================== */
 
 :root {
-
     --vinho: #510d17;
     --vinho-escuro: #350911;
     --vinho-claro: #752339;
@@ -88,7 +81,10 @@
     --altura-menu: 65px;
     --largura-conteudo: 1700px;
 
-    --espaco-lateral: clamp(20px, 3.5vw, 65px);
+    --espaco-lateral: clamp(12px, 3vw, 55px);
+    --espaco-secao: clamp(22px, 3vw, 45px);
+    --espaco-interno: clamp(20px, 3vw, 48px);
+    --espaco-colunas: clamp(20px, 3.5vw, 60px);
 
     --sombra-papel: 0 7px 22px #24151540;
 
@@ -106,7 +102,6 @@
 
     --fundo-trabalhos:
         url('../Base%20Portfolio/imagens/fundo-trabalhos.png');
-
 }
 
 
@@ -114,48 +109,36 @@
    CONFIGURAÇÕES GERAIS
 ================================================== */
 
-* {
-
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-
 }
 
 html {
-
     width: 100%;
-
     margin: 0;
     padding: 0;
 
     scroll-behavior: smooth;
-
-    scroll-padding-top:
-        calc(var(--altura-menu) + 25px);
-
+    scroll-padding-top: calc(var(--altura-menu) + 18px);
 }
 
 body {
-
     width: 100%;
-
     min-height: 100vh;
 
     margin: 0;
-
     padding-top: var(--altura-menu);
 
     overflow-x: clip;
 
     background: var(--preto);
-
     color: var(--texto-escuro);
 
     font-family: var(--fonte-texto);
-
-    font-size: clamp(1rem, 1.05vw, 1.15rem);
-
-    line-height: 1.8;
-
+    font-size: clamp(.95rem, 1.05vw, 1.1rem);
+    line-height: 1.75;
 }
 
 h1,
@@ -164,56 +147,55 @@ h3,
 h4,
 p,
 figure {
-
     margin: 0;
+}
 
+h1,
+h2,
+h3,
+h4,
+p,
+dd,
+dt,
+figcaption,
+a {
+    overflow-wrap: anywhere;
 }
 
 p + p {
-
-    margin-top: 16px;
-
+    margin-top: 14px;
 }
 
 img {
-
     display: block;
 
     max-width: 100%;
-
     height: auto;
+}
 
+video {
+    display: block;
+    max-width: 100%;
 }
 
 a {
-
     color: inherit;
-
 }
 
 button {
-
     font: inherit;
-
     cursor: pointer;
-
 }
 
 a:focus-visible,
 button:focus-visible {
-
     outline: 2px solid var(--dourado);
-
-    outline-offset: 5px;
-
+    outline-offset: 4px;
 }
 
 ::selection {
-
     background: var(--vinho);
-
     color: var(--papel);
-
 }
 
 
@@ -222,7 +204,6 @@ button:focus-visible {
 ================================================== */
 
 .menu-projeto {
-
     position: fixed;
 
     top: 0;
@@ -232,124 +213,116 @@ button:focus-visible {
     z-index: 1000;
 
     display: flex;
-
     align-items: center;
     justify-content: space-between;
 
-    gap: 30px;
+    gap: 20px;
 
     width: 100%;
-
     height: var(--altura-menu);
 
     padding: 0 4%;
 
     background: var(--vinho);
-
     color: var(--texto-claro);
 
     border-bottom: 1px solid #d6b47866;
-
     box-shadow: 0 4px 18px #00000055;
-
 }
 
 .assinatura {
-
     flex-shrink: 0;
 
     color: var(--texto-claro);
 
     font-family: var(--fonte-titulo);
-
     font-size: 2.2rem;
-
     line-height: 1;
 
     text-decoration: none;
-
 }
 
 .navegacao-projeto {
-
     display: flex;
-
     align-items: stretch;
 
-    gap: clamp(20px, 4vw, 65px);
+    gap: clamp(15px, 3.5vw, 60px);
 
     height: 100%;
-
 }
 
 .menu-link,
 .menu-categoria {
-
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 9px;
 
     height: 100%;
-
     padding: 0;
 
     border: none;
 
     background: transparent;
-
     color: var(--texto-claro);
 
     font-family: var(--fonte-texto);
-
-    font-size: 1rem;
-
+    font-size: clamp(.85rem, 1.1vw, 1rem);
     font-weight: 400;
 
     text-decoration: none;
-
     white-space: nowrap;
 
     transition: color .2s ease;
-
 }
 
 .menu-link:hover,
 .menu-categoria:hover,
 .menu-grupo.aberto > .menu-categoria {
-
     color: var(--dourado);
-
 }
 
+
+/* SETA DO MENU */
+
 .menu-categoria > span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-left: 2px;
 
     color: var(--dourado);
 
-    font-family: Arial, sans-serif;
+    font-family:
+        'Segoe UI Symbol',
+        'Noto Sans Symbols 2',
+        Arial,
+        sans-serif;
 
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1;
 
-    transition: transform .2s ease;
-
+    transition:
+        transform .25s ease,
+        color .25s ease;
 }
 
 .menu-grupo.aberto > .menu-categoria > span {
-
     transform: rotate(180deg);
-
+    color: var(--texto-claro);
 }
 
 .menu-grupo {
-
     position: relative;
 
     display: flex;
-
     align-items: stretch;
-
 }
 
 
@@ -358,52 +331,41 @@ button:focus-visible {
 ================================================== */
 
 .submenu {
-
     position: absolute;
 
     top: 100%;
     right: 0;
 
     display: none;
-
     flex-direction: column;
 
     width: max-content;
-
-    min-width: 250px;
-
-    max-width: 330px;
+    min-width: 240px;
+    max-width: 320px;
 
     padding: 10px 0;
 
     background: var(--vinho-escuro);
-
     color: var(--texto-claro);
 
     border: 1px solid #d6b47866;
-
     border-top: 2px solid var(--dourado);
 
     box-shadow: 0 10px 25px #00000055;
-
 }
 
 .menu-grupo.aberto > .submenu {
-
     display: flex;
-
 }
 
 .submenu a {
-
     display: block;
 
-    padding: 14px 22px;
+    padding: 13px 20px;
 
     color: var(--texto-claro);
 
-    font-size: .92rem;
-
+    font-size: .9rem;
     line-height: 1.5;
 
     text-decoration: none;
@@ -411,29 +373,21 @@ button:focus-visible {
     transition:
         background .2s ease,
         color .2s ease;
-
 }
 
 .submenu a + a {
-
     border-top: 1px solid #d6b47822;
-
 }
 
 .submenu a:hover,
 .submenu a:focus-visible {
-
     background: var(--papel);
-
     color: var(--vinho);
-
 }
 
 .menu-projeto a:focus-visible,
 .menu-projeto button:focus-visible {
-
     outline-offset: -3px;
-
 }
 
 
@@ -442,11 +396,9 @@ button:focus-visible {
 ================================================== */
 
 .menu-hamburguer {
-
     display: none;
 
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
 
@@ -458,13 +410,10 @@ button:focus-visible {
     padding: 9px;
 
     background: transparent;
-
     border: none;
-
 }
 
 .menu-hamburguer > span {
-
     display: block;
 
     width: 25px;
@@ -475,25 +424,18 @@ button:focus-visible {
     transition:
         transform .25s ease,
         opacity .25s ease;
-
 }
 
 .menu-hamburguer.ativo > span:nth-child(1) {
-
     transform: translateY(8px) rotate(45deg);
-
 }
 
 .menu-hamburguer.ativo > span:nth-child(2) {
-
     opacity: 0;
-
 }
 
 .menu-hamburguer.ativo > span:nth-child(3) {
-
     transform: translateY(-8px) rotate(-45deg);
-
 }
 
 
@@ -502,44 +444,37 @@ button:focus-visible {
 ================================================== */
 
 .projeto-ar {
-
     position: relative;
 
     isolation: isolate;
 
     width: 100%;
+    min-width: 0;
 
     margin: 0;
     padding: 0;
-
 }
 
 .grupo-pagina {
-
     position: relative;
 
     width: 100%;
 
     padding:
-        clamp(35px, 4vw, 75px)
+        clamp(25px, 3vw, 50px)
         var(--espaco-lateral);
 
     background-position: center top;
-
     background-repeat: repeat-y;
-
     background-size: 100% auto;
-
 }
 
 .conteudo-grupo {
-
     width: 100%;
-
+    min-width: 0;
     max-width: var(--largura-conteudo);
 
     margin: 0 auto;
-
 }
 
 
@@ -547,10 +482,7 @@ button:focus-visible {
    FUNDOS DAS CATEGORIAS
 ================================================== */
 
-/* EXPERIÊNCIA - textura original */
-
 .grupo-experiencia {
-
     background-color: var(--preto);
 
     background-image:
@@ -559,14 +491,9 @@ button:focus-visible {
             #140d0d70
         ),
         var(--fundo-carta);
-
 }
 
-
-/* DESENVOLVIMENTO - fundo escuro */
-
 .grupo-desenvolvimento {
-
     background-color: var(--preto-profundo);
 
     background-image:
@@ -577,35 +504,23 @@ button:focus-visible {
         var(--fundo-trabalhos);
 
     color: var(--texto-claro);
-
 }
 
-
-/* SOBRE - textura da galeria */
-
 .grupo-sobre {
-
     background-color: #e3d6b7;
-
     background-image: var(--fundo-galeria);
-
 }
 
 
 /* ==================================================
-   TÍTULOS PRINCIPAIS
-
-   Sem papel vermelho.
-   Imagens diretamente sobre o fundo.
+   CABEÇALHOS E TÍTULOS GRÁFICOS
 ================================================== */
 
 .cabecalho-projeto,
 .abertura-grupo {
-
     position: relative;
 
     display: flex;
-
     flex-direction: column;
 
     align-items: center;
@@ -613,36 +528,28 @@ button:focus-visible {
 
     width: 100%;
 
-    margin: 0 auto 30px;
+    margin: 0 auto 25px;
 
     padding:
-        clamp(25px, 4vw, 65px)
+        clamp(18px, 3vw, 45px)
         4%;
 
     background: transparent;
 
     border: none;
-
     box-shadow: none;
 
     text-align: center;
-
 }
 
 .cabecalho-projeto::before,
 .cabecalho-projeto::after,
 .abertura-grupo::before,
 .abertura-grupo::after {
-
     content: none;
-
 }
 
-
-/* TÍTULO DA EXPERIÊNCIA */
-
 .titulo-imagem-principal {
-
     display: flex;
 
     align-items: center;
@@ -650,20 +557,14 @@ button:focus-visible {
 
     width: 100%;
 
-    margin: 18px auto;
-
+    margin: 16px auto;
     padding: 0;
-
 }
 
 .titulo-imagem-principal img {
+    width: min(100%, 1050px);
 
-    display: block;
-
-    width: min(100%, 900px);
-
-    max-height: 320px;
-
+    max-height: 280px;
     height: auto;
 
     margin: 0 auto;
@@ -671,73 +572,46 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
-
     border: none;
-
     filter: none;
-
-}
-
-.ar-fisica .titulo-imagem-principal img {
-
-    width: min(100%, 1050px);
-
-    max-height: 280px;
-
 }
 
 .tipo-experiencia {
-
     display: block;
 
     color: var(--texto-claro);
 
-    font-size: clamp(.85rem, 1.3vw, 1.1rem);
-
+    font-size: clamp(.8rem, 1.2vw, 1.1rem);
     font-weight: 700;
 
     letter-spacing: .16em;
-
     text-transform: uppercase;
 
     text-shadow: 0 2px 6px #000000;
-
 }
 
 .sobretitulo,
 .numero-secao {
-
     display: block;
 
     font-size: .8rem;
-
     font-weight: 700;
 
     letter-spacing: .13em;
-
     line-height: 1.5;
 
     text-transform: uppercase;
-
 }
 
 .sobretitulo {
-
     color: var(--dourado);
-
 }
 
 .numero-secao {
-
     color: var(--dourado-escuro);
-
 }
 
-
-/* TÍTULOS DAS CATEGORIAS */
-
 .titulo-imagem-secao {
-
     display: flex;
 
     align-items: center;
@@ -746,17 +620,12 @@ button:focus-visible {
     width: 100%;
 
     margin: 15px auto;
-
 }
 
 .titulo-imagem-secao img {
-
-    display: block;
-
     width: 100%;
 
     max-width: 1000px;
-
     max-height: 230px;
 
     height: auto;
@@ -766,23 +635,16 @@ button:focus-visible {
     object-fit: contain;
 
     background: transparent;
-
     border: none;
-
 }
 
 .titulo-sobre img {
-
     max-width: 420px;
-
     max-height: 180px;
-
 }
 
 .grupo-sobre .sobretitulo {
-
     color: var(--vinho);
-
 }
 
 
@@ -791,7 +653,6 @@ button:focus-visible {
 ================================================== */
 
 .ornamento {
-
     display: flex;
 
     align-items: center;
@@ -801,18 +662,14 @@ button:focus-visible {
 
     width: min(100%, 450px);
 
-    margin: 20px auto;
+    margin: 18px auto;
 
     color: var(--vinho);
-
     font-size: 1.25rem;
-
 }
 
 .ornamento span {
-
     flex: 1;
-
     height: 1px;
 
     background:
@@ -821,50 +678,45 @@ button:focus-visible {
             transparent,
             currentColor
         );
-
 }
 
 .ornamento span:last-child {
-
     background:
         linear-gradient(
             90deg,
             currentColor,
             transparent
         );
-
 }
 
 .cabecalho-projeto .ornamento,
 .grupo-desenvolvimento .ornamento {
-
     color: var(--dourado);
-
 }
 
 
 /* ==================================================
-   SEÇÕES E CAIXAS
+   SEÇÕES E CAIXAS DE PAPEL
 ================================================== */
 
 .secao-projeto {
-
     position: relative;
 
     width: 100%;
+    min-width: 0;
 
-    margin: 0 auto 35px;
+    margin: 0 auto var(--espaco-secao);
 
-    padding: clamp(20px, 3vw, 45px) 0;
-
+    padding: clamp(10px, 1.8vw, 26px) 0;
 }
 
 .titulo-secao,
 .apresentacao,
 .cartao-marcador,
 .rodape-projeto {
-
     position: relative;
+
+    min-width: 0;
 
     background:
         radial-gradient(
@@ -879,60 +731,49 @@ button:focus-visible {
     border: 1px solid var(--borda-papel);
 
     box-shadow: var(--sombra-papel);
-
 }
 
 .titulo-secao::before,
 .apresentacao::before,
 .cartao-marcador::before,
 .rodape-projeto::before {
-
     content: '';
 
     position: absolute;
-
     inset: 9px;
 
     border: 1px solid #ad875755;
 
     pointer-events: none;
-
 }
 
 .titulo-secao {
-
     width: 100%;
 
-    padding: clamp(28px, 3.5vw, 55px);
+    padding: var(--espaco-interno);
 
     margin-bottom: 25px;
-
 }
 
 .titulo-secao h2,
 .texto-apresentacao h2,
 .texto-marcador h2 {
-
-    margin: 12px 0 20px;
+    margin: 10px 0 18px;
 
     color: var(--vinho);
 
     font-family: var(--fonte-texto);
-
-    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-size: clamp(1.65rem, 2.8vw, 3rem);
 
     font-weight: 700;
-
     font-style: italic;
 
     line-height: 1.3;
-
 }
 
 .titulo-secao h2::after,
 .texto-apresentacao h2::after,
 .texto-marcador h2::after {
-
     content: '';
 
     display: block;
@@ -940,105 +781,24 @@ button:focus-visible {
     width: 90px;
     height: 1px;
 
-    margin-top: 18px;
+    margin-top: 16px;
 
     background: var(--borda-papel);
-
 }
 
 .titulo-secao p,
 .texto-apresentacao p,
 .texto-marcador p {
-
-    font-size: 1rem;
-
-    line-height: 1.85;
-
+    font-size: clamp(.95rem, 1.05vw, 1rem);
+    line-height: 1.75;
 }
 
 
 /* ==================================================
-   CONCEITO
-
-   Imagem e texto lado a lado.
+   01 — CONCEITO
 ================================================== */
 
 .apresentacao {
-
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, .85fr)
-        minmax(0, 1.15fr);
-
-    align-items: center;
-
-    gap: clamp(30px, 5vw, 80px);
-
-    padding: clamp(35px, 4.5vw, 75px);
-
-}
-
-.visual-marcador {
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-
-    min-width: 0;
-
-}
-
-.visual-marcador img {
-
-    width: min(100%, 370px);
-
-    max-height: 420px;
-
-    height: auto;
-
-    object-fit: contain;
-
-    background: transparent;
-
-    border: none;
-
-}
-
-.visual-cartao img {
-
-    width: min(100%, 650px);
-
-    max-height: none;
-
-    height: auto;
-
-}
-
-.texto-apresentacao {
-
-    min-width: 0;
-
-}
-
-.texto-apresentacao p {
-
-    margin-bottom: 16px;
-
-}
-
-
-/* ==================================================
-   COMPOSIÇÕES HORIZONTAIS
-
-   Demonstração e versão sem câmera.
-================================================== */
-
-.composicao-lateral {
-
     display: grid;
 
     grid-template-columns:
@@ -1047,30 +807,80 @@ button:focus-visible {
 
     align-items: center;
 
-    gap: clamp(25px, 3.5vw, 60px);
+    gap: var(--espaco-colunas);
 
+    padding: var(--espaco-interno);
+}
+
+.visual-marcador {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.visual-marcador img {
+    width: min(100%, 370px);
+    max-height: 420px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+}
+
+.visual-cartao img {
+    width: min(100%, 650px);
+
+    max-height: none;
+    height: auto;
+}
+
+.texto-apresentacao {
+    width: 100%;
+    min-width: 0;
+}
+
+.texto-apresentacao p {
+    margin-bottom: 14px;
+}
+
+
+/* ==================================================
+   COMPOSIÇÕES HORIZONTAIS
+================================================== */
+
+.composicao-lateral {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .9fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: var(--espaco-colunas);
 }
 
 .composicao-lateral > .titulo-secao {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
     align-self: stretch;
 
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
+    min-width: 0;
     margin: 0;
-
 }
 
 .video-alternativo {
-
     grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
+        repeat(2, minmax(0, 1fr));
 }
 
 
@@ -1080,7 +890,6 @@ button:focus-visible {
 
 .botao-principal,
 .botao-secundario {
-
     display: inline-flex;
 
     align-items: center;
@@ -1088,38 +897,31 @@ button:focus-visible {
 
     flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 10px;
 
     max-width: 100%;
+    min-height: 48px;
 
-    min-height: 50px;
-
-    padding: 14px 28px;
+    padding: 13px 26px;
 
     border: 1px solid var(--dourado);
-
     border-radius: 40px;
 
     font-family: var(--fonte-texto);
-
     font-size: .95rem;
-
     font-weight: 700;
 
     text-align: center;
-
     text-decoration: none;
 
     transition:
         background .25s ease,
         color .25s ease,
         transform .25s ease;
-
 }
 
 .botao-principal {
-
-    margin-top: 12px;
+    margin-top: 10px;
 
     background:
         linear-gradient(
@@ -1131,50 +933,38 @@ button:focus-visible {
     color: var(--texto-claro);
 
     box-shadow: 0 6px 15px #23050c33;
-
 }
 
 .botao-principal:hover {
-
     background: var(--dourado);
-
     color: var(--vinho-escuro);
 
     transform: translateY(-2px);
-
 }
 
 .botao-secundario {
-
     background: var(--papel-claro);
 
     color: var(--vinho);
-
     border-color: var(--vinho);
-
 }
 
 .botao-secundario:hover {
-
     background: var(--vinho);
-
     color: var(--texto-claro);
 
     transform: translateY(-2px);
-
 }
 
 
 /* ==================================================
-   DEMONSTRAÇÃO
+   02 — DEMONSTRAÇÃO
 ================================================== */
 
 .espaco-video {
-
     position: relative;
 
     display: flex;
-
     flex-direction: column;
 
     align-items: center;
@@ -1183,12 +973,13 @@ button:focus-visible {
     gap: 12px;
 
     width: 100%;
+    min-width: 0;
 
-    min-height: 260px;
+    min-height: 220px;
 
     aspect-ratio: 16 / 9;
 
-    padding: 30px;
+    padding: clamp(18px, 2.5vw, 30px);
 
     background-color: var(--preto);
 
@@ -1200,9 +991,7 @@ button:focus-visible {
         var(--papel-borgonha);
 
     background-position: center;
-
     background-size: cover;
-
     background-repeat: no-repeat;
 
     color: var(--texto-claro);
@@ -1212,77 +1001,58 @@ button:focus-visible {
     text-align: center;
 
     box-shadow: var(--sombra-papel);
-
 }
 
 .espaco-video::before {
-
     content: '';
 
     position: absolute;
-
-    inset: 12px;
+    inset: 10px;
 
     border: 1px solid #d6b47855;
 
     pointer-events: none;
-
 }
 
 .simbolo-video {
-
     display: grid;
-
     place-items: center;
 
-    width: 65px;
-    height: 65px;
+    width: clamp(48px, 5vw, 65px);
+    aspect-ratio: 1;
 
     color: var(--dourado);
 
     border: 1px solid var(--dourado);
-
     border-radius: 50%;
 
     font-family: Georgia, serif;
-
     font-size: 2rem;
-
     line-height: 1;
-
 }
 
 .espaco-video h3 {
-
     font-size: clamp(1.3rem, 2.5vw, 2.1rem);
 
     font-style: italic;
-
     font-weight: 700;
-
 }
 
 .espaco-video p {
-
     font-size: .95rem;
-
 }
 
 .espaco-video small {
-
     color: var(--dourado);
-
     font-size: .8rem;
-
 }
 
 
 /* ==================================================
-   INSTRUÇÕES
+   03 — INSTRUÇÕES
 ================================================== */
 
 .passos-experiencia {
-
     display: grid;
 
     grid-template-columns:
@@ -1290,28 +1060,23 @@ button:focus-visible {
 
     align-items: stretch;
 
-    gap: clamp(20px, 3vw, 40px);
+    gap: clamp(16px, 2.5vw, 35px);
 
     margin: 0;
     padding: 0;
 
     list-style: none;
-
 }
 
 .passos-experiencia li {
-
     display: flex;
-
     flex-direction: column;
 
     min-width: 0;
-
 }
 
 .numero-passo,
 .numero-etapa {
-
     position: relative;
 
     display: flex;
@@ -1328,330 +1093,369 @@ button:focus-visible {
     background-image: var(--etiqueta-vintage);
 
     background-position: center;
-
     background-repeat: no-repeat;
-
     background-size: contain;
 
     color: var(--vinho);
 
     font-family: var(--fonte-titulo);
-
     font-size: clamp(2.2rem, 4vw, 3.8rem);
 
     font-weight: 400;
-
     line-height: 1;
 
     text-align: center;
-
     text-indent: .6em;
 
     filter: drop-shadow(0 5px 5px #00000033);
-
 }
 
 .numero-passo {
-
-    max-width: 260px;
+    max-width: 240px;
 
     margin: 0 auto;
-
 }
 
 .passos-experiencia h3 {
+    margin: 10px 0 0;
 
-    margin: 12px 0 0;
-
-    padding: 25px 28px 12px;
+    padding: 22px 24px 12px;
 
     background: var(--papel-claro);
-
     color: var(--vinho);
 
     border: 1px solid var(--borda-papel);
-
     border-bottom: none;
 
-    font-size: 1.25rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 
     font-weight: 700;
-
     line-height: 1.4;
-
 }
 
 .passos-experiencia p {
-
     flex: 1;
 
     margin: 0;
-
-    padding: 0 28px 28px;
+    padding: 0 24px 24px;
 
     background: var(--papel-claro);
 
     border: 1px solid var(--borda-papel);
-
     border-top: none;
 
     font-size: .95rem;
-
-    line-height: 1.8;
-
+    line-height: 1.75;
 }
 
 .nota-projeto {
+    margin-top: 22px;
 
-    margin-top: 25px;
-
-    padding: 22px 28px;
+    padding: 20px 25px;
 
     background: var(--vinho);
-
     color: var(--texto-claro);
 
     border: 1px solid var(--dourado);
-
     border-left: 4px solid var(--dourado);
 
     font-size: .95rem;
-
-    line-height: 1.8;
-
+    line-height: 1.75;
 }
 
 .nota-projeto strong {
-
     color: var(--dourado);
-
 }
 
 
 /* ==================================================
-   MARCADOR E CARTÃO FÍSICO
+   04 — CARTÃO FÍSICO
 
-   Tamanho reduzido no tópico 04.
+   NOVA ORGANIZAÇÃO RESPONSIVA V19
+
+   - Altura determinada pelo conteúdo
+   - Colunas proporcionais
+   - Margens reduzidas
+   - Imagens de dimensões fluidas
+   - Sem alturas mínimas artificiais
 ================================================== */
 
 .cartao-marcador {
-
     display: grid;
 
     grid-template-columns:
-        minmax(0, .8fr)
-        minmax(0, 1.2fr);
+        minmax(0, 1fr)
+        minmax(0, 1.08fr);
 
     align-items: center;
 
-    gap: clamp(30px, 5vw, 70px);
-
-    padding: clamp(30px, 4vw, 65px);
-
-}
-
-.visual-target {
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
+    gap: var(--espaco-colunas);
 
     width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+
+    padding: clamp(22px, 3vw, 48px);
+}
+
+.cartao-fisico {
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.08fr);
+
+    align-items: center;
+}
+
+
+/* ==================================================
+   FRENTE E VERSO
+
+   As duas imagens acompanham a largura
+   disponível na coluna.
+================================================== */
+
+.dupla-cartao {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-self: center;
+
+    gap: clamp(14px, 1.8vw, 28px);
+
+    width: 100%;
+    min-width: 0;
+
+    max-width: 680px;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 0 auto;
+    padding: 0;
+}
+
+.face-cartao {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 88%;
+    max-width: 560px;
 
     min-width: 0;
 
+    margin: 0;
+    padding: 0;
 }
 
-.visual-target img {
 
+/* FRENTE — ESQUERDA */
+
+.frente-cartao {
+    align-self: flex-start;
+}
+
+
+/* VERSO — DIREITA */
+
+.verso-cartao {
+    align-self: flex-end;
+}
+
+
+/* ==================================================
+   IMAGENS DO CARTÃO
+
+   Sem deformação nem dimensões rígidas.
+================================================== */
+
+.face-cartao img {
     display: block;
 
+    width: 100%;
+    max-width: 100%;
+
     height: auto;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
 
     object-fit: contain;
 
     background: transparent;
-
     border: none;
 
-    filter: none;
-
+    filter:
+        drop-shadow(
+            0 5px 6px #38241c26
+        );
 }
 
-
-/* SELO DA AR DIGITAL */
-
-#target-digital {
-
-    width: min(100%, 290px);
-
-    max-width: 290px;
-
-    height: auto;
-
-}
-
-
-/* CARTÃO DA AR FÍSICA */
-
-.cartao-fisico {
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1.1fr);
-
-}
-
-.cartao-fisico .imagem-cartao-fisico {
-
-    width: min(100%, 430px);
-
-    max-width: 430px;
-
-    height: auto;
-
-}
-
-.texto-marcador {
-
+.face-cartao figcaption {
     width: 100%;
 
+    margin: 8px 0 0;
+    padding: 0;
+
+    color: var(--dourado-escuro);
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(.7rem, .9vw, .8rem);
+
+    font-weight: 700;
+
+    letter-spacing: .04em;
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   TEXTO DO CARTÃO
+
+   Espaçamentos verticais mais compactos.
+================================================== */
+
+.texto-marcador {
+    width: 100%;
     min-width: 0;
 
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+}
+
+.texto-marcador h2 {
+    margin-top: 9px;
+    margin-bottom: 16px;
+}
+
+.texto-marcador p + p {
+    margin-top: 12px;
 }
 
 .texto-marcador h4 {
-
     color: var(--vinho);
-
     font-size: 1rem;
-
 }
 
 .acoes-marcador {
-
     display: flex;
-
     flex-direction: column;
 
     align-items: flex-start;
 
-    gap: 12px;
+    gap: 10px;
 
-    margin-top: 22px;
+    width: 100%;
 
+    margin-top: 18px;
 }
 
 .acoes-marcador .botao-principal,
 .acoes-marcador .botao-secundario {
-
     width: min(100%, 420px);
 
-    margin: 0;
+    min-height: 48px;
 
+    margin: 0;
 }
 
 .acoes-cartao small {
-
     color: var(--dourado-escuro);
 
     font-size: .8rem;
-
+    line-height: 1.5;
 }
 
-.aviso-marcador {
-
-    margin-top: 20px;
+.texto-marcador .aviso-marcador {
+    margin-top: 16px;
 
     color: var(--vinho);
 
     font-weight: 700;
-
     font-size: .9rem;
 
+    line-height: 1.7;
 }
 
+
+/* ==================================================
+   ARQUIVOS COMPLEMENTARES
+================================================== */
+
 .arquivos-complementares {
-
-    margin-top: 25px;
-
-    padding-top: 20px;
+    margin-top: 20px;
+    padding-top: 16px;
 
     border-top: 1px solid #ad875766;
-
 }
 
 .arquivos-complementares h4 {
-
-    margin-bottom: 8px;
-
+    margin-bottom: 7px;
 }
 
 .arquivos-complementares p {
-
     font-size: .9rem;
-
 }
 
 .links-download {
-
     display: flex;
-
     flex-wrap: wrap;
 
-    gap: 12px 25px;
+    gap: 10px 20px;
 
-    margin-top: 15px;
-
+    margin-top: 12px;
 }
 
 .links-download a {
-
     color: var(--vinho);
 
     font-size: .9rem;
 
     text-decoration: underline;
-
     text-underline-offset: 4px;
-
 }
 
 
 /* ==================================================
-   VÍDEOS
+   05 — EXPERIÊNCIA SEM CÂMERA
 ================================================== */
 
 .moldura-video {
-
     display: flex;
-
     flex-direction: column;
 
     width: 100%;
-
     min-width: 0;
 
-    margin: 0;
+    height: auto;
 
-    padding: 12px;
+    margin: 0;
+    padding: clamp(6px, 1vw, 12px);
 
     background: var(--preto);
 
     border: 1px solid var(--borda-papel);
 
     box-shadow: var(--sombra-papel);
-
 }
 
 .video-projeto,
 .video-processo {
-
     display: block;
 
     width: 100%;
-
     max-width: 100%;
 
     height: auto;
@@ -1661,119 +1465,83 @@ button:focus-visible {
     object-fit: contain;
 
     background: #080606;
-
     border: none;
-
-}
-
-.video-envelope {
-
-    width: auto;
-
-    max-width: 100%;
-
-    max-height: 530px;
-
 }
 
 .video-cartao {
-
     width: 100%;
-
     height: auto;
 
     max-height: 600px;
 
+    object-fit: contain;
 }
 
 .legenda-video {
-
-    padding: 16px 10px 8px;
+    padding: 14px 10px 7px;
 
     color: var(--texto-claro);
 
     font-size: .85rem;
+    line-height: 1.5;
 
     text-align: center;
-
 }
 
 
 /* ==================================================
-   DESENVOLVIMENTO
-
-   Textos e imagens sobre fundo escuro.
+   06 — DESENVOLVIMENTO
 ================================================== */
 
 .grupo-desenvolvimento .titulo-processo {
+    margin-bottom: 28px;
 
-    margin-bottom: 35px;
-
-    padding: 25px 0;
+    padding: 18px 0;
 
     background: transparent;
-
     color: var(--texto-claro);
 
     border: none;
-
     box-shadow: none;
-
 }
 
 .grupo-desenvolvimento .titulo-processo::before {
-
     content: none;
-
 }
 
 .grupo-desenvolvimento .titulo-processo h2 {
-
     color: var(--texto-claro);
-
 }
 
 .grupo-desenvolvimento .numero-secao {
-
     color: var(--dourado);
-
 }
 
 .grupo-desenvolvimento .titulo-processo p {
-
     max-width: 110ch;
-
     color: var(--texto-claro);
-
 }
 
 .linha-processo {
-
     display: flex;
-
     flex-direction: column;
 
-    gap: clamp(35px, 5vw, 75px);
+    gap: clamp(25px, 3.5vw, 55px);
 
     width: 100%;
-
 }
 
 .etapa-processo {
-
     width: 100%;
-
     min-width: 0;
-
 }
 
 
 /* ==================================================
-   ORGANIZAÇÃO HORIZONTAL DO PROCESSO
+   PROCESSO CRIATIVO — COMPOSIÇÃO HORIZONTAL
 ================================================== */
 
 .corpo-etapa {
-
     display: grid;
 
     grid-template-columns:
@@ -1782,119 +1550,93 @@ button:focus-visible {
 
     align-items: center;
 
-    gap: clamp(30px, 5vw, 75px);
+    gap: var(--espaco-colunas);
 
     width: 100%;
+    min-width: 0;
 
-    padding: clamp(25px, 4vw, 55px);
+    height: auto;
+
+    padding: var(--espaco-interno);
 
     background: #1d1818e8;
 
     border: 1px solid #ad875744;
 
     box-shadow: 0 8px 25px #00000033;
-
 }
 
 .etapa-invertida .corpo-etapa {
-
     grid-template-columns:
         minmax(0, 1.1fr)
         minmax(0, .9fr);
-
 }
 
 .etapa-invertida .texto-etapa {
-
     grid-column: 2;
-
     grid-row: 1;
-
 }
 
 .etapa-invertida .galeria-processo {
-
     grid-column: 1;
-
     grid-row: 1;
-
 }
 
-
-/* TEXTO DO PROCESSO */
-
 .texto-etapa {
-
     display: flex;
-
     flex-direction: column;
 
     align-items: flex-start;
 
+    width: 100%;
     min-width: 0;
 
-    width: 100%;
-
     color: var(--texto-claro);
-
 }
 
 .numero-etapa {
-
-    width: min(100%, 175px);
+    width: min(100%, 170px);
 
     flex-shrink: 0;
 
-    margin: 0 0 15px;
+    margin: 0 0 12px;
 
     font-size: 2.6rem;
-
 }
 
 .categoria-etapa {
-
     display: block;
 
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 
     color: var(--dourado);
 
     font-size: .8rem;
-
     font-weight: 700;
 
     text-transform: uppercase;
-
     letter-spacing: .14em;
-
 }
 
 .texto-etapa h3 {
-
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 
     color: var(--texto-claro);
 
     font-family: var(--fonte-texto);
-
-    font-size: clamp(1.6rem, 2.7vw, 2.7rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.7rem);
 
     font-style: italic;
-
     font-weight: 700;
 
     line-height: 1.3;
-
 }
 
 .texto-etapa p {
-
     color: var(--texto-claro);
 
-    font-size: 1rem;
-
-    line-height: 1.85;
-
+    font-size: clamp(.95rem, 1.05vw, 1rem);
+    line-height: 1.75;
 }
 
 
@@ -1903,29 +1645,23 @@ button:focus-visible {
 ================================================== */
 
 .galeria-processo {
-
     display: grid;
 
     grid-template-columns: minmax(0, 1fr);
 
-    gap: 25px;
+    gap: 20px;
 
     width: 100%;
-
     min-width: 0;
-
 }
 
 .registro-processo {
-
     position: relative;
 
     width: 100%;
-
     min-width: 0;
 
     margin: 0;
-
     padding: 10px;
 
     background: #121010;
@@ -1933,11 +1669,9 @@ button:focus-visible {
     border: 1px solid #ad875766;
 
     box-shadow: 0 8px 20px #00000044;
-
 }
 
 .imagem-ampliavel {
-
     position: relative;
 
     display: block;
@@ -1949,85 +1683,64 @@ button:focus-visible {
     background: #100d0d;
 
     text-decoration: none;
-
 }
 
 .imagem-ampliavel img {
-
     display: block;
 
     width: 100%;
-
     height: auto;
 
     object-fit: contain;
 
     transition: transform .3s ease;
-
 }
 
 .imagem-ampliavel:hover img {
-
     transform: scale(1.015);
-
 }
 
 .ampliar-imagem {
-
     position: absolute;
 
-    right: 12px;
-
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
 
     padding: 8px 14px;
 
     background: #350911ed;
-
     color: var(--texto-claro);
 
     border: 1px solid var(--dourado);
-
     border-radius: 30px;
 
     font-size: .75rem;
-
     line-height: 1.5;
-
 }
 
 .registro-processo figcaption {
-
     display: flex;
-
     flex-direction: column;
 
     gap: 5px;
 
-    padding: 18px 12px 10px;
+    padding: 15px 10px 8px;
 
     color: var(--texto-claro);
 
     text-align: center;
-
 }
 
 .registro-processo figcaption strong {
-
     color: var(--dourado);
-
     font-size: 1rem;
-
 }
 
 .registro-processo figcaption span {
-
     color: var(--texto-claro);
 
     font-size: .85rem;
-
-    line-height: 1.7;
-
+    line-height: 1.6;
 }
 
 
@@ -2036,140 +1749,109 @@ button:focus-visible {
 ================================================== */
 
 .espaco-registro {
-
     display: flex;
-
     flex-direction: column;
 
     align-items: center;
     justify-content: center;
 
-    gap: 15px;
+    gap: 12px;
 
     width: 100%;
 
-    min-height: 230px;
+    min-height: 180px;
 
     aspect-ratio: 16 / 9;
 
-    padding: 25px;
+    padding: 22px;
 
     background: var(--preto-claro);
-
     color: var(--texto-claro);
 
     border: 1px dashed #ad875788;
 
     text-align: center;
-
 }
 
 .espaco-registro > span {
-
     color: var(--dourado);
 
     font-family: Georgia, serif;
-
     font-size: 3rem;
-
     line-height: 1;
-
 }
 
 .espaco-registro h4 {
-
     color: var(--texto-claro);
 
     font-size: 1.2rem;
-
     font-style: italic;
-
 }
 
 .espaco-registro p {
-
     color: var(--texto-claro);
-
     font-size: .9rem;
-
 }
 
 .nota-processo {
-
     width: 100%;
 
-    margin-top: 25px;
+    margin-top: 20px;
 
-    padding: 20px 24px;
+    padding: 18px 20px;
 
     background: #302525;
 
     border-left: 3px solid var(--dourado);
-
 }
 
 .nota-processo strong {
-
     display: block;
 
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 
     color: var(--dourado);
-
 }
 
 .nota-processo p {
-
     font-size: .9rem;
-
 }
 
 .texto-pendente {
-
     font-style: italic;
-
 }
 
 
 /* ==================================================
-   FICHA TÉCNICA
-
-   Fundo escuro e duas colunas.
+   07 — FICHA TÉCNICA
 ================================================== */
 
 .ficha-tecnica {
-
     width: 100%;
 
-    padding: clamp(25px, 4vw, 60px);
+    padding: var(--espaco-interno);
 
     background: #1d1818ed;
-
     color: var(--texto-claro);
 
     border: 1px solid #ad875766;
 
     box-shadow: 0 8px 25px #00000033;
-
 }
 
 .ficha-tecnica dl {
-
     display: grid;
 
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
-    column-gap: clamp(30px, 5vw, 75px);
+    column-gap: var(--espaco-colunas);
 
     margin: 0;
-
 }
 
 .ficha-tecnica dl > div {
-
     display: flex;
-
     flex-direction: column;
 
     justify-content: flex-start;
@@ -2178,69 +1860,59 @@ button:focus-visible {
 
     min-width: 0;
 
-    padding: 20px 0;
+    padding: 17px 0;
 
     border-bottom: 1px solid #ad875733;
-
 }
 
 .ficha-tecnica dt {
-
     color: var(--dourado);
 
     font-weight: 700;
-
     font-size: 1rem;
 
     line-height: 1.5;
-
 }
 
 .ficha-tecnica dd {
+    min-width: 0;
 
     margin: 0;
 
     color: var(--texto-claro);
 
     font-size: .95rem;
-
     line-height: 1.7;
 
     overflow-wrap: anywhere;
-
 }
 
 
 /* ==================================================
-   REFLEXÃO E CRÉDITOS
-
-   Papel borgonha apenas nas caixas de texto.
+   08 — REFLEXÃO
+   09 — CRÉDITOS
 ================================================== */
 
 .cartao-reflexao {
-
     position: relative;
 
     isolation: isolate;
 
     width: 100%;
+    min-width: 0;
 
     padding:
-        clamp(65px, 7vw, 110px)
-        clamp(45px, 8vw, 135px);
+        clamp(42px, 5vw, 90px)
+        clamp(32px, 6vw, 110px);
 
     background: transparent;
-
     color: var(--texto-claro);
-
 }
 
 .cartao-reflexao::before {
-
     content: '';
 
     position: absolute;
-
     inset: 0;
 
     z-index: -1;
@@ -2248,63 +1920,45 @@ button:focus-visible {
     background-image: var(--papel-borgonha);
 
     background-position: center;
-
     background-repeat: no-repeat;
-
     background-size: 100% 100%;
 
     filter: drop-shadow(0 8px 10px #38241c33);
 
     pointer-events: none;
-
 }
 
 .cartao-reflexao h3 {
-
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 
     color: var(--dourado);
 
-    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    font-size: clamp(1.35rem, 2.4vw, 2.2rem);
 
     font-style: italic;
-
     font-weight: 700;
 
     line-height: 1.5;
-
 }
 
 .cartao-reflexao p {
-
     color: var(--texto-claro);
 
     font-size: 1rem;
-
-    line-height: 1.9;
-
+    line-height: 1.8;
 }
 
 .cartao-reflexao strong,
 .cartao-reflexao a {
-
     color: var(--dourado);
-
 }
 
 .cartao-reflexao a {
-
     text-underline-offset: 4px;
-
     overflow-wrap: anywhere;
-
 }
 
-
-/* REFLEXÃO COM DESCRIÇÃO LATERAL */
-
 #reflexao {
-
     display: grid;
 
     grid-template-columns:
@@ -2313,42 +1967,30 @@ button:focus-visible {
 
     align-items: center;
 
-    gap: clamp(25px, 4vw, 60px);
-
+    gap: var(--espaco-colunas);
 }
 
 #reflexao > .titulo-secao {
-
     margin: 0;
-
 }
 
-
-/* CRÉDITOS EM DUAS COLUNAS */
-
 #creditos .cartao-reflexao {
-
     display: grid;
 
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
-    gap: 25px 50px;
-
+    gap: 22px 40px;
 }
 
 #creditos .cartao-reflexao p {
-
     margin: 0;
-
 }
 
 #creditos .cartao-reflexao strong {
-
     display: block;
 
     margin-bottom: 6px;
-
 }
 
 
@@ -2357,43 +1999,35 @@ button:focus-visible {
 ================================================== */
 
 .rodape-projeto {
-
     width: 100%;
 
     margin: 0 auto;
 
-    padding: clamp(30px, 4vw, 60px);
+    padding: var(--espaco-interno);
 
     text-align: center;
-
 }
 
 .rodape-projeto h2 {
-
     color: var(--vinho);
 
     font-family: var(--fonte-titulo);
-
-    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-size: clamp(1.8rem, 3.5vw, 3.5rem);
 
     font-weight: 400;
 
     line-height: 1.3;
-
 }
 
 .texto-rodape {
-
     max-width: 80ch;
 
-    margin: 18px auto 25px;
+    margin: 15px auto 22px;
 
     font-size: 1rem;
-
 }
 
 .navegacao-final {
-
     display: flex;
 
     align-items: center;
@@ -2401,163 +2035,205 @@ button:focus-visible {
 
     flex-wrap: wrap;
 
-    gap: 15px;
-
+    gap: 14px;
 }
 
 .navegacao-final .botao-principal {
-
     margin: 0;
-
 }
 
 .assinatura-final {
-
-    margin-top: 30px;
+    margin-top: 25px;
 
     color: var(--vinho);
 
     font-size: .85rem;
-
     letter-spacing: .04em;
+}
 
+
+/* ==================================================
+   RESPONSIVIDADE
+
+   COMPUTADORES DE GRANDE DIMENSÃO
+================================================== */
+
+@media (min-width: 1600px) {
+
+    .dupla-cartao {
+        max-width: 680px;
+    }
+
+    .face-cartao {
+        width: 88%;
+        max-width: 560px;
+    }
+
+    .cartao-marcador {
+        gap: 55px;
+    }
+}
+
+
+/* ==================================================
+   PORTÁTEIS E COMPUTADORES MENORES
+================================================== */
+
+@media (max-width: 1200px) {
+
+    :root {
+        --espaco-interno: clamp(22px, 3vw, 35px);
+        --espaco-colunas: clamp(20px, 3vw, 35px);
+    }
+
+    .face-cartao {
+        width: 90%;
+    }
+
+    .dupla-cartao {
+        gap: 18px;
+    }
+
+    .cartao-marcador {
+        padding: var(--espaco-interno);
+    }
+
+    .texto-marcador p {
+        font-size: .95rem;
+    }
+
+    .texto-etapa h3 {
+        font-size: 1.8rem;
+    }
+
+    #reflexao {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .passos-experiencia h3 {
+        padding: 20px 18px 10px;
+    }
+
+    .passos-experiencia p {
+        padding: 0 18px 22px;
+    }
 }
 
 
 /* ==================================================
    TABLETS
+
+   A composição passa para uma coluna antes
+   de o conteúdo ficar demasiado apertado.
 ================================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
 
-    .grupo-pagina {
-
-        padding-left: 3%;
-
-        padding-right: 3%;
-
-    }
-
-    .apresentacao,
     .cartao-marcador,
-    .corpo-etapa {
+    .cartao-fisico {
+        grid-template-columns: minmax(0, 1fr);
 
-        gap: 30px;
+        gap: 24px;
 
-        padding: 32px;
-
+        padding: clamp(20px, 4vw, 35px);
     }
 
-    .composicao-lateral {
+    .dupla-cartao {
+        width: 100%;
+        max-width: 620px;
 
-        gap: 25px;
+        gap: 18px;
 
+        margin: 0 auto;
+        padding: 0;
     }
 
-    .titulo-secao {
-
-        padding: 30px;
-
+    .face-cartao {
+        width: 84%;
+        max-width: 480px;
     }
 
-    .passos-experiencia {
+    .texto-marcador {
+        width: 100%;
+        max-width: none;
 
-        gap: 20px;
-
+        margin: 0;
+        padding: 0;
     }
 
-    .passos-experiencia h3 {
-
-        padding: 22px 20px 12px;
-
-        font-size: 1.1rem;
-
+    .texto-marcador h2 {
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
     }
 
-    .passos-experiencia p {
-
-        padding: 0 20px 23px;
-
+    .acoes-marcador {
+        align-items: stretch;
     }
 
-    .texto-etapa h3 {
-
-        font-size: 1.8rem;
-
+    .acoes-marcador .botao-principal,
+    .acoes-marcador .botao-secundario {
+        width: 100%;
+        max-width: 100%;
     }
 
-    #target-digital {
-
-        width: min(100%, 260px);
-
+    .acoes-cartao small {
+        text-align: center;
     }
 
-    .cartao-fisico .imagem-cartao-fisico {
-
-        width: min(100%, 380px);
-
-    }
-
-    #reflexao {
-
+    .corpo-etapa,
+    .etapa-invertida .corpo-etapa {
         grid-template-columns: minmax(0, 1fr);
 
         gap: 25px;
-
     }
 
+    .etapa-invertida .texto-etapa,
+    .etapa-invertida .galeria-processo {
+        grid-column: auto;
+        grid-row: auto;
+    }
 }
 
 
 /* ==================================================
    MENU RESPONSIVO
+
+   Mantém o breakpoint do JavaScript V18.
 ================================================== */
 
 @media (max-width: 760px) {
 
     :root {
-
         --altura-menu: 58px;
-
     }
 
     .menu-projeto {
-
-        padding: 0 20px;
-
+        padding: 0 18px;
     }
 
     .assinatura {
-
         font-size: 1.8rem;
-
     }
 
     .menu-hamburguer {
-
         display: flex;
-
     }
 
     .navegacao-projeto {
-
         position: absolute;
 
         top: 100%;
-
         left: 0;
         right: 0;
 
         display: none;
 
         flex-direction: column;
-
         align-items: stretch;
 
         gap: 0;
 
         width: 100%;
-
         height: auto;
 
         max-height:
@@ -2565,57 +2241,51 @@ button:focus-visible {
 
         overflow-y: auto;
 
-        padding: 12px 20px 25px;
+        padding: 10px 18px 22px;
 
         background: var(--vinho-escuro);
 
         border-bottom: 1px solid var(--dourado);
 
         box-shadow: 0 10px 20px #00000055;
-
     }
 
     .navegacao-projeto.menu-aberto {
-
         display: flex;
-
     }
 
     .menu-link,
     .menu-categoria {
-
         justify-content: space-between;
 
         width: 100%;
-
         height: auto;
 
-        min-height: 54px;
+        min-height: 50px;
 
-        padding: 15px 10px;
+        padding: 13px 10px;
 
         text-align: left;
-
         font-size: 1rem;
+    }
 
+    .menu-categoria > span {
+        font-size: 1.2rem;
+        margin-left: auto;
     }
 
     .menu-grupo {
-
         display: block;
 
         border-top: 1px solid #d6b47833;
-
     }
 
     .submenu {
-
         position: static;
 
         width: 100%;
 
         min-width: 0;
-
         max-width: none;
 
         padding: 0 0 8px 12px;
@@ -2623,36 +2293,44 @@ button:focus-visible {
         background: transparent;
 
         border: none;
-
         border-left: 1px solid #d6b47866;
 
         box-shadow: none;
-
     }
 
     .submenu a {
-
-        padding: 12px 18px;
-
+        padding: 12px 16px;
         font-size: .9rem;
-
     }
-
 }
 
 
 /* ==================================================
    CELULARES
-
-   Imagem e texto passam para uma coluna.
 ================================================== */
 
 @media (max-width: 720px) {
 
+    :root {
+        --espaco-lateral: 12px;
+        --espaco-interno: 22px;
+        --espaco-secao: 18px;
+        --espaco-colunas: 20px;
+    }
+
+    body {
+        font-size: .95rem;
+        line-height: 1.7;
+    }
+
     .grupo-pagina {
+        padding: 20px var(--espaco-lateral) 25px;
+    }
 
-        padding: 25px 14px 35px;
+    .secao-projeto {
+        margin-bottom: var(--espaco-secao);
 
+        padding: 10px 0;
     }
 
 
@@ -2660,101 +2338,73 @@ button:focus-visible {
 
     .cabecalho-projeto,
     .abertura-grupo {
+        margin-bottom: 15px;
 
-        margin-bottom: 20px;
+        padding: 15px 3%;
+    }
 
-        padding: 20px 5%;
-
+    .titulo-imagem-principal {
+        margin: 12px auto;
     }
 
     .titulo-imagem-principal img {
-
         width: 100%;
-
         max-height: none;
-
-    }
-
-    .ar-fisica .titulo-imagem-principal img {
-
-        width: 100%;
-
-        max-height: none;
-
     }
 
     .titulo-imagem-secao img {
-
         width: 100%;
-
-        max-height: 160px;
-
+        max-height: 150px;
     }
 
     .titulo-sobre img {
-
         width: min(75%, 300px);
-
     }
 
     .tipo-experiencia {
-
-        font-size: .8rem;
-
+        font-size: .75rem;
         letter-spacing: .09em;
-
     }
 
     .ornamento {
-
-        width: 85%;
-
-        margin: 15px auto;
-
+        width: 80%;
+        margin: 14px auto;
     }
 
 
-    /* SEÇÕES */
-
-    .secao-projeto {
-
-        margin-bottom: 15px;
-
-        padding: 15px 0;
-
-    }
+    /* CAIXAS E TEXTOS */
 
     .titulo-secao {
-
-        padding: 25px 22px;
-
-        margin-bottom: 20px;
-
+        padding: 22px 20px;
+        margin-bottom: 18px;
     }
 
     .titulo-secao::before,
     .apresentacao::before,
     .cartao-marcador::before,
     .rodape-projeto::before {
-
-        inset: 6px;
-
+        inset: 5px;
     }
 
     .titulo-secao h2,
     .texto-apresentacao h2,
     .texto-marcador h2 {
+        font-size: clamp(1.5rem, 5.5vw, 2.2rem);
 
-        font-size: clamp(1.6rem, 6vw, 2.3rem);
+        margin: 9px 0 15px;
 
+        line-height: 1.3;
     }
 
     .titulo-secao p,
     .texto-apresentacao p,
     .texto-marcador p {
-
         font-size: .95rem;
+        line-height: 1.7;
+    }
 
+    p + p {
+        margin-top: 12px;
     }
 
 
@@ -2766,48 +2416,120 @@ button:focus-visible {
     .composicao-lateral,
     .video-alternativo,
     #reflexao {
-
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 25px;
-
+        gap: 20px;
     }
 
-    .apresentacao,
-    .cartao-marcador {
-
-        padding: 28px 23px;
-
+    .apresentacao {
+        padding: 22px 20px;
     }
-
-
-    /* IMAGENS DO CONCEITO */
 
     .visual-marcador img {
-
         width: min(100%, 260px);
-
     }
 
     .visual-cartao img {
-
-        width: min(100%, 500px);
-
+        width: min(100%, 480px);
     }
 
 
-    /* MARCADORES */
+    /* ==================================================
+       CARTÃO FÍSICO NO CELULAR
 
-    #target-digital {
+       Sem espaços verticais artificiais.
+    ================================================== */
 
-        width: min(100%, 240px);
+    .cartao-marcador,
+    .cartao-fisico {
+        align-items: start;
 
+        height: auto;
+        min-height: 0;
+
+        padding: 20px 16px;
+
+        gap: 22px;
     }
 
-    .cartao-fisico .imagem-cartao-fisico {
+    .dupla-cartao {
+        align-self: start;
 
-        width: min(100%, 360px);
+        justify-content: flex-start;
 
+        width: 100%;
+        max-width: 480px;
+
+        height: auto;
+        min-height: 0;
+
+        gap: 14px;
+
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .face-cartao {
+        width: 88%;
+
+        max-width: 420px;
+
+        height: auto;
+        min-height: 0;
+
+        margin: 0;
+        padding: 0;
+    }
+
+    .frente-cartao {
+        align-self: flex-start;
+    }
+
+    .verso-cartao {
+        align-self: flex-end;
+    }
+
+    .face-cartao img {
+        width: 100%;
+        height: auto;
+
+        max-height: none;
+
+        margin: 0;
+        padding: 0;
+
+        object-fit: contain;
+    }
+
+    .face-cartao figcaption {
+        margin-top: 6px;
+
+        font-size: .7rem;
+        letter-spacing: .02em;
+        line-height: 1.4;
+    }
+
+    .texto-marcador {
+        width: 100%;
+
+        min-width: 0;
+
+        margin: 0;
+        padding: 0 3px;
+    }
+
+    .texto-marcador p + p {
+        margin-top: 12px;
+    }
+
+    .texto-marcador .aviso-marcador {
+        margin-top: 14px;
+        font-size: .85rem;
+    }
+
+    .arquivos-complementares {
+        margin-top: 18px;
+        padding-top: 14px;
     }
 
 
@@ -2815,339 +2537,300 @@ button:focus-visible {
 
     .botao-principal,
     .botao-secundario {
-
         width: 100%;
 
-        padding: 14px 18px;
+        min-height: 46px;
 
-        font-size: .9rem;
+        padding: 13px 15px;
 
+        font-size: .88rem;
     }
 
     .acoes-marcador {
-
         align-items: stretch;
 
+        gap: 10px;
+
+        margin-top: 18px;
     }
 
     .acoes-marcador .botao-principal,
     .acoes-marcador .botao-secundario {
-
         width: 100%;
-
     }
 
 
     /* DEMONSTRAÇÃO */
 
     .espaco-video {
+        min-height: 200px;
 
-        min-height: 220px;
-
-        padding: 25px 18px;
-
+        padding: 22px 15px;
     }
 
     .simbolo-video {
-
-        width: 50px;
-        height: 50px;
-
-        font-size: 1.7rem;
-
+        width: 48px;
+        font-size: 1.6rem;
     }
 
 
     /* INSTRUÇÕES */
 
     .passos-experiencia {
-
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 25px;
-
+        gap: 20px;
     }
 
     .numero-passo {
+        width: min(100%, 210px);
 
-        width: min(100%, 240px);
-
-        font-size: 3rem;
-
+        font-size: 2.7rem;
     }
 
     .passos-experiencia h3 {
+        padding: 20px 20px 10px;
 
         font-size: 1.2rem;
-
-        padding: 24px 23px 12px;
-
     }
 
     .passos-experiencia p {
-
-        padding: 0 23px 25px;
+        padding: 0 20px 22px;
 
         font-size: .95rem;
-
     }
 
     .nota-projeto {
-
-        padding: 20px;
-
+        padding: 18px;
         font-size: .9rem;
-
     }
 
 
     /* VÍDEOS */
 
     .moldura-video {
-
         width: 100%;
-
-        padding: 8px;
-
-    }
-
-    .video-envelope {
-
-        max-width: 100%;
-
-        max-height: 480px;
-
+        padding: 7px;
     }
 
     .video-cartao {
+        width: 100%;
 
+        height: auto;
         max-height: none;
-
     }
 
 
     /* DESENVOLVIMENTO */
 
     .grupo-desenvolvimento .titulo-processo {
+        padding: 12px 5px;
 
-        padding: 15px 5px;
-
-        margin-bottom: 25px;
-
+        margin-bottom: 20px;
     }
 
     .linha-processo {
-
-        gap: 30px;
-
+        gap: 25px;
     }
 
     .corpo-etapa,
     .etapa-invertida .corpo-etapa {
-
-        display: grid;
-
-        grid-template-columns: minmax(0, 1fr);
-
-        gap: 25px;
-
-        padding: 25px 20px;
-
-    }
-
-    .etapa-invertida .texto-etapa,
-    .etapa-invertida .galeria-processo {
-
-        grid-column: auto;
-
-        grid-row: auto;
-
-    }
-
-    .numero-etapa {
-
-        width: min(100%, 150px);
-
-        font-size: 2.4rem;
-
-    }
-
-    .texto-etapa h3 {
-
-        font-size: 1.7rem;
-
-    }
-
-    .texto-etapa p {
-
-        font-size: .95rem;
-
-    }
-
-    .galeria-processo {
-
         grid-template-columns: minmax(0, 1fr);
 
         gap: 20px;
 
+        padding: 20px 16px;
+    }
+
+    .etapa-invertida .texto-etapa,
+    .etapa-invertida .galeria-processo {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .numero-etapa {
+        width: min(100%, 145px);
+
+        font-size: 2.4rem;
+    }
+
+    .texto-etapa h3 {
+        font-size: 1.6rem;
+    }
+
+    .texto-etapa p {
+        font-size: .95rem;
+        line-height: 1.7;
+    }
+
+    .galeria-processo {
+        gap: 16px;
     }
 
     .registro-processo {
-
-        padding: 7px;
-
+        padding: 6px;
     }
 
     .registro-processo figcaption {
-
-        padding: 15px 8px 10px;
-
+        padding: 12px 7px 8px;
     }
 
     .registro-processo figcaption strong {
-
         font-size: .95rem;
-
     }
 
     .registro-processo figcaption span {
-
         font-size: .8rem;
-
     }
 
     .ampliar-imagem {
+        right: 6px;
+        bottom: 6px;
 
-        right: 7px;
-
-        bottom: 7px;
-
-        padding: 5px 10px;
+        padding: 5px 9px;
 
         font-size: .65rem;
-
     }
 
     .espaco-registro {
-
-        min-height: 190px;
-
-        padding: 20px;
-
+        min-height: 170px;
+        padding: 18px;
     }
 
     .nota-processo {
-
-        padding: 18px;
-
+        padding: 16px;
     }
 
 
     /* FICHA TÉCNICA */
 
     .ficha-tecnica {
-
-        padding: 25px 22px;
-
+        padding: 22px 19px;
     }
 
     .ficha-tecnica dl {
-
         grid-template-columns: minmax(0, 1fr);
-
     }
 
     .ficha-tecnica dl > div {
-
-        padding: 15px 0;
-
+        padding: 13px 0;
     }
 
 
     /* REFLEXÃO E CRÉDITOS */
 
     .cartao-reflexao {
-
-        padding: 60px 12%;
-
+        padding: 45px 11%;
     }
 
     .cartao-reflexao p {
-
         font-size: .95rem;
-
+        line-height: 1.7;
     }
 
     #creditos .cartao-reflexao {
-
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 20px;
-
+        gap: 18px;
     }
 
 
     /* RODAPÉ */
 
     .rodape-projeto {
-
-        padding: 30px 22px;
-
+        padding: 25px 20px;
     }
 
     .navegacao-final {
-
         flex-direction: column;
 
-        gap: 12px;
-
+        gap: 10px;
     }
-
 }
 
 
 /* ==================================================
-   CELULARES COM TELAS MENORES
+   CELULARES PEQUENOS — ATÉ 380 PX
 ================================================== */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
 
-    .grupo-pagina {
-
-        padding-left: 8px;
-
-        padding-right: 8px;
-
+    :root {
+        --espaco-lateral: 8px;
     }
 
     .menu-projeto {
-
         padding: 0 12px;
-
     }
 
     .sobretitulo,
     .numero-secao {
-
-        font-size: .72rem;
-
+        font-size: .7rem;
     }
 
     .titulo-secao,
     .apresentacao,
-    .cartao-marcador,
     .ficha-tecnica {
+        padding: 20px 16px;
+    }
 
-        padding: 24px 18px;
+    .cartao-marcador,
+    .cartao-fisico {
+        padding: 16px 12px;
 
+        gap: 18px;
+    }
+
+    .dupla-cartao {
+        gap: 12px;
+    }
+
+    .face-cartao {
+        width: 90%;
+    }
+
+    .face-cartao figcaption {
+        font-size: .65rem;
+    }
+
+    .texto-marcador {
+        padding: 0 3px;
     }
 
     .corpo-etapa {
-
-        padding: 22px 15px;
-
+        padding: 18px 13px;
     }
 
+    .cartao-reflexao {
+        padding: 40px 10%;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        font-size: .82rem;
+    }
+}
+
+
+/* ==================================================
+   TELAS BAIXAS EM MODO PAISAGEM
+================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .cabecalho-projeto,
+    .abertura-grupo {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .titulo-imagem-principal img {
+        max-height: 45vh;
+    }
+
+    .navegacao-projeto.menu-aberto {
+        max-height: calc(100dvh - var(--altura-menu));
+    }
 }
 
 
@@ -3158,32 +2841,25 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
 
     html {
-
         scroll-behavior: auto;
-
     }
 
     *,
     *::before,
     *::after {
-
         animation: none !important;
-
         transition: none !important;
-
     }
 
     .botao-principal:hover,
     .botao-secundario:hover,
     .imagem-ampliavel:hover img {
-
         transform: none;
-
     }
-
 }
 
 
 /* ==================================================
-   FIM DO CSS - V17
+   FIM DO CSS
+   POSTAL ENCANTADO — V19
 ================================================== */
