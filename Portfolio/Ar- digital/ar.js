@@ -1,10 +1,8 @@
-
 "use strict";
 
+/* Versão 1 */
+
 (() => {
-
-    // Configurações da experiência
-
     const VIDEO = "./ar%20video/envelope-ar-final.mp4";
     const FPS = 20;
     const ATRASO = 1000;
@@ -41,6 +39,7 @@
     let tempoReconhecimento = 0;
     let primeiroFotograma = null;
     let tempoInicial = 0;
+    let tempoCarregamento = 0;
     let pesoVideo = 0;
 
     let fotogramasAnteriores = 0;
@@ -49,11 +48,9 @@
 
     const controlador = new AbortController();
 
-
-    // Progresso do carregamento
+    /* Carregamento */
 
     function progresso(valor, mensagem) {
-
         valor = Math.round(Math.max(0, Math.min(100, valor)));
 
         $("percentagem").textContent = `${valor}%`;
@@ -69,11 +66,9 @@
     }
 
     function verificarCarregamento() {
-
         if (falha || preparado) return;
 
         if (videoPronto && cameraPronta) {
-
             preparado = true;
 
             clearTimeout(limiteCarregamento);
@@ -89,20 +84,16 @@
             if (seloEncontrado) prepararAnimacao();
 
         } else if (videoPronto) {
-
             progresso(70, "Preparando a câmera...");
 
         } else if (cameraPronta) {
-
             progresso(40, "Preparando a animação...");
         }
     }
 
-
-    // Tratamento de erros
+    /* Erros */
 
     function mostrarErro(mensagem) {
-
         if (falha) return;
 
         falha = true;
@@ -125,11 +116,9 @@
         console.error(mensagem);
     }
 
-
-    // Preparação do vídeo
+    /* Vídeo */
 
     function criarVideo() {
-
         video = document.createElement("video");
 
         video.id = "video-animacao";
@@ -147,19 +136,17 @@
         const suporte = document.createElement("div");
 
         suporte.className = "suporte-video";
-
         suporte.appendChild(video);
+
         document.body.appendChild(suporte);
     }
 
     async function carregarVideo() {
-
         const resposta = await fetch(VIDEO, {
             signal: controlador.signal
         });
 
         if (!resposta.ok) {
-
             throw new Error(
                 "Não foi possível encontrar o vídeo da animação."
             );
@@ -170,13 +157,16 @@
         if (falha) return;
 
         pesoVideo = ficheiro.size;
-
         enderecoVideo = URL.createObjectURL(ficheiro);
 
         await new Promise((resolve, reject) => {
+            function limparEventos() {
+                video.removeEventListener("loadeddata", pronto);
+                video.removeEventListener("canplay", pronto);
+                video.removeEventListener("error", erro);
+            }
 
             function pronto() {
-
                 if (video.readyState >= 2) {
                     limparEventos();
                     resolve();
@@ -184,19 +174,11 @@
             }
 
             function erro() {
-
                 limparEventos();
 
                 reject(new Error(
                     "Não foi possível decodificar o vídeo."
                 ));
-            }
-
-            function limparEventos() {
-
-                video.removeEventListener("loadeddata", pronto);
-                video.removeEventListener("canplay", pronto);
-                video.removeEventListener("error", erro);
             }
 
             video.addEventListener("loadeddata", pronto);
@@ -218,11 +200,9 @@
         verificarCarregamento();
     }
 
-
-    // Material com transparência
+    /* Transparência e geometria */
 
     function prepararMaterial() {
-
         const THREE = AFRAME.THREE;
 
         textura = new THREE.VideoTexture(video);
@@ -232,11 +212,9 @@
         textura.generateMipmaps = false;
         textura.colorSpace = THREE.NoColorSpace;
 
-        // A metade esquerda contém a animação.
-        // A metade direita contém a máscara de transparência.
+        // Metade esquerda: cor. Metade direita: máscara de opacidade.
 
         material = new THREE.ShaderMaterial({
-
             uniforms: {
                 mapa: { value: textura },
                 margem: { value: 0.5 / video.videoWidth }
@@ -262,7 +240,6 @@
                 varying vec2 vUv;
 
                 void main() {
-
                     vec2 uvCor = vec2(
                         mix(margem, 0.5 - margem, vUv.x),
                         vUv.y
@@ -274,9 +251,7 @@
                     );
 
                     vec3 cor = texture2D(mapa, uvCor).rgb;
-
-                    float alpha =
-                        texture2D(mapa, uvMascara).r;
+                    float alpha = texture2D(mapa, uvMascara).r;
 
                     if (alpha < 0.02) discard;
 
@@ -296,17 +271,10 @@
             toneMapped: false
         });
 
-
-        // Tamanho da animação em cada dispositivo
-
         const largura = mobile ? 1.90 : 2.208;
 
         plano.setAttribute("width", largura);
-
-        plano.setAttribute(
-            "height",
-            largura * 1250 / 1100
-        );
+        plano.setAttribute("height", largura * 1250 / 1100);
 
         plano.setAttribute("position", {
             x: 0,
@@ -315,7 +283,6 @@
         });
 
         function aplicarMaterial() {
-
             const mesh = plano.getObject3D("mesh");
 
             if (mesh) {
@@ -328,7 +295,6 @@
         aplicarMaterial();
 
         if (!plano.getObject3D("mesh")) {
-
             throw new Error(
                 "Não foi possível preparar o plano da animação."
             );
@@ -337,11 +303,9 @@
         plano.setAttribute("visible", false);
     }
 
-
-    // Reprodução do vídeo e do som
+    /* Reprodução e som */
 
     async function reproduzirAnimacao(reiniciar = true) {
-
         if (
             !preparado ||
             !seloEncontrado ||
@@ -356,25 +320,19 @@
         }
 
         try {
-
             video.muted = false;
-
             await video.play();
 
         } catch (erro) {
-
             if (pedido !== pedidoReproducao) return;
 
-            // Alguns navegadores exigem interação para ativar o som.
+            // Reprodução sem som quando o navegador bloqueia o áudio.
 
             try {
-
                 video.muted = true;
-
                 await video.play();
 
             } catch (erroVideo) {
-
                 if (pedido !== pedidoReproducao) return;
 
                 $("ativar-som").textContent = "Reproduzir animação";
@@ -405,11 +363,9 @@
     }
 
     function pararAnimacao() {
-
         pedidoReproducao++;
 
         if (video) {
-
             video.pause();
             video.muted = true;
 
@@ -437,11 +393,9 @@
         $("diagnostico-animacao").hidden = true;
     }
 
-
-    // Estados do marcador
+    /* Reconhecimento do marcador */
 
     function prepararAnimacao() {
-
         clearTimeout(temporizador);
 
         if (
@@ -459,20 +413,16 @@
     }
 
     function encontrarSelo() {
-
         if (falha || seloEncontrado) return;
 
         seloEncontrado = true;
-
         tempoReconhecimento = performance.now();
-
         primeiroFotograma = null;
 
         prepararAnimacao();
     }
 
     function perderSelo() {
-
         seloEncontrado = false;
 
         clearTimeout(temporizador);
@@ -483,11 +433,9 @@
             "Selo perdido. Aponte novamente a câmera para o selo dourado.";
     }
 
-
-    // Medição do desempenho
+    /* Medição de desempenho */
 
     function iniciarMedicao() {
-
         if (
             pedidoFotograma !== null &&
             video.cancelVideoFrameCallback
@@ -496,7 +444,6 @@
         }
 
         primeiroFotograma = null;
-
         instanteAnterior = performance.now();
 
         const qualidade = video.getVideoPlaybackQuality?.();
@@ -506,25 +453,18 @@
             : 0;
 
         if (video.requestVideoFrameCallback) {
-
             function medir(agora, dados) {
-
                 if (!seloEncontrado || video.paused || falha) {
-
                     pedidoFotograma = null;
                     return;
                 }
 
                 if (primeiroFotograma === null) {
-
                     primeiroFotograma =
                         (agora - tempoReconhecimento) / 1000;
                 }
 
-                atualizarDiagnostico(
-                    agora,
-                    dados.presentedFrames
-                );
+                atualizarDiagnostico(agora, dados.presentedFrames);
 
                 pedidoFotograma =
                     video.requestVideoFrameCallback(medir);
@@ -536,7 +476,6 @@
     }
 
     function atualizarDiagnostico(agora, apresentados) {
-
         const intervalo = agora - instanteAnterior;
 
         if (intervalo < 1000) return;
@@ -557,25 +496,21 @@
 
         instanteAnterior = agora;
 
-        const totalFrames =
-            Math.round(video.duration * FPS);
+        const totalFrames = Math.round(video.duration * FPS);
 
         const frameAtual = Math.min(
             totalFrames,
             Math.floor(video.currentTime * FPS) + 1
         );
 
-        const recursos =
-            performance.getEntriesByType("resource");
+        const recursos = performance.getEntriesByType("resource");
 
         const bytesTransferidos = recursos.reduce(
-            (total, recurso) =>
-                total + (recurso.transferSize || 0),
+            (total, recurso) => total + (recurso.transferSize || 0),
             0
         );
 
         window.diagnosticoAR = {
-
             dispositivo: mobile ? "Celular" : "Computador",
 
             fpsVideo: fps === null
@@ -591,13 +526,9 @@
                 Number(tempoCarregamento.toFixed(2)),
 
             pesoVideo,
-
             bytesTransferidosObservaveis: bytesTransferidos,
-
             duracao: video.duration,
-
             frameAtual,
-
             totalFrames
         };
 
@@ -606,11 +537,8 @@
         $("diagnostico-animacao").hidden = false;
 
         $("diagnostico-animacao").textContent = [
-
             `Quadro: ${frameAtual}/${totalFrames}`,
-
             `FPS: ${fps === null ? "N/D" : fps.toFixed(1)}`,
-
             `Tempo: ${video.currentTime.toFixed(2)} s`,
 
             `Inicialização: ${
@@ -620,16 +548,11 @@
             }`,
 
             `Vídeo: ${(pesoVideo / 1000000).toFixed(2)} MB`,
-
             `Som: ${video.muted ? "Desativado" : "Ativo"}`
-
         ].join(" | ");
     }
 
-    let tempoCarregamento = 0;
-
     const diagnosticoAlternativo = setInterval(() => {
-
         if (
             !video ||
             video.requestVideoFrameCallback ||
@@ -640,25 +563,19 @@
         ) return;
 
         atualizarDiagnostico(performance.now());
-
     }, 1000);
 
-
-    // Liberação dos recursos
+    /* Libertação de recursos */
 
     function libertarCamera() {
-
         try {
-
             cena?.systems["mindar-image-system"]?.stop();
 
         } catch (erro) {
-
             console.warn("Câmera:", erro);
         }
 
         document.querySelectorAll("video").forEach(elemento => {
-
             elemento.srcObject?.getTracks()
                 .forEach(track => track.stop());
         });
@@ -667,7 +584,6 @@
     }
 
     function libertarRecursos() {
-
         falha = true;
 
         clearTimeout(temporizador);
@@ -683,22 +599,18 @@
         material?.dispose();
 
         if (video) {
-
             video.removeAttribute("src");
             video.load();
         }
 
         if (enderecoVideo) {
-
             URL.revokeObjectURL(enderecoVideo);
         }
     }
 
-
-    // Inicialização
+    /* Inicialização */
 
     document.addEventListener("DOMContentLoaded", () => {
-
         cena = document.querySelector("a-scene");
         marcador = $("marcador");
         plano = $("animacao-envelope");
@@ -713,7 +625,6 @@
             !window.AFRAME ||
             !AFRAME.systems["mindar-image-system"]
         ) {
-
             mostrarErro(
                 "Não foi possível carregar as bibliotecas de realidade aumentada."
             );
@@ -725,7 +636,6 @@
             !window.isSecureContext ||
             !navigator.mediaDevices?.getUserMedia
         ) {
-
             mostrarErro(
                 "A experiência precisa de um navegador compatível e de uma conexão HTTPS."
             );
@@ -737,9 +647,7 @@
 
         window.ControloCamera?.configurar();
 
-
         function ativarBotao() {
-
             if (falha) return;
 
             clearTimeout(limiteCarregamento);
@@ -749,34 +657,26 @@
         }
 
         limiteCarregamento = setTimeout(() => {
-
             mostrarErro(
                 "Não foi possível preparar a cena de realidade aumentada."
             );
-
         }, LIMITE);
 
         if (cena.hasLoaded) {
-
             ativarBotao();
-
         } else {
-
             cena.addEventListener("loaded", ativarBotao, {
                 once: true
             });
         }
 
-
-        // O acesso à câmera só é solicitado após o clique no botão.
+        /* Acesso à câmera após interação do usuário */
 
         botao.addEventListener("click", async () => {
-
             if (iniciado || falha) return;
 
             iniciado = true;
             botao.disabled = true;
-
             tempoInicial = performance.now();
 
             $("inicio-ar").hidden = true;
@@ -785,26 +685,20 @@
             progresso(5, "Preparando os recursos...");
 
             limiteCarregamento = setTimeout(() => {
-
                 mostrarErro(
                     !cameraPronta
                         ? "A câmera não concluiu a inicialização. Verifique as permissões."
                         : "Não foi possível preparar o vídeo."
                 );
-
             }, LIMITE);
 
             try {
-
                 await Promise.all([
-
                     cena.systems["mindar-image-system"].start(),
-
                     carregarVideo()
                 ]);
 
             } catch (erro) {
-
                 mostrarErro(
                     erro.name === "NotAllowedError"
                         ? "O acesso à câmera foi negado. Permita o acesso à câmera nas configurações do navegador."
@@ -814,15 +708,9 @@
             }
         });
 
-
-        // Câmera pronta
-
         cena.addEventListener("arReady", () => {
-
             if (falha) {
-
                 libertarCamera();
-
                 return;
             }
 
@@ -831,11 +719,7 @@
             verificarCarregamento();
         });
 
-
-        // Erros da câmera ou do marcador
-
         cena.addEventListener("arError", () => {
-
             mostrarErro(
                 window.ControloCamera?.ultimoErro === "NotAllowedError"
                     ? "O acesso à câmera foi negado. Permita o acesso à câmera e tente novamente."
@@ -843,27 +727,15 @@
             );
         });
 
-
-        // Reconhecimento do selo
-
         marcador.addEventListener("targetFound", encontrarSelo);
         marcador.addEventListener("targetLost", perderSelo);
 
-
-        // Ativação manual do som
-
         $("ativar-som").addEventListener("click", () => {
-
             reproduzirAnimacao(false);
         });
 
-
-        // Registrar o tempo de carregamento
-
         const observador = new MutationObserver(() => {
-
             if (preparado) {
-
                 tempoCarregamento =
                     (performance.now() - tempoInicial) / 1000;
 
@@ -876,21 +748,13 @@
             attributeFilter: ["hidden"]
         });
 
-
-        // Suspender a animação quando a página estiver oculta
-
         document.addEventListener("visibilitychange", () => {
-
             if (document.hidden) {
-
                 clearTimeout(temporizador);
-
                 pararAnimacao();
 
             } else if (seloEncontrado && preparado && !falha) {
-
                 tempoReconhecimento = performance.now();
-
                 prepararAnimacao();
             }
         });
@@ -898,12 +762,9 @@
         window.addEventListener("pagehide", libertarRecursos);
 
         window.addEventListener("pageshow", evento => {
-
             if (evento.persisted) {
                 location.reload();
             }
         });
-
     });
-
 })();

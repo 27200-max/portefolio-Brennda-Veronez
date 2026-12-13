@@ -1,5 +1,6 @@
+/* Versão 1 */
 
-/* Tipografias do portefólio */
+/* Tipografias */
 
 @font-face {
     font-family: 'Maquina Elegante';
@@ -46,8 +47,7 @@
     font-display: swap;
 }
 
-
-/* Configurações gerais */
+/* Variáveis */
 
 :root {
     --vinho: #510d17;
@@ -60,6 +60,8 @@
     --fonte-principal: 'Maquina Elegante', Georgia, serif;
     --fonte-titulo: 'Maquina Elegante', Georgia, serif;
 }
+
+/* Configurações gerais */
 
 * {
     margin: 0;
@@ -104,32 +106,25 @@ input:focus-visible {
     outline-offset: 4px;
 }
 
-
-/* Câmara e cena de realidade aumentada */
+/* Câmara e cena AR */
 
 body > video {
     position: absolute;
     z-index: 0 !important;
-
     display: block !important;
     visibility: visible !important;
-
     opacity: 1 !important;
     filter: none !important;
     backdrop-filter: none !important;
-
     pointer-events: none;
 }
 
 a-scene {
     position: absolute !important;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     background: transparent !important;
-
     z-index: 1 !important;
 }
 
@@ -145,17 +140,14 @@ a-scene canvas {
     display: none !important;
 }
 
-
-/* Vídeo utilizado como textura */
+/* Textura de vídeo */
 
 .suporte-video {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 1px;
     height: 1px;
-
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
@@ -167,13 +159,11 @@ a-scene canvas {
     height: 1px;
 }
 
-
-/* Ecrãs de entrada, carregamento e erro */
+/* Ecrãs da experiência */
 
 .ecra {
     position: fixed;
     inset: 0;
-
     z-index: 1000;
 
     display: flex;
@@ -191,19 +181,16 @@ a-scene canvas {
     color: var(--marfim);
 
     background:
-
         radial-gradient(
             ellipse at 82% 18%,
             #8d263e 0%,
             transparent 52%
         ),
-
         radial-gradient(
             ellipse at 12% 90%,
             #68162b 0%,
             transparent 55%
         ),
-
         linear-gradient(
             135deg,
             #23050c,
@@ -214,13 +201,9 @@ a-scene canvas {
 
 .ecra::before {
     content: '';
-
     position: fixed;
-
     inset: clamp(10px, 2vw, 24px);
-
     border: 1px solid #d6b47866;
-
     pointer-events: none;
 }
 
@@ -230,15 +213,11 @@ a-scene canvas {
 
 .conteudo {
     position: relative;
-
     width: min(100%, 640px);
-
     margin: auto;
     padding: 20px 0;
-
     text-align: center;
 }
-
 
 /* Títulos e textos */
 
@@ -247,9 +226,7 @@ a-scene canvas {
     font-size: clamp(2.4rem, 6vw, 5rem);
     font-style: italic;
     font-weight: 400;
-
     line-height: 1.1;
-
     margin-bottom: 25px;
 }
 
@@ -257,22 +234,16 @@ a-scene canvas {
     font-family: var(--fonte-titulo);
     font-size: clamp(1.7rem, 4vw, 3rem);
     font-weight: 400;
-
     line-height: 1.2;
-
     margin: 22px 0;
 }
 
 .conteudo p {
     max-width: 48ch;
-
     margin: 16px auto;
-
     font-size: clamp(1rem, 1.5vw, 1.3rem);
     line-height: 1.65;
-
     color: var(--marfim);
-
     overflow-wrap: anywhere;
 }
 
@@ -281,25 +252,17 @@ a-scene canvas {
     color: var(--texto-secundario);
 }
 
-
-/* Botões principais */
+/* Botões */
 
 .conteudo button {
     display: block;
-
     width: min(100%, 430px);
     min-height: 48px;
-
     margin: 25px auto 10px;
     padding: 19px 24px;
 
     color: var(--marfim);
-
-    background: linear-gradient(
-        120deg,
-        #7c2336,
-        #45101d
-    );
+    background: linear-gradient(120deg, #7c2336, #45101d);
 
     border: 1px solid var(--dourado);
     border-radius: 5px;
@@ -310,10 +273,7 @@ a-scene canvas {
 
     cursor: pointer;
     touch-action: manipulation;
-
-    transition:
-        background .2s ease,
-        color .2s ease;
+    transition: background .2s ease, color .2s ease;
 }
 
 .conteudo button:hover:not(:disabled) {
@@ -328,35 +288,26 @@ a-scene canvas {
 
 .regresso {
     display: inline-block;
-
     margin-top: 22px;
-
     color: var(--texto-secundario);
-
     font-size: .95rem;
-
     text-decoration: underline;
     text-underline-offset: 5px;
 }
 
-
-/* Indicador de carregamento */
+/* Carregamento */
 
 .circulo-carregamento {
     position: relative;
-
     width: clamp(125px, 14vw, 180px);
     aspect-ratio: 1;
-
     margin: 0 auto 24px;
 }
 
 .circulo-carregamento svg {
     display: block;
-
     width: 100%;
     height: 100%;
-
     transform: rotate(-90deg);
 }
 
@@ -371,31 +322,24 @@ a-scene canvas {
     stroke: var(--dourado);
     stroke-width: 3;
     stroke-linecap: round;
-
     stroke-dasharray: 326.7256;
     stroke-dashoffset: 326.7256;
-
     transition: stroke-dashoffset .2s ease;
 }
 
 #percentagem {
     position: absolute;
     inset: 0;
-
     display: grid;
     place-items: center;
-
     font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
 .barra-carregamento {
     width: min(100%, 430px);
     height: 5px;
-
     margin: 20px auto;
-
     background: #e8d3a326;
-
     border-radius: 10px;
     overflow: hidden;
 }
@@ -403,11 +347,8 @@ a-scene canvas {
 #barra-progresso {
     width: 0;
     height: 100%;
-
     background: var(--dourado);
-
     border-radius: 10px;
-
     transition: width .2s ease;
 }
 
@@ -415,43 +356,32 @@ a-scene canvas {
     color: var(--texto-secundario);
 }
 
-
-/* Ecrã de erro */
+/* Erro */
 
 .simbolo-erro {
     display: grid;
     place-items: center;
-
     width: 100px;
     aspect-ratio: 1;
-
     margin: 0 auto 25px;
-
     border: 1px solid var(--dourado);
     border-radius: 50%;
-
     color: var(--dourado);
-
     font-size: 3rem;
 }
 
-
-/* Interface da experiência */
+/* Interface AR */
 
 #interface-ar {
     position: fixed;
     inset: 0;
-
     z-index: 10;
-
     pointer-events: none;
-
     background: transparent;
 }
 
 .voltar {
     position: absolute;
-
     top: max(16px, env(safe-area-inset-top));
     left: max(16px, env(safe-area-inset-left));
 
@@ -469,20 +399,16 @@ a-scene canvas {
 
     font-size: .85rem;
     text-decoration: none;
-
     pointer-events: auto;
 }
 
 .instrucoes {
     position: absolute;
-
     left: 50%;
     bottom: max(20px, env(safe-area-inset-bottom));
-
     transform: translateX(-50%);
 
     width: min(88%, 360px);
-
     padding: 15px 18px;
 
     color: var(--marfim);
@@ -492,14 +418,12 @@ a-scene canvas {
     border-radius: 8px;
 
     text-align: center;
-
     transition: opacity .2s ease;
 }
 
 .instrucoes h2 {
     font-size: 1.25rem;
     font-weight: 400;
-
     margin-bottom: 8px;
 }
 
@@ -512,22 +436,16 @@ body.alvo-encontrado .instrucoes {
     opacity: 0;
 }
 
-
-/* Ativação manual do som */
+/* Som */
 
 #ativar-som {
     position: absolute;
-
     left: 50%;
-
-    bottom:
-        calc(120px + env(safe-area-inset-bottom));
-
+    bottom: calc(120px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
 
     max-width: 90%;
     min-height: 44px;
-
     padding: 12px 24px;
 
     color: var(--marfim);
@@ -537,10 +455,8 @@ body.alvo-encontrado .instrucoes {
     border-radius: 30px;
 
     font-weight: 700;
-
     cursor: pointer;
     pointer-events: auto;
-
     z-index: 15;
 }
 
@@ -548,17 +464,14 @@ body.alvo-encontrado #ativar-som {
     bottom: max(30px, env(safe-area-inset-bottom));
 }
 
-
-/* Diagnóstico técnico */
+/* Diagnóstico */
 
 #diagnostico-animacao {
     position: absolute;
-
     bottom: 10px;
     left: 10px;
 
     max-width: calc(100% - 20px);
-
     padding: 8px 12px;
 
     color: var(--marfim);
@@ -570,16 +483,13 @@ body.alvo-encontrado #ativar-som {
     font-family: monospace;
     font-size: 11px;
     line-height: 1.5;
-
     overflow-wrap: anywhere;
 
     pointer-events: none;
-
     z-index: 14;
 }
 
-
-/* Adaptação a telemóveis */
+/* Telemóveis */
 
 @media (max-width: 600px) {
 
@@ -622,7 +532,6 @@ body.alvo-encontrado #ativar-som {
     }
 }
 
-
 /* Ecrãs horizontais */
 
 @media (max-height: 500px) {
@@ -650,8 +559,7 @@ body.alvo-encontrado #ativar-som {
     }
 }
 
-
-/* Preferências de acessibilidade */
+/* Acessibilidade */
 
 @media (prefers-reduced-motion: reduce) {
 

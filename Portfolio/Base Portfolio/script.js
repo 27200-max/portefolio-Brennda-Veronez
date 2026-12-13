@@ -1,34 +1,28 @@
 'use strict';
 
-/* ==============================================================
-   INTERAÇÕES DO PORTFÓLIO
-   ============================================================== */
+/* Versão 1 */
 
-const menuFixo = document.querySelector('.menu-fixo');
+const menu = document.querySelector('.menu-fixo');
+const links = document.querySelectorAll('.menu-fixo a');
+const secoes = document.querySelectorAll('.secao-portfolio');
 
-const linksDoMenu = [
-    ...document.querySelectorAll('.menu-fixo a')
-];
-
-const secoesDoPortfolio = [
-    ...document.querySelectorAll('.secao-portfolio')
-];
+const textos = document.querySelectorAll(
+    '.biografia, .texto-formacao, ' +
+    '.etiqueta-programa .conteudo-caixa, ' +
+    '.legenda .conteudo-caixa'
+);
 
 const tamanhoMinimoRem = 0.78;
 
 let pedidoAtualizacao = null;
 let pedidoNavegacao = null;
 
+/* Altura do menu */
 
-/* ==============================================================
-   ALTURA DO MENU
-   ============================================================== */
+function atualizarAlturaMenu() {
+    if (!menu) return;
 
-function atualizarAlturaDoMenu() {
-
-    if (!menuFixo) return;
-
-    const altura = menuFixo.getBoundingClientRect().height;
+    const altura = menu.getBoundingClientRect().height;
 
     if (!Number.isFinite(altura) || altura <= 0) return;
 
@@ -36,247 +30,137 @@ function atualizarAlturaDoMenu() {
         '--altura-menu-medida',
         `${altura}px`
     );
-
 }
 
-
-/* ==============================================================
-   NAVEGAÇÃO ENTRE SECÇÕES
-   ============================================================== */
-
-function definirLinkAtivo(identificador) {
-
-    for (const link of linksDoMenu) {
-
-        if (link.hash === `#${identificador}`) {
-
-            link.setAttribute('aria-current', 'location');
-
-        } else {
-
-            link.removeAttribute('aria-current');
-
-        }
-
-    }
-
-}
-
-
-function obterIdentificadorDaSecao(secao) {
-
-    if (!secao) return '';
-
-    return secao.classList.contains('secao-galeria')
-        ? 'trabalhos'
-        : secao.id;
-
-}
-
+/* Secção ativa */
 
 function destacarSecaoAtual() {
+    if (!secoes.length) return;
 
-    if (!secoesDoPortfolio.length) return;
+    const alturaMenu = menu?.getBoundingClientRect().height || 0;
 
-    const alturaMenu =
-        menuFixo?.getBoundingClientRect().height || 0;
+    const pontoLeitura =
+        alturaMenu + (window.innerHeight - alturaMenu) * 0.35;
 
-    const pontoDeLeitura =
-        alturaMenu +
-        (window.innerHeight - alturaMenu) * 0.35;
+    let secaoAtual = secoes[0];
 
-    let secaoAtual = secoesDoPortfolio[0];
-
-    for (const secao of secoesDoPortfolio) {
-
+    for (const secao of secoes) {
         const limites = secao.getBoundingClientRect();
 
-        if (
-            limites.top <= pontoDeLeitura &&
-            limites.bottom >= pontoDeLeitura
-        ) {
-
+        if (limites.top <= pontoLeitura &&
+            limites.bottom >= pontoLeitura) {
             secaoAtual = secao;
             break;
-
         }
 
-        if (limites.top < pontoDeLeitura) {
-
+        if (limites.top < pontoLeitura) {
             secaoAtual = secao;
-
         }
-
     }
 
-    definirLinkAtivo(
-        obterIdentificadorDaSecao(secaoAtual)
-    );
+    const identificador = secaoAtual.classList.contains('secao-galeria')
+        ? 'trabalhos'
+        : secaoAtual.id;
 
+    for (const link of links) {
+        if (link.hash === `#${identificador}`) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    }
 }
 
+/* Ajuste dos textos */
 
-function acompanharNavegacao() {
-
-    if (pedidoNavegacao !== null) return;
-
-    pedidoNavegacao = requestAnimationFrame(() => {
-
-        destacarSecaoAtual();
-
-        pedidoNavegacao = null;
-
-    });
-
-}
-
-
-/* ==============================================================
-   AJUSTE DOS TEXTOS
-   ============================================================== */
-
-function ajustarTextosDosCartoes() {
-
-    const textosDosCartoes = document.querySelectorAll(
-        '.biografia, .texto-formacao, ' +
-        '.etiqueta-programa .conteudo-caixa, ' +
-        '.legenda .conteudo-caixa'
-    );
-
-    const tamanhoBase = Number.parseFloat(
+function ajustarTextos() {
+    const tamanhoBase = parseFloat(
         getComputedStyle(document.documentElement).fontSize
     );
 
-    if (
-        !Number.isFinite(tamanhoBase) ||
-        tamanhoBase <= 0
-    ) return;
+    if (!Number.isFinite(tamanhoBase) || tamanhoBase <= 0) return;
 
+    for (const texto of textos) {
+        texto.style.removeProperty('font-size');
 
-    for (const caixaDeTexto of textosDosCartoes) {
+        let tamanho = parseFloat(getComputedStyle(texto).fontSize);
 
-        caixaDeTexto.style.removeProperty('font-size');
+        if (!Number.isFinite(tamanho)) continue;
 
-        let tamanhoDoTexto = Number.parseFloat(
-            getComputedStyle(caixaDeTexto).fontSize
-        );
-
-        if (!Number.isFinite(tamanhoDoTexto)) continue;
-
-        const tamanhoMinimo = Math.min(
-            tamanhoDoTexto,
+        const minimo = Math.min(
+            tamanho,
             tamanhoMinimoRem * tamanhoBase
         );
 
-
         for (let tentativa = 0; tentativa < 60; tentativa++) {
-
             const alturaCabe =
-                caixaDeTexto.scrollHeight <=
-                caixaDeTexto.clientHeight + 1;
+                texto.scrollHeight <= texto.clientHeight + 1;
 
             const larguraCabe =
-                caixaDeTexto.scrollWidth <=
-                caixaDeTexto.clientWidth + 1;
+                texto.scrollWidth <= texto.clientWidth + 1;
 
-            if (alturaCabe && larguraCabe) break;
+            if ((alturaCabe && larguraCabe) || tamanho <= minimo) {
+                break;
+            }
 
-            if (tamanhoDoTexto <= tamanhoMinimo) break;
+            tamanho = Math.max(minimo, tamanho * 0.96);
 
-            tamanhoDoTexto = Math.max(
-                tamanhoMinimo,
-                tamanhoDoTexto * 0.96
-            );
-
-            caixaDeTexto.style.fontSize =
-                `${tamanhoDoTexto / tamanhoBase}rem`;
-
+            texto.style.fontSize = `${tamanho / tamanhoBase}rem`;
         }
-
     }
-
 }
 
-
-/* ==============================================================
-   ATUALIZAÇÃO DA PÁGINA
-   ============================================================== */
+/* Atualização da página */
 
 function atualizarPagina() {
-
-    atualizarAlturaDoMenu();
-
-    ajustarTextosDosCartoes();
-
+    atualizarAlturaMenu();
+    ajustarTextos();
     destacarSecaoAtual();
-
 }
 
-
 function agendarAtualizacao() {
-
     if (pedidoAtualizacao !== null) {
-
         cancelAnimationFrame(pedidoAtualizacao);
-
     }
 
     pedidoAtualizacao = requestAnimationFrame(() => {
-
         atualizarPagina();
-
         pedidoAtualizacao = null;
-
     });
-
 }
 
+function acompanharNavegacao() {
+    if (pedidoNavegacao !== null) return;
 
-/* ==============================================================
-   INICIALIZAÇÃO
-   ============================================================== */
+    pedidoNavegacao = requestAnimationFrame(() => {
+        destacarSecaoAtual();
+        pedidoNavegacao = null;
+    });
+}
+
+/* Inicialização */
 
 atualizarPagina();
 
+window.addEventListener('scroll', acompanharNavegacao, {
+    passive: true
+});
 
-window.addEventListener(
-    'scroll',
-    acompanharNavegacao,
-    { passive: true }
-);
+window.addEventListener('resize', agendarAtualizacao, {
+    passive: true
+});
 
+window.addEventListener('load', atualizarPagina, {
+    once: true
+});
 
-window.addEventListener(
-    'resize',
-    agendarAtualizacao,
-    { passive: true }
-);
+document.fonts?.ready.then(atualizarPagina);
 
-
-window.addEventListener(
-    'load',
-    atualizarPagina,
-    { once: true }
-);
-
-
-if (document.fonts && document.fonts.ready) {
-
-    document.fonts.ready.then(atualizarPagina);
-
-}
-
-
-if ('ResizeObserver' in window && menuFixo) {
-
-    const observadorDoMenu = new ResizeObserver(() => {
-
-        atualizarAlturaDoMenu();
-
+if ('ResizeObserver' in window && menu) {
+    const observador = new ResizeObserver(() => {
+        atualizarAlturaMenu();
         destacarSecaoAtual();
-
     });
 
-    observadorDoMenu.observe(menuFixo);
-
+    observador.observe(menu);
 }

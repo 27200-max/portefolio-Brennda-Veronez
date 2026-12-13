@@ -1,10 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -13,11 +10,10 @@
 
     <title>Experiência AR Digital</title>
 
-    <link rel="stylesheet" href="./ar.css?v=61">
-    <link rel="stylesheet" href="./camara.css?v=61">
+    <link rel="stylesheet" href="./ar.css?v=1">
+    <link rel="stylesheet" href="./camara.css?v=1">
 
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
     <script defer src="./camara.js?v=61"></script>
@@ -26,61 +22,42 @@
 
 <body>
 
-    <!-- Tela inicial -->
-
+    <!-- Entrada -->
     <main id="inicio-ar" class="ecra">
-
         <div class="conteudo">
 
             <h1>Experiência AR<br>Digital</h1>
 
-            <p>
-                Descubra o que se esconde dentro do envelope.
-            </p>
+            <p>Descubra o que se esconde dentro do envelope.</p>
 
             <button id="iniciar-experiencia" type="button" disabled>
                 Preparando...
             </button>
 
             <p class="nota">
-                Abra o portfólio no computador e aponte
-                a câmera do celular para o selo dourado.
-                Permita o acesso à câmera e ative o som
-                do dispositivo.
+                Abra o portfólio no computador e aponte a câmera
+                do celular para o selo dourado.
+                Permita o acesso à câmera e ative o som do dispositivo.
             </p>
 
-            <a class="regresso"
-               href="../Base%20Portfolio/index.html#carta">
+            <a class="regresso" href="../Base%20Portfolio/index.html#carta">
                 Voltar ao portfólio
             </a>
 
         </div>
-
     </main>
 
-
-    <!-- Tela de carregamento -->
-
-    <section id="carregamento-ar"
-             class="ecra"
-             role="status"
-             aria-live="polite"
-             hidden>
+    <!-- Carregamento -->
+    <section id="carregamento-ar" class="ecra"
+             role="status" aria-live="polite" hidden>
 
         <div class="conteudo">
 
             <div class="circulo-carregamento">
 
                 <svg viewBox="0 0 120 120" aria-hidden="true">
-
-                    <circle class="circulo-fundo"
-                            cx="60" cy="60" r="52">
-                    </circle>
-
-                    <circle id="circulo-progresso"
-                            cx="60" cy="60" r="52">
-                    </circle>
-
+                    <circle class="circulo-fundo" cx="60" cy="60" r="52"></circle>
+                    <circle id="circulo-progresso" cx="60" cy="60" r="52"></circle>
                 </svg>
 
                 <span id="percentagem">0%</span>
@@ -100,24 +77,16 @@
 
             </div>
 
-            <p id="texto-carregamento">
-                Carregando os recursos...
-            </p>
+            <p id="texto-carregamento">Carregando os recursos...</p>
 
         </div>
-
     </section>
 
-
-    <!-- Tela de erro -->
-
+    <!-- Erro -->
     <section id="erro-ar" class="ecra" role="alert" hidden>
-
         <div class="conteudo">
 
-            <div class="simbolo-erro" aria-hidden="true">
-                !
-            </div>
+            <div class="simbolo-erro" aria-hidden="true">!</div>
 
             <h2>Ocorreu um erro</h2>
 
@@ -129,33 +98,26 @@
                 Tentar novamente
             </button>
 
-            <a class="regresso"
-               href="../Base%20Portfolio/index.html#carta">
+            <a class="regresso" href="../Base%20Portfolio/index.html#carta">
                 Voltar ao portfólio
             </a>
 
         </div>
-
     </section>
 
-
-    <!-- Interface da experiência -->
-
+    <!-- Interface AR -->
     <div id="interface-ar" hidden>
 
-        <a class="voltar"
-           href="../Base%20Portfolio/index.html#carta">
+        <a class="voltar" href="../Base%20Portfolio/index.html#carta">
             ← Voltar ao portfólio
         </a>
 
         <div class="instrucoes">
-
             <h2>Experiência AR Digital</h2>
 
             <p id="estado" aria-live="polite">
                 Aponte a câmera para o selo dourado.
             </p>
-
         </div>
 
         <button id="ativar-som" type="button" hidden>
@@ -164,37 +126,26 @@
 
         <div id="diagnostico-animacao" hidden></div>
 
-        <button id="camera-abrir"
-                type="button"
+        <button id="camera-abrir" type="button"
                 aria-controls="camera-painel"
-                aria-expanded="false"
-                hidden>
+                aria-expanded="false" hidden>
             Câmera
         </button>
 
-
         <!-- Configurações da câmera -->
-
         <section id="camera-painel"
-                 aria-labelledby="titulo-camera"
-                 hidden>
+                 aria-labelledby="titulo-camera" hidden>
 
             <div class="camera-cabecalho">
 
-                <h2 id="titulo-camera">
-                    Configurações da câmera
-                </h2>
+                <h2 id="titulo-camera">Configurações da câmera</h2>
 
-                <button id="camera-fechar"
-                        type="button"
+                <button id="camera-fechar" type="button"
                         aria-label="Fechar configurações">
                     ×
                 </button>
 
             </div>
-
-
-            <!-- Diagnóstico -->
 
             <div class="camera-diagnostico">
 
@@ -235,12 +186,7 @@
 
             </div>
 
-
-            <!-- Seleção da câmera -->
-
-            <label for="camera-lista">
-                Selecionar câmera
-            </label>
+            <label for="camera-lista">Selecionar câmera</label>
 
             <select id="camera-lista"></select>
 
@@ -248,57 +194,32 @@
                 Usar esta câmera
             </button>
 
-
-            <!-- Foco -->
-
             <button id="camera-foco" type="button">
                 Ativar foco contínuo
             </button>
 
             <label class="camera-checkbox">
-
                 <input id="camera-toque" type="checkbox">
-
                 Ajustar o foco ao tocar na tela
-
             </label>
-
-
-            <!-- Exposição -->
 
             <button id="camera-exposicao-auto" type="button">
                 Ativar exposição automática
             </button>
 
             <div class="camera-slider-titulo">
-
-                <label for="camera-exposicao">
-                    Exposição
-                </label>
-
+                <label for="camera-exposicao">Exposição</label>
                 <span id="valor-exposicao">0</span>
-
             </div>
 
             <input id="camera-exposicao" type="range" disabled>
 
-
-            <!-- Zoom -->
-
             <div class="camera-slider-titulo">
-
-                <label for="camera-zoom">
-                    Zoom
-                </label>
-
+                <label for="camera-zoom">Zoom</label>
                 <span id="valor-zoom">1</span>
-
             </div>
 
             <input id="camera-zoom" type="range" disabled>
-
-
-            <!-- Atualização do diagnóstico -->
 
             <button id="camera-atualizar" type="button">
                 Atualizar diagnóstico
@@ -314,9 +235,7 @@
 
     </div>
 
-
-    <!-- Cena de realidade aumentada -->
-
+    <!-- Cena MindAR -->
     <a-scene
         mindar-image="
             imageTargetSrc: ./target%20selo.mind;
@@ -330,63 +249,40 @@
             uiScanning: no;
             uiError: no;
         "
-
         color-space="sRGB"
-
         renderer="
             colorManagement: true;
             alpha: true;
             antialias: false;
         "
-
         vr-mode-ui="enabled: false"
-
         device-orientation-permission-ui="enabled: false"
-
         embedded>
 
-
-        <!-- Câmera -->
-
-        <a-camera
-            position="0 0 0"
-            look-controls="enabled: false">
+        <a-camera position="0 0 0"
+                  look-controls="enabled: false">
         </a-camera>
 
-
-        <!-- Marcador do selo -->
-
-        <a-entity
-            id="marcador"
-            mindar-image-target="targetIndex: 0">
-
-
-            <!-- Plano da animação -->
+        <a-entity id="marcador" mindar-image-target="targetIndex: 0">
 
             <a-plane
                 id="animacao-envelope"
-
                 width="2.208"
                 height="2.509091"
-
                 position="0 0.74304 0.001"
                 rotation="0 0 0"
-
                 material="
                     shader: flat;
                     transparent: true;
                     side: double;
                     depthWrite: false;
                 "
-
                 visible="false">
-
             </a-plane>
 
         </a-entity>
 
     </a-scene>
-
 
     <noscript>
         Esta experiência precisa do JavaScript para funcionar.

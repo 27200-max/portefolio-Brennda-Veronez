@@ -1,14 +1,13 @@
+/* Versão 1 */
 
 /* Botão de configurações */
 
 #camera-abrir {
     position: absolute;
-
     top: max(16px, env(safe-area-inset-top));
     right: max(16px, env(safe-area-inset-right));
 
     min-height: 44px;
-
     padding: 10px 15px;
 
     color: var(--marfim);
@@ -22,21 +21,14 @@
 
     pointer-events: auto;
     cursor: pointer;
-
     z-index: 20;
 }
 
-
-/* Painel da câmara */
+/* Painel */
 
 #camera-painel {
     position: absolute;
-
-    top: max(
-        70px,
-        calc(env(safe-area-inset-top) + 55px)
-    );
-
+    top: max(70px, calc(env(safe-area-inset-top) + 55px));
     right: 16px;
 
     width: min(340px, calc(100vw - 32px));
@@ -58,21 +50,14 @@
     font-family: var(--fonte-principal);
 
     pointer-events: auto;
-
     z-index: 21;
 }
 
-
-/* Cabeçalho do painel */
-
 .camera-cabecalho {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 10px;
-
     margin-bottom: 18px;
 }
 
@@ -83,33 +68,26 @@
 
 #camera-painel #camera-fechar {
     flex-shrink: 0;
-
     width: 40px;
     height: 40px;
-
     margin: 0;
     padding: 0;
-
     font-size: 1.5rem;
 }
 
-
-/* Dados de diagnóstico */
+/* Diagnóstico */
 
 .camera-diagnostico {
     margin-bottom: 18px;
     padding: 10px 0;
-
     border-top: 1px solid #d6b47855;
     border-bottom: 1px solid #d6b47855;
 }
 
 .camera-diagnostico > div {
     display: flex;
-
     justify-content: space-between;
     align-items: flex-start;
-
     gap: 14px;
 
     margin: 10px 0;
@@ -124,10 +102,8 @@
 
 .camera-diagnostico strong {
     max-width: 65%;
-
     text-align: right;
     font-weight: 400;
-
     overflow-wrap: anywhere;
 }
 
@@ -135,14 +111,12 @@
     color: #93d6a2;
 }
 
-
-/* Botões e seleção */
+/* Controlos */
 
 #camera-painel button,
 #camera-painel select {
     width: 100%;
     min-height: 40px;
-
     margin: 6px 0;
     padding: 10px;
 
@@ -174,79 +148,60 @@
     font-size: .85rem;
 }
 
-
-/* Controlo da focagem */
+/* Focagem */
 
 .camera-checkbox {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     margin: 12px 0;
-
     line-height: 1.4;
 }
 
 .camera-checkbox input {
     width: 17px;
     height: 17px;
-
     accent-color: var(--dourado);
 }
-
 
 /* Exposição e zoom */
 
 .camera-slider-titulo {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 10px;
 
     margin-top: 16px;
-
     font-size: .85rem;
 }
 
 #camera-painel input[type="range"] {
     width: 100%;
-
     margin: 12px 0;
-
     accent-color: var(--dourado);
-
     cursor: pointer;
 }
 
 #valor-exposicao,
 #valor-zoom {
     color: var(--texto-secundario);
-
     font-size: .75rem;
 }
-
 
 /* Mensagens */
 
 #camera-mensagem {
     margin-top: 12px;
-
     color: var(--texto-secundario);
-
     font-size: .8rem;
     line-height: 1.5;
 }
 
-
-/* Indicador visual de focagem */
+/* Indicador de focagem */
 
 #camera-ponto {
     position: fixed;
-
     width: 65px;
     height: 65px;
 
@@ -254,14 +209,11 @@
     border-radius: 5px;
 
     transform: translate(-50%, -50%);
-
     pointer-events: none;
-
     z-index: 22;
 }
 
-
-/* Adaptação a telemóveis */
+/* Telemóveis */
 
 @media (max-width: 600px) {
 
@@ -272,7 +224,6 @@
 
     #camera-painel {
         width: min(320px, calc(100vw - 32px));
-
         padding: 15px;
     }
 

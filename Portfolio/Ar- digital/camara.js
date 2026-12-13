@@ -1,11 +1,10 @@
-
 "use strict";
 
-(() => {
+/* Versão 1 */
 
+(() => {
     const $ = id => document.getElementById(id);
     const media = navigator.mediaDevices;
-
     const CHAVE_CAMERA = "ar-camera-selecionada";
 
     let track = null;
@@ -20,21 +19,16 @@
 
     let atualizacao;
     let temporizadorPonto;
-
     let cameraEscolhida = "";
 
     try {
-
         cameraEscolhida =
             sessionStorage.getItem(CHAVE_CAMERA) || "";
-
     } catch (erro) {}
 
-
-    // Configuração da câmera
+    /* Configuração da câmera */
 
     function configurar() {
-
         if (configurado || !media?.getUserMedia) return;
 
         configurado = true;
@@ -42,7 +36,6 @@
         const original = media.getUserMedia.bind(media);
 
         media.getUserMedia = async constraints => {
-
             if (!constraints?.video) {
                 return original(constraints);
             }
@@ -53,12 +46,9 @@
                     : {};
 
             const configuracao = {
-
                 ...preferencias,
-
                 width: { ideal: 1280 },
                 height: { ideal: 720 },
-
                 frameRate: {
                     ideal: 30,
                     max: 30
@@ -66,7 +56,6 @@
             };
 
             if (cameraEscolhida) {
-
                 delete configuracao.facingMode;
 
                 configuracao.deviceId = {
@@ -74,7 +63,6 @@
                 };
 
             } else if (!configuracao.deviceId) {
-
                 configuracao.facingMode = {
                     ideal: "environment"
                 };
@@ -83,14 +71,12 @@
             let stream;
 
             try {
-
                 stream = await original({
                     ...constraints,
                     video: configuracao
                 });
 
             } catch (erro) {
-
                 window.ControloCamera.ultimoErro = erro.name;
 
                 if (
@@ -101,17 +87,13 @@
                 cameraEscolhida = "";
 
                 try {
-
                     sessionStorage.removeItem(CHAVE_CAMERA);
-
                 } catch (e) {}
 
                 try {
-
                     stream = await original(constraints);
 
                 } catch (erroAlternativo) {
-
                     window.ControloCamera.ultimoErro =
                         erroAlternativo.name;
 
@@ -120,7 +102,6 @@
             }
 
             if (encerrado) {
-
                 stream.getTracks().forEach(t => t.stop());
 
                 throw new Error(
@@ -131,9 +112,7 @@
             const camera = stream.getVideoTracks()[0];
 
             if (camera) {
-
                 try {
-
                     const suportadas =
                         camera.getCapabilities?.() || {};
 
@@ -142,29 +121,23 @@
                     if (
                         suportadas.focusMode?.includes("continuous")
                     ) {
-
                         automaticos.focusMode = "continuous";
                     }
 
                     if (
                         suportadas.exposureMode?.includes("continuous")
                     ) {
-
                         automaticos.exposureMode = "continuous";
                     }
 
                     if (Object.keys(automaticos).length) {
-
                         await camera.applyConstraints({
-
                             ...camera.getConstraints(),
-
                             advanced: [automaticos]
                         });
                     }
 
                 } catch (erro) {
-
                     console.warn(
                         "Ajustes automáticos indisponíveis.",
                         erro
@@ -173,7 +146,6 @@
             }
 
             if (encerrado) {
-
                 stream.getTracks().forEach(t => t.stop());
 
                 throw new Error(
@@ -187,19 +159,13 @@
         };
     }
 
-
-    // Mensagens do painel
+    /* Mensagens e diagnóstico */
 
     function mensagem(texto) {
-
         $("camera-mensagem").textContent = texto;
     }
 
-
-    // Diagnóstico da câmera
-
     function atualizarDiagnostico() {
-
         if (!track || !video) return;
 
         const dados = track.getSettings();
@@ -238,26 +204,18 @@
         );
 
         window.diagnosticoCamera = {
-
             camera: track.label,
-
             configuracoes: dados,
-
             capacidades,
-
             largura: video.videoWidth,
-
             altura: video.videoHeight,
-
             seloEncontrado
         };
     }
 
-
-    // Aplicar ajustes sem reiniciar a experiência
+    /* Ajustes da câmera */
 
     async function aplicarConfiguracao(novas) {
-
         if (!track || ocupado) return false;
 
         ocupado = true;
@@ -268,13 +226,10 @@
         };
 
         try {
-
             const atuais = track.getConstraints();
 
             await track.applyConstraints({
-
                 ...atuais,
-
                 advanced: [pretendidos]
             });
 
@@ -285,28 +240,21 @@
             return true;
 
         } catch (erro) {
-
-            mensagem(
-                "O navegador não aceitou este ajuste."
-            );
+            mensagem("O navegador não aceitou este ajuste.");
 
             console.warn(erro);
 
             return false;
 
         } finally {
-
             ocupado = false;
         }
     }
 
-
-    // Foco e exposição automáticos
+    /* Foco e exposição automáticos */
 
     async function ativarAutomatico(propriedade, nome) {
-
         if (!capacidades[propriedade]?.includes("continuous")) {
-
             mensagem(
                 `O modo contínuo de ${nome.toLowerCase()} não é suportado.`
             );
@@ -315,27 +263,21 @@
         }
 
         const sucesso = await aplicarConfiguracao({
-
             [propriedade]: "continuous"
         });
 
         if (!sucesso) return;
 
         mensagem(
-
             track.getSettings()[propriedade] === "continuous"
-
                 ? `Modo contínuo de ${nome.toLowerCase()} ativado.`
-
                 : "Ajuste solicitado, mas não confirmado."
         );
     }
 
-
-    // Controles deslizantes
+    /* Exposição e zoom */
 
     function prepararSlider(id, valorId, propriedade) {
-
         const slider = $(id);
         const intervalo = capacidades[propriedade];
 
@@ -345,7 +287,6 @@
             !Number.isFinite(intervalo.max) ||
             intervalo.min === intervalo.max
         ) {
-
             slider.disabled = true;
 
             $(valorId).textContent = "Não suportado";
@@ -364,9 +305,7 @@
         slider.value =
             dados[propriedade] ??
             Math.max(
-
                 intervalo.min,
-
                 Math.min(
                     intervalo.max,
                     propriedade === "zoom" ? 1 : 0
@@ -379,22 +318,18 @@
             Number(slider.value).toFixed(1);
 
         slider.oninput = () => {
-
             $(valorId).textContent =
                 Number(slider.value).toFixed(1);
         };
 
         slider.onchange = async () => {
-
             const sucesso = await aplicarConfiguracao({
-
                 [propriedade]: Number(slider.value)
             });
 
             const valorReal = track.getSettings()[propriedade];
 
             if (valorReal !== undefined) {
-
                 slider.value = valorReal;
 
                 $(valorId).textContent =
@@ -402,7 +337,6 @@
             }
 
             if (sucesso) {
-
                 mensagem(
                     valorReal !== undefined
                         ? "Configuração atualizada."
@@ -412,18 +346,13 @@
         };
     }
 
-
-    // Seleção de câmeras
+    /* Seleção da câmera */
 
     async function listarCamaras() {
-
         try {
-
-            const dispositivos =
-                await media.enumerateDevices();
+            const dispositivos = await media.enumerateDevices();
 
             const cameras = dispositivos.filter(dispositivo =>
-
                 dispositivo.kind === "videoinput" &&
                 dispositivo.deviceId
             );
@@ -433,9 +362,7 @@
             lista.replaceChildren();
 
             cameras.forEach((camera, indice) => {
-
-                const opcao =
-                    document.createElement("option");
+                const opcao = document.createElement("option");
 
                 opcao.value = camera.deviceId;
 
@@ -447,51 +374,39 @@
 
             lista.value = track.getSettings().deviceId || "";
 
-            $("camera-trocar").disabled =
-                cameras.length < 2;
+            $("camera-trocar").disabled = cameras.length < 2;
 
         } catch (erro) {
-
-            mensagem(
-                "Não foi possível listar as câmeras."
-            );
+            mensagem("Não foi possível listar as câmeras.");
         }
     }
 
     function trocarCamera() {
-
         const escolha = $("camera-lista").value;
 
         if (!escolha) return;
 
         try {
-
             sessionStorage.setItem(CHAVE_CAMERA, escolha);
 
             location.reload();
 
         } catch (erro) {
-
             mensagem(
                 "Não foi possível salvar a câmera selecionada."
             );
         }
     }
 
-
-    // Ajuste de foco por toque na tela
+    /* Foco por toque */
 
     function suportaFocoToque() {
-
         const suportadas =
             media.getSupportedConstraints?.() || {};
 
         return Boolean(
-
             suportadas.pointsOfInterest &&
-
             capacidades.focusMode?.some(modo =>
-
                 modo === "single-shot" ||
                 modo === "continuous"
             )
@@ -499,21 +414,15 @@
     }
 
     async function focarNoPonto(evento) {
-
         if (!track || !video || ocupado) return;
-
         if (!$("camera-toque").checked) return;
-
         if (!suportaFocoToque()) return;
-
         if ($("interface-ar").hidden) return;
 
         if (
-
             evento.target.closest?.(
                 "#camera-painel, #camera-abrir, a, button"
             )
-
         ) return;
 
         const rect = video.getBoundingClientRect();
@@ -529,21 +438,16 @@
         if (x < 0 || x > 1 || y < 0 || y > 1) return;
 
         const novas = {
-
             pointsOfInterest: [{ x, y }]
         };
 
         if (
-
             capacidades.focusMode?.includes("single-shot")
-
         ) {
-
             novas.focusMode = "single-shot";
         }
 
-        const sucesso =
-            await aplicarConfiguracao(novas);
+        const sucesso = await aplicarConfiguracao(novas);
 
         if (!sucesso) return;
 
@@ -553,7 +457,6 @@
     }
 
     function mostrarPonto(x, y) {
-
         const ponto = $("camera-ponto");
 
         clearTimeout(temporizadorPonto);
@@ -564,24 +467,18 @@
         ponto.hidden = false;
 
         temporizadorPonto = setTimeout(() => {
-
             ponto.hidden = true;
-
         }, 800);
     }
 
-
-    // Inicialização do painel
+    /* Painel de configurações */
 
     async function iniciarPainel(cena) {
-
         if (encerrado) return;
 
-        const sistema =
-            cena.systems["mindar-image-system"];
+        const sistema = cena.systems["mindar-image-system"];
 
         video = sistema.video ||
-
             [...document.querySelectorAll("video")]
                 .find(elemento =>
                     elemento.srcObject?.getVideoTracks().length
@@ -592,11 +489,9 @@
         if (!track) return;
 
         try {
-
             capacidades = track.getCapabilities?.() || {};
 
         } catch (erro) {
-
             capacidades = {};
         }
 
@@ -605,21 +500,16 @@
         ajustes = {};
 
         for (const propriedade of [
-
             "focusMode",
             "exposureMode",
             "exposureCompensation",
             "zoom"
-
         ]) {
-
             if (
                 capacidades[propriedade] !== undefined &&
                 dados[propriedade] !== undefined
             ) {
-
-                ajustes[propriedade] =
-                    dados[propriedade];
+                ajustes[propriedade] = dados[propriedade];
             }
         }
 
@@ -635,14 +525,12 @@
             !suportaFocoToque();
 
         prepararSlider(
-
             "camera-exposicao",
             "valor-exposicao",
             "exposureCompensation"
         );
 
         prepararSlider(
-
             "camera-zoom",
             "valor-zoom",
             "zoom"
@@ -659,20 +547,16 @@
         clearInterval(atualizacao);
 
         atualizacao = setInterval(() => {
-
             if (
                 track?.readyState === "live" &&
                 !$("camera-painel").hidden
             ) {
-
                 atualizarDiagnostico();
             }
-
         }, 1000);
     }
 
     function abrirPainel(aberto) {
-
         $("camera-painel").hidden = !aberto;
 
         $("camera-abrir").setAttribute(
@@ -683,11 +567,9 @@
         if (aberto) atualizarDiagnostico();
     }
 
-
-    // Liberação dos recursos
+    /* Libertação dos recursos */
 
     function libertar() {
-
         encerrado = true;
 
         clearInterval(atualizacao);
@@ -703,57 +585,43 @@
         $("camera-ponto").hidden = true;
     }
 
-
-    // Comunicação com ar.js
+    /* Comunicação com ar.js */
 
     window.ControloCamera = {
-
         configurar,
         libertar,
         ultimoErro: ""
     };
 
-
-    // Eventos da interface
+    /* Inicialização */
 
     document.addEventListener("DOMContentLoaded", () => {
-
         const cena = document.querySelector("a-scene");
 
         $("camera-abrir").onclick = () => {
-
             abrirPainel($("camera-painel").hidden);
         };
 
         $("camera-fechar").onclick = () => {
-
             abrirPainel(false);
         };
 
         $("camera-trocar").onclick = trocarCamera;
 
         $("camera-foco").onclick = () => {
-
             ativarAutomatico("focusMode", "Foco");
         };
 
         $("camera-exposicao-auto").onclick = () => {
-
             ativarAutomatico("exposureMode", "Exposição");
         };
 
-        $("camera-atualizar").onclick =
-            atualizarDiagnostico;
+        $("camera-atualizar").onclick = atualizarDiagnostico;
 
-        document.addEventListener(
-            "pointerdown",
-            focarNoPonto
-        );
+        document.addEventListener("pointerdown", focarNoPonto);
 
         cena.addEventListener("arReady", () => {
-
             iniciarPainel(cena).catch(erro => {
-
                 console.warn(
                     "Diagnóstico da câmera indisponível.",
                     erro
@@ -762,21 +630,17 @@
         });
 
         $("marcador").addEventListener("targetFound", () => {
-
             seloEncontrado = true;
 
             atualizarDiagnostico();
         });
 
         $("marcador").addEventListener("targetLost", () => {
-
             seloEncontrado = false;
 
             atualizarDiagnostico();
         });
 
         window.addEventListener("pagehide", libertar);
-
     });
-
 })();
