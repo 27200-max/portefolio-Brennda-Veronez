@@ -10,12 +10,13 @@
     const ATRASO = 1000;
     const LIMITE = 60000;
 
-    // Ajustado para a animação preencher o cartão todo
-    const LARGURA_PC = 4.60;
-    const LARGURA_MOBILE = 4.60;
+    // Escala e alinhamento do cartão físico
 
-    const POSICAO_X = 0;
-    const POSICAO_Y = 0;
+    const LARGURA_PC = 4.20;
+    const LARGURA_MOBILE = 4.20;
+
+    const POSICAO_X = 0.68;
+    const POSICAO_Y = -0.05;
     const POSICAO_Z = 0.001;
 
     const $ = id => document.getElementById(id);
@@ -469,6 +470,8 @@
         plano.setAttribute("width", largura);
 
         plano.setAttribute("height", altura);
+
+        // Alinhamento da animação relativamente ao selo
 
         plano.setAttribute("position", {
 
